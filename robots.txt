@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jadi-pengabdi.fandipres.my.id/sitemap.xml
