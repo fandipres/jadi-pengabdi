@@ -5,6 +5,7 @@
   --miring: clamp(20px, 4vw, 72px);
 }
 @media (prefers-color-scheme: dark) { :root { --latar: #0b1a2b; --kartu: #13283f; --tinta: #f0f5fb; --teks: #c4d1df; --garis: #3b536d; --utama: #9cc4ee; --muda: #1b3a5a; --rel: #2a4159; --baik: #7fd6a9; --baik-muda: #143b2b; --buruk: #ffaaa1; --buruk-muda: #452321; } }
+:root { color-scheme: light dark; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
@@ -54,14 +55,65 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 
 .ajakan { margin-top: 80px; padding: 56px max(20px, calc((100% - 76rem) / 2 + 20px)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; background: var(--gelap); color: #d5e1ee; }
 .ajakan h2 { color: #fff; margin-bottom: 8px; }
+.pilihan { display: flex; flex-wrap: wrap; gap: 12px; }
+.tombol.garis { background: none; border: 2px solid #8fb0d2; color: #fff; }
+.tombol.garis:hover { background: #1c4a7c; }
+@media (max-width: 480px) { .pilihan { width: 100%; } .tombol { width: 100%; justify-content: center; } }
 footer { padding: 24px max(20px, calc((100% - 76rem) / 2 + 20px)); background: var(--malam); color: #c3d1e0; font-size: .95rem; }
 footer p + p { margin-top: 8px; }
 footer a { color: #fff; }
 @media (max-width: 480px) { footer .pemisah { display: none; } footer .studio { display: block; } }
 
-@media (max-width: 35.99rem) { .jauh { display: none; } }
+@media (max-width: 35.99rem) { .jauh { display: none; } .atas { padding-right: 10px; } .atas nav a { padding: 12px 10px; } }
 @media (min-width: 56rem) {
   .arena { grid-template-columns: 1fr 1fr; min-height: min(calc(100vh - 64px), 48rem); }
   .biru { padding-left: max(20px, calc((100vw - 76rem) / 2 + 20px)); padding-right: calc(var(--miring) + 32px); margin-right: calc(var(--miring) * -1); z-index: 1; clip-path: polygon(0 0, 100% 0, calc(100% - var(--miring)) 100%, 0 100%); }
   .muda { padding-left: calc(var(--miring) + 24px); padding-right: 32px; }
+}
+
+/* Halaman panduan dan minta akun */
+.tombol.utama { background: #1c4a7c; color: #fff; border: 0; font-family: inherit; cursor: pointer; }
+.tombol.utama:hover { background: #245c99; }
+.isi a:not(.tombol) { color: var(--utama); }
+.judul { padding: 48px max(20px, calc((100% - 76rem) / 2 + 20px)); background: var(--gelap); color: #d5e1ee; }
+.judul h1 { color: #fff; font-size: clamp(2.1rem, 4.2vw, 3.4rem); font-weight: 800; max-width: 18ch; }
+.judul p { margin-top: 14px; max-width: 52ch; font-size: 1.125rem; }
+main > :last-child:not(.ajakan) { padding-bottom: 72px; }
+
+.pandu { padding-top: 0; }
+.pandu > nav { position: sticky; top: 64px; z-index: 2; display: flex; overflow-x: auto; margin: 0 -20px; padding: 0 10px; background: var(--latar); border-bottom: 1px solid var(--garis); }
+.pandu > nav a { flex: none; padding: 12px 9px; font-weight: 600; font-size: .875rem; text-decoration: none; }
+.pandu section { padding-top: 48px; scroll-margin-top: 52px; max-width: 46rem; }
+.pandu ol { list-style: none; margin: 24px 0 0; padding: 0; }
+.pandu ol > li { position: relative; padding: 0 0 36px 56px; }
+.pandu ol > li::before { content: attr(data-no); position: absolute; left: 0; top: -4px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--gelap); color: #fff; font-weight: 700; }
+.pandu ol > li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 42px; bottom: 12px; width: 2px; background: var(--garis); }
+.pandu li p, .pandu li ul, .pandu li table, .sumber p, .sumber ul { margin-top: 12px; }
+.pandu ul { padding-left: 1.2em; } .pandu ul li + li { margin-top: 6px; }
+.pandu table { width: 100%; border-collapse: collapse; }
+.pandu th, .pandu td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--garis); text-align: left; vertical-align: top; } .pandu th { color: var(--tinta); }
+
+.sempit { padding-top: 40px; } .sempit > * { max-width: 44rem; }
+fieldset { margin: 0 0 40px; padding: 0; border: 0; min-width: 0; }
+legend, .rincian h2 { padding: 0; margin-bottom: 8px; color: var(--tinta); font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+.aplikasi { list-style: none; margin: 20px 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: 12px; }
+.aplikasi li { display: flex; flex-direction: column; border: 1px solid var(--garis); border-radius: 12px; background: var(--kartu); }
+.aplikasi li:has(:checked) { border-color: var(--utama); box-shadow: inset 0 0 0 1px var(--utama); }
+.aplikasi label { flex: 1; display: flex; align-items: flex-start; gap: 14px; padding: 16px 16px 8px; cursor: pointer; }
+.aplikasi label:has(:disabled) { cursor: not-allowed; } .aplikasi label:has(:disabled) img { opacity: .5; }
+.aplikasi input { order: 1; flex: none; width: 24px; height: 24px; margin: 0 0 0 auto; accent-color: var(--utama); }
+.aplikasi img { border-radius: 12px; } .aplikasi b { display: block; color: var(--tinta); font-size: 1.125rem; }
+.aplikasi li > a { padding: 10px 16px 12px 82px; font-weight: 600; }
+#jumlah { color: var(--tinta); font-weight: 600; }
+.isian { display: block; margin-top: 18px; color: var(--tinta); font-weight: 600; }
+.isian input, .isian select { display: block; width: 100%; min-height: 52px; margin-top: 6px; padding: 10px 14px; border: 1px solid #7b8da1; border-radius: 10px; background: var(--kartu); color: var(--tinta); font: inherit; font-weight: 400; }
+.isian small { display: block; margin-top: 6px; color: var(--teks); font-size: .9375rem; font-weight: 400; }
+.rincian { margin-bottom: 28px; } .rincian ol { margin: 0; padding-left: 1.3em; } .rincian li + li { margin-top: 6px; }
+#galat { margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; background: var(--buruk-muda); color: var(--buruk); font-weight: 600; }
+.kecil { margin-top: 14px; font-size: .9375rem; }
+@media (min-width: 56rem) {
+  .pandu { display: grid; grid-template-columns: 13rem 1fr; gap: 64px; }
+  .pandu > nav { flex-direction: column; align-self: start; top: 88px; margin: 48px 0 0; padding: 0; border: 0; }
+  .pandu > nav a { padding: 10px 0; font-size: 1.0625rem; }
+  .pandu section { scroll-margin-top: 0; }
 }

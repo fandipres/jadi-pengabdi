@@ -7,6 +7,8 @@ This repo contains the landing page of Jadi Pengabdi, a web app for practicing t
 | Part | Contents |
 |---|---|
 | `index.html`, `gaya.css` | Landing page with one sample question, features, scoring, and a link to the app |
+| `panduan/` | Twelve-step guide to the CPNS selection, with links to the official regulation |
+| `minta-akun/` | Account request form: pick two Presly Studio apps to test, then send the details over WhatsApp |
 | `masuk/` | The app page (built file); it talks to a Google Apps Script server |
 | `PlusJakartaSans.woff2` | Font |
 | `logo.svg`, favicons, `og-image-1200x630.png` | Logo, icons, and the social preview image |

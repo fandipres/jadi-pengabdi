@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minta akun Jadi Pengabdi</title>
+<meta name="description" content="Minta akun gratis untuk simulasi SKD CPNS dengan ikut mencoba dua aplikasi Android dari Presly Studio.">
+<link rel="canonical" href="https://jadi-pengabdi.fandipres.my.id/minta-akun/">
+<meta name="theme-color" content="#123559">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon-180x180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://jadi-pengabdi.fandipres.my.id/minta-akun/">
+<meta property="og:title" content="Minta akun Jadi Pengabdi">
+<meta property="og:description" content="Minta akun gratis untuk simulasi SKD CPNS dengan ikut mencoba dua aplikasi Android dari Presly Studio.">
+<meta property="og:image" content="https://jadi-pengabdi.fandipres.my.id/og-image-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../gaya.css">
+</head>
+<body>
+<header class="atas">
+  <a href="../" aria-label="Jadi Pengabdi, beranda"><img src="../logo.svg" alt="" width="161" height="36"></a>
+  <nav><a href="../panduan/">Panduan</a><a href="../masuk/">Masuk</a></nav>
+</header>
+<main>
+  <div class="judul"><div>
+    <h1>Minta akun</h1>
+    <p>Akunnya gratis. Sebagai gantinya, kamu ikut mencoba dua aplikasi Android dari Presly Studio.</p>
+  </div></div>
+  <form id="minta" class="isi sempit" novalidate>
+    <fieldset>
+      <legend>Pilih 2 aplikasi</legend>
+      <p>Buka situsnya dulu kalau ingin tahu isinya, lalu centang dua yang paling cocok untukmu.</p>
+      <ul class="aplikasi">
+        <li>
+          <label><input type="checkbox" name="aplikasi" value="Extra"><img src="extra.png" alt="" width="52" height="52"><span><b>Extra</b>Mencatat pemasukan, pengeluaran, dan investasi.</span></label>
+          <a href="https://extra.fandipres.my.id" target="_blank" rel="noopener">Lihat situs Extra</a>
+        </li>
+        <li>
+          <label><input type="checkbox" name="aplikasi" value="Sekampung"><img src="sekampung.png" alt="" width="52" height="52"><span><b>Sekampung</b>Marga, tarombo, dan panggilan kekerabatan Batak Toba, Karo, Simalungun, dan Nias.</span></label>
+          <a href="https://sekampung.fandipres.my.id" target="_blank" rel="noopener">Lihat situs Sekampung</a>
+        </li>
+        <li>
+          <label><input type="checkbox" name="aplikasi" value="Piara"><img src="piara.png" alt="" width="52" height="52"><span><b>Piara</b>Mencatat jadwal mandi, vaksin, dan stok makanan hewan peliharaan.</span></label>
+          <a href="https://piara.fandipres.my.id" target="_blank" rel="noopener">Lihat situs Piara</a>
+        </li>
+        <li>
+          <label><input type="checkbox" name="aplikasi" value="Tatahari"><img src="tatahari.png" alt="" width="52" height="52"><span><b>Tatahari</b>Daftar tugas harian per tanggal, dengan pengingat.</span></label>
+          <a href="https://tatahari.fandipres.my.id" target="_blank" rel="noopener">Lihat situs Tatahari</a>
+        </li>
+      </ul>
+      <p id="jumlah" role="status">0 dari 2 dipilih</p>
+    </fieldset>
+    <fieldset>
+      <legend>Isi data akun</legend>
+      <label class="isian">Nama lengkap<input name="nama" autocomplete="name" maxlength="60" required></label>
+      <label class="isian">Username yang diinginkan<input name="username" autocapitalize="none" autocomplete="off" spellcheck="false" pattern="[A-Za-z0-9._]{3,20}" required aria-describedby="b-user"><small id="b-user">3 sampai 20 karakter: huruf, angka, titik, atau garis bawah.</small></label>
+      <label class="isian">Jalur formasi<select name="jalur"><option>Umum</option><option>Cumlaude</option><option>Diaspora</option><option>Disabilitas</option><option>Papua</option></select></label>
+      <label class="isian">Gmail di Play Store HP kamu<input name="gmail" type="email" autocomplete="email" required aria-describedby="b-gmail"><small id="b-gmail">Dipakai untuk mendaftarkan kamu sebagai penguji di Google Play.</small></label>
+    </fieldset>
+    <div class="rincian">
+      <h2>Setelah pesan terkirim</h2>
+      <ol>
+        <li>Admin membalas dengan akun simulasi dan tautan uji kedua aplikasi.</li>
+        <li>Pasang keduanya di HP Android. Aplikasi ini belum terbuka untuk umum di Play Store.</li>
+        <li>Biarkan terpasang dan pakai selama 14 hari. Kalau ada yang rusak atau membingungkan, kabari lewat WhatsApp.</li>
+      </ol>
+    </div>
+    <p id="galat" role="alert" hidden></p>
+    <button class="tombol utama" type="submit">Kirim lewat WhatsApp</button>
+    <p class="kecil">Isian ini tidak disimpan di situs, hanya disusun menjadi pesan WhatsApp yang bisa kamu periksa sebelum dikirim.</p>
+  </form>
+</main>
+<footer>
+  <p>Bukan situs resmi pemerintah.</p>
+  <p>© 2026 Jadi Pengabdi<span class="pemisah"> · </span><span class="studio">Bagian dari <a href="https://www.fandipres.my.id">Presly Studio</a></span></p>
+</footer>
+<script>
+const form = document.getElementById("minta"), kotak = [...form.aplikasi], galat = document.getElementById("galat");
+const pilihan = () => kotak.filter(k => k.checked).map(k => k.value);
+function hitung() {
+  const n = pilihan().length;
+  kotak.forEach(k => { k.disabled = n === 2 && !k.checked; });
+  document.getElementById("jumlah").textContent = n + " dari 2 dipilih" + (n === 2 ? ". Lepas satu kalau ingin mengganti." : "");
+}
+form.addEventListener("change", hitung);
+/* Peramban bisa mengembalikan centang lama saat halaman dibuka lagi. */
+addEventListener("pageshow", hitung);
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const pesan = [
+    [kotak.find(k => !k.checked), pilihan().length !== 2, "Pilih 2 aplikasi dulu."],
+    [form.nama, !form.nama.value.trim(), "Isi nama lengkap."],
+    [form.username, !form.username.checkValidity(), "Username harus 3 sampai 20 karakter: huruf, angka, titik, atau garis bawah."],
+    [form.gmail, !form.gmail.checkValidity(), "Isi alamat Gmail yang dipakai di Play Store."]
+  ].find(x => x[1]);
+  galat.hidden = !pesan;
+  if (pesan) { galat.textContent = pesan[2]; pesan[0].focus(); return; }
+  location.href = "https://wa.me/6285275551454?text=" + encodeURIComponent([
+    "Halo Admin Jadi Pengabdi, saya ingin meminta akun untuk simulasi SKD CPNS dan bersedia menjadi penguji 2 aplikasi Presly Studio.", "",
+    "Nama lengkap: " + form.nama.value.trim(),
+    "Username yang diinginkan: " + form.username.value.toLowerCase(),
+    "Jalur formasi: " + form.jalur.value,
+    "Aplikasi yang diuji: " + pilihan().join(" dan "),
+    "Gmail Play Store: " + form.gmail.value.trim(), "", "Terima kasih."].join("\n"));
+});
+</script>
+</body>
+</html>

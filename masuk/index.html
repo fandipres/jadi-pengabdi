@@ -18,7 +18,7 @@
   --huruf-soal:17px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding:16px 0 90px}
 body{margin:0;background:var(--latar);color:var(--teks);font:400 15px/1.55 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums}
 h1,h2,h3,p{margin:0}
 h1{font-size:26px;line-height:1.25;font-weight:800;color:var(--tinta);letter-spacing:-.02em}
@@ -33,16 +33,17 @@ svg{display:block;flex:none}
 .baris{display:flex;align-items:center;gap:12px;flex-wrap:wrap} .baris.pisah{justify-content:space-between}
 
 .tbl{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:var(--r1);border:1px solid var(--garis-kuat);background:#fff;font-weight:600;color:var(--tinta);transition:background .15s}
-.tbl:hover{background:var(--utama-muda)}
+.tbl:hover{background:var(--utama-muda)} .tbl:active:not(:disabled){filter:brightness(.9)}
 .tbl.utama{background:var(--utama);border-color:var(--utama);color:#fff} .tbl.utama:hover{background:var(--utama-gelap)}
 .tbl.bahaya{background:var(--buruk);border-color:var(--buruk);color:#fff} .tbl.bahaya:hover{background:#8f2a22}
 .tbl.polos{border-color:transparent;background:transparent;color:var(--utama);padding:9px 12px} .tbl.polos:hover{background:var(--utama-muda)}
-.tbl.penuh{width:100%} .tbl.kecil{min-height:40px;padding:6px 12px;font-size:14px}
-.tbl:disabled{opacity:.55;cursor:default}
+.tbl.penuh{width:100%} .tbl.kecil{min-height:44px;padding:6px 12px;font-size:14px}
+.tbl:disabled{opacity:.55;cursor:not-allowed}
 
 .kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:var(--r2);padding:20px;box-shadow:var(--bayang)}
 .label{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:#e9eef4;color:var(--teks);white-space:nowrap}
-.label.baik{background:var(--baik-muda);color:var(--baik)} .label.buruk{background:var(--buruk-muda);color:var(--buruk)} .label.awas{background:var(--awas-muda);color:var(--awas)}
+.label.baik{background:var(--baik-muda);color:var(--baik)} .label.buruk{background:var(--buruk-muda);color:var(--buruk)} .label.awas{background:var(--awas-muda);color:var(--awas)} .label.vip{background:#10243e;color:#ffd86b}
+.minta-akun a{text-decoration:none} .minta-akun{padding-top:16px;border-top:1px solid var(--garis)} .minta-akun.rapat{gap:10px}
 .isian{display:flex;flex-direction:column;gap:6px;font-weight:600;color:var(--tinta)}
 .isian input,.isian select,.isian textarea{min-height:46px;padding:9px 12px;border:1px solid var(--garis-kuat);border-radius:var(--r1);background:#fff;font-weight:500;font-size:16px;width:100%}
 .isian small{font-weight:400;color:var(--redup)}
@@ -85,8 +86,11 @@ svg{display:block;flex:none}
 /* Beranda */
 .aktif{background:var(--utama-gelap);border-color:var(--utama-gelap);color:#d5e1ee} .aktif h2{color:#fff}
 .dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-/* Baris jumlah soal dan tombol menempel di bawah, supaya sejajar antarkartu. */
-.dua>.kartu>p:nth-of-type(2){margin-top:auto}
+/* Tombol menempel di bawah, supaya sejajar antarkartu. */
+.dua>.kartu>.tbl{margin-top:auto}
+.takaran{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 18px;color:var(--redup)} .takaran b{font-size:26px;line-height:1.2;font-weight:800;color:var(--tinta);letter-spacing:-.02em}
+.sorot{background:var(--utama-gelap);border-color:var(--utama-gelap);color:#d5e1ee} .sorot h3{font-size:18px;color:#fff} .sorot .redup,.sorot .takaran{color:#c3d3e4} .sorot .takaran b{color:#fff}
+.sorot .tbl{min-height:50px;border-color:var(--aksen);background:var(--aksen);color:var(--tinta);font-weight:700} .sorot .tbl:hover{background:#eeb35a}
 .tiga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .angka{font-size:32px;line-height:1.1;font-weight:800;color:var(--tinta);letter-spacing:-.02em}
 .skor{display:flex;flex-direction:column;gap:8px}
@@ -151,7 +155,7 @@ button.pilih:hover{border-color:var(--utama)}
 .hanya-hp{display:none!important}
 
 /* Pembahasan */
-.saring{display:flex;gap:8px;overflow-x:auto;padding:3px} .saring button{flex:none;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--garis-kuat);background:#fff;font-weight:600;font-size:14px}
+.saring{display:flex;gap:8px;overflow-x:auto;padding:3px} .saring button{flex:none;min-height:44px;padding:6px 14px;border-radius:99px;border:1px solid var(--garis-kuat);background:#fff;font-weight:600;font-size:14px}
 .saring button.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
 .bahas .teks-soal,.bahas .pilih{font-size:16px} .bahas .pilih{min-height:0;border-width:1px}
 .bahas .pilih.benar{border:1.5px solid var(--baik);background:var(--baik-muda)} .bahas .pilih.salah{border:1.5px solid var(--buruk);background:var(--buruk-muda)}
@@ -182,7 +186,7 @@ button.pilih:hover{border-color:var(--utama)}
   .masuk-kiri{padding:22px 20px;gap:14px} .masuk-kiri h1{font-size:22px} .masuk-kiri .peta,.masuk-kiri .kecil{display:none}
   .masuk-kanan{place-items:start center}
   .rangka{display:block} .sisi{position:fixed;inset:auto 0 0 0;height:auto;z-index:10;border-right:0;border-top:1px solid var(--garis);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
-  .sisi .merek{display:none} .menu{flex-direction:row;gap:2px} .menu button{flex:1;min-width:0;flex-direction:column;gap:3px;font-size:11.5px;padding:6px 0;text-align:center}
+  .sisi .merek{display:none} .menu{flex-direction:row;gap:2px} .menu button{flex:1;min-width:0;flex-direction:column;gap:3px;font-size:12px;padding:6px 0;text-align:center}
   .atas{display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid var(--garis);padding:12px 16px}
   .isi{padding:20px 16px 100px} h1{font-size:22px}
   .dua{grid-template-columns:1fr}
@@ -190,6 +194,7 @@ button.pilih:hover{border-color:var(--utama)}
   .u-hitung.belum{display:none} .u-hitung b{font-size:16px}
   .u-soal{padding:18px 16px} .u-aksi{padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px} .u-aksi .tbl{padding:9px 12px} .u-aksi .utama{flex:1}
   .u-nav{display:none} .u-nav.buka{display:flex;position:fixed;inset:0;z-index:15;border:0}
+  .bagi{gap:4px;padding:4px;border-radius:var(--r2);background:#e2e8ef} .bagi button{flex:1 1 auto;padding:6px 4px;border:0;border-radius:10px;background:transparent;font-size:13px}
   .hanya-hp{display:inline-flex!important} .hanya-laptop{display:none!important}
 }
 @media(max-width:640px){
@@ -203,6 +208,19 @@ button.pilih:hover{border-color:var(--utama)}
   .tabel td.aksi::before{content:none} .tabel td.aksi>*{flex:1}
   .tabel tr.saya{background:var(--utama-muda);border-color:var(--utama)} .tabel tr.garis-batas{padding:0;border-color:transparent;background:transparent} .tabel tr.garis-batas td{display:block;border-radius:var(--r1);text-align:center} .tabel tr.garis-batas td::before{content:none}
   .dialog .aksi .tbl{flex:1}
+  /* Skor di beranda: satu baris per subtes. */
+  .padat{gap:18px} .padat .skor{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:8px} .padat .skor>.baris{display:contents} .padat .skor>div:nth-child(2){grid-area:1/2} .padat .label{grid-area:1/3} .padat .bilah{grid-column:1/-1;margin:0} .padat .bilah em{display:none} .padat .angka{font-size:22px}
+  /* Tabel peringkat, riwayat, dan peserta: kartu pendek dengan nama dan total di baris pertama, bukan satu baris per kolom. */
+  .tabel .ringkas tbody tr:not(.garis-batas){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 6px;align-items:center;padding:14px 16px}
+  .tabel .ringkas td:not([colspan]){display:block;padding:0;text-align:left;grid-column:span 3;font-size:14px} .tabel .ringkas td:not([colspan])::before{content:none}
+  .tabel .ringkas td[data-l=Peserta]{grid-column:1/-1} .tabel .ringkas td[data-l=Nama]{grid-column:2/5;font-size:16px} .tabel .ringkas td[data-l=Peringkat]{grid-column:1}
+  .tabel .ringkas td[data-l=Tes]{grid-column:span 4} .tabel .ringkas td[data-l=Total]{grid-column:5/7;text-align:right;font-size:22px;line-height:1.2}
+  .tabel .ringkas td:is([data-l=Peringkat],[data-l=Peserta],[data-l=Nama],[data-l=Tes]){order:-2} .tabel .ringkas td[data-l=Total]{order:-1} .tabel .ringkas td[data-l=Mulai]{order:1;grid-column:1/-1} .tabel .ringkas td:is([data-l=Terpakai],[data-l=Sisa]){order:2} .tabel .ringkas td:is([data-l=Status],.aksi){order:3}
+  .tabel .urut td[data-l=Tes]{order:1;grid-column:span 2} .tabel .urut td[data-l=Mulai]{grid-column:span 4;text-align:right} .tabel .urut td[data-l=Durasi]{order:4;grid-column:span 2;text-align:right}
+  .tabel .ringkas td[data-l=TWK],.tabel .ringkas td[data-l=TIU],.tabel .ringkas td[data-l=TKP]{grid-column:span 2;padding:6px 10px;border-radius:var(--r1);background:var(--latar);font-size:15px;font-weight:700;color:var(--tinta)}
+  .tabel .ringkas td:is([data-l=TWK],[data-l=TIU],[data-l=TKP],[data-l=Terpakai],[data-l=Sisa])::before{content:attr(data-l) ' ';font-size:13px;font-weight:600;color:var(--redup)}
+  .tabel .ringkas td[data-l=Status]{grid-column:span 4} .tabel .ringkas td.aksi{grid-column:span 2} .tabel .ringkas td.aksi>.tbl{width:100%}
+  .tabel .ringkas.akun td[data-l=Nama]{grid-column:1/5} .tabel .ringkas.akun td[data-l=Status]{grid-column:5/7;order:-1;text-align:right} .tabel .ringkas.akun td.aksi{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -391,11 +409,13 @@ function kotakPin(label, nama) {
   return el;
 }
 function keterangan() {
-  return h('span', {}, 'Simulasi latihan keluarga, bukan situs resmi pemerintah. ', h('span', { kelas: 'rapat' }, 'Bagian dari ', h('a', { href: 'https:/' + '/www.fandipres.my.id', target: '_blank', rel: 'noopener' }, 'Presly Studio'), '.'));
+  return h('span', {}, 'Simulasi latihan, bukan situs resmi pemerintah. ', h('span', { kelas: 'rapat' }, 'Bagian dari ', h('a', { href: 'https:/' + '/www.fandipres.my.id', target: '_blank', rel: 'noopener' }, 'Presly Studio'), '.'));
 }
 function isian(label, input, bantuan) { return h('label', { kelas: 'isian' }, label, input, bantuan && h('small', {}, bantuan)); }
 
 /* ---------- Masuk ---------- */
+
+var SITUS = 'https:/' + '/jadi-pengabdi.fandipres.my.id/';
 
 function layarMasuk(pesan) {
   halaman++;
@@ -427,8 +447,10 @@ function layarMasuk(pesan) {
       h('div', { kelas: 'tumpuk rapat' }, h('h2', {}, 'Masuk ke akun Anda'), h('p', { kelas: 'redup' }, 'Gunakan username dan PIN dari admin.')),
       galat, isian('Username', user), pin, tombol,
       h('p', { kelas: 'redup kecil' }, 'Lupa PIN? Minta admin meresetnya.'),
+      h('div', { kelas: 'tumpuk rapat minta-akun' }, h('p', {}, 'Belum punya akun?'), h('a', { kelas: 'tbl penuh', href: SITUS + 'minta-akun/' }, 'Minta akun')),
       h('p', { kelas: 'redup kecil hanya-hp' }, keterangan())))));
-  user.focus();
+  /* Di HP, fokus otomatis memunculkan papan ketik yang menutupi halaman. */
+  if (matchMedia('(min-width:901px)').matches) user.focus();
 }
 
 function formGantiPin(selesai) {
@@ -484,6 +506,7 @@ function labelAmbang(t) {
   if (t.ambang === 'tidak') return h('span', { kelas: 'label buruk' }, 'Belum memenuhi');
   return h('span', { kelas: 'label' }, 'Paket contoh');
 }
+function tandaVip(u) { return u.vip ? h('span', { kelas: 'label vip' }, 'VIP') : null; }
 function jumlahSoal(j) { return j.TWK + j.TIU + j.TKP; }
 
 /* s: 'TWK', 'TIU', 'TKP', atau 'total'. Garis tegak menandai passing grade. */
@@ -516,21 +539,22 @@ function layarBeranda() {
       if (saya.peran === 'admin' && !document.querySelector('[data-menu=admin]')) setTimeout(layarBeranda, 0);
       var akhir = d.riwayat[0], el = h('div', { kelas: 'tumpuk lega' });
       var hari = d.tanggalUjian ? Math.ceil((new Date(d.tanggalUjian + 'T00:00:00+07:00') - d.sekarang) / 86400000) : NaN;
-      pasang(el, h('div', { kelas: 'baris pisah' }, h('div', { kelas: 'tumpuk rapat' }, h('h1', {}, 'Halo, ' + saya.nama), jamSekarang(d.sekarang)), hari >= 0 ? h('span', { kelas: 'label awas' }, hari ? hari + ' hari menuju ujian' : 'Ujian hari ini') : null));
+      pasang(el, h('div', { kelas: 'baris pisah' }, h('div', { kelas: 'tumpuk rapat' }, h('div', { kelas: 'baris' }, h('h1', {}, 'Halo, ' + saya.nama), tandaVip(saya)), jamSekarang(d.sekarang)), hari >= 0 ? h('span', { kelas: 'label awas' }, hari ? hari + ' hari menuju ujian' : 'Ujian hari ini') : null));
       if (d.aktif) {
         var lanjut = h('button', { kelas: 'tbl', onclick: function () { bukaUjian(lanjut, 'apiLanjutkan'); } }, 'Lanjutkan tes');
         pasang(el, h('section', { kelas: 'kartu aktif baris pisah' }, h('div', {}, h('h2', {}, d.aktif.paket + ' masih berjalan'),
           h('p', {}, d.aktif.terjawab + ' dari ' + d.aktif.jumlah + ' soal terjawab. Waktu tetap berjalan, sisa ' + Math.max(0, Math.ceil((d.aktif.batas - d.sekarang) / 60000)) + ' menit.')), lanjut));
       }
-      if (akhir) {
-        pasang(el, h('section', { kelas: 'kartu tumpuk' },
-          h('div', { kelas: 'baris pisah' }, h('div', {}, h('h2', {}, 'Hasil terakhir'), h('p', { kelas: 'redup kecil' }, akhir.paket + ', ' + tanggal(akhir.selesai) + '. Terpakai ' + lama(akhir.durasi) + ', sisa ' + lama(akhir.sisa))), labelAmbang(akhir)),
-          h('div', { kelas: 'tiga' }, SUBTES.map(function (s) { return bilahSkor(akhir, s); })),
-          h('div', {}, h('button', { kelas: 'tbl kecil', onclick: function () { layarHasil(akhir.id, 'riwayat'); } }, 'Lihat hasil dan pembahasan'))));
-      }
       pasang(el, h('section', { kelas: 'tumpuk' }, h('h2', {}, 'Mulai tes'), d.paket.length
         ? h('div', { kelas: 'dua' }, d.paket.reverse().map(function (p) { return kartuPaket(p, d); }))
         : h('div', { kelas: 'kartu kosong' }, h('h3', {}, 'Belum ada paket aktif'), h('p', { kelas: 'redup' }, 'Admin perlu mengaktifkan paket soal terlebih dahulu.'))));
+      if (akhir) {
+        pasang(el, h('section', { kelas: 'kartu tumpuk' },
+          h('div', { kelas: 'baris pisah' }, h('div', {}, h('h2', {}, 'Hasil terakhir'), h('p', { kelas: 'redup kecil' }, akhir.paket + ', ' + tanggal(akhir.selesai) + '. Terpakai ' + lama(akhir.durasi) + ', sisa ' + lama(akhir.sisa))), labelAmbang(akhir)),
+          h('div', { kelas: 'tiga padat' }, SUBTES.map(function (s) { return bilahSkor(akhir, s); })),
+          h('div', {}, h('button', { kelas: 'tbl kecil', onclick: function () { layarHasil(akhir.id, 'riwayat'); } }, 'Lihat hasil dan pembahasan'))));
+      }
+      pasang(el, h('p', { kelas: 'redup kecil' }, 'Belum mendaftar CPNS? ', h('a', { href: SITUS + 'panduan/', target: '_blank', rel: 'noopener' }, 'Baca panduan 12 langkahnya'), '.'));
       return el;
     });
   });
@@ -539,11 +563,14 @@ function layarBeranda() {
 function kartuPaket(p, d) {
   var lalu = d.riwayat.filter(function (t) { return t.paketId === p.id; }), jalan = d.aktif && d.aktif.paketId === p.id;
   var terbaik = lalu.reduce(function (a, t) { return Math.max(a, t.total); }, 0);
-  return h('article', { kelas: 'kartu tumpuk' },
-    h('div', { kelas: 'baris pisah' }, h('h3', {}, p.nama), h('span', { kelas: 'label ' + (jalan ? 'awas' : lalu.length ? 'baik' : '') }, jalan ? 'Sedang berjalan' : lalu.length ? 'Selesai ' + lalu.length + ' kali' : 'Belum dikerjakan')),
+  var habis = d.jatahHabis && p.id !== 'contoh', tutup = !!d.aktif || habis;
+  /* Hanya simulasi yang bisa dimulai yang ditonjolkan, supaya satu layar punya satu tombol utama. */
+  var tonjol = !tutup && p.id !== 'contoh';
+  return h('article', { kelas: 'kartu tumpuk' + (tonjol ? ' sorot' : '') },
+    h('div', { kelas: 'baris pisah' }, h('h3', {}, p.nama), jalan || lalu.length ? h('span', { kelas: 'label ' + (jalan ? 'awas' : 'baik') }, jalan ? 'Sedang berjalan' : 'Selesai ' + lalu.length + ' kali') : null),
+    h('p', { kelas: 'takaran' }, [[jumlahSoal(p.jumlah), ' soal'], [p.durasi, ' menit']].concat(lalu.length ? [[terbaik, ' terbaik']] : []).map(function (x) { return h('span', {}, h('b', {}, x[0]), x[1]); })),
     h('p', { kelas: 'redup' }, p.keterangan),
-    h('p', {}, h('span', { kelas: 'tebal' }, jumlahSoal(p.jumlah) + ' soal'), ' dalam ', h('span', { kelas: 'tebal' }, p.durasi + ' menit'), lalu.length ? h('span', { kelas: 'redup' }, '. Nilai terbaik ' + terbaik) : null),
-    h('button', { kelas: 'tbl ' + (d.aktif ? '' : 'utama'), disabled: !!d.aktif, onclick: function () { layarPetunjuk(p, d); } }, d.aktif ? 'Selesaikan tes berjalan dulu' : lalu.length ? 'Kerjakan lagi' : 'Mulai simulasi'));
+    h('button', { kelas: 'tbl penuh', disabled: tutup, onclick: function () { layarPetunjuk(p, d); } }, d.aktif ? 'Selesaikan tes berjalan dulu' : habis ? 'Bisa dikerjakan lagi besok' : lalu.length ? 'Kerjakan lagi' : 'Mulai simulasi'));
 }
 
 function layarPetunjuk(p, d) {
@@ -553,7 +580,7 @@ function layarPetunjuk(p, d) {
     var syarat = Object.keys(d.syarat).map(function (k) { return (k === 'total' ? 'total' : k) + ' minimal ' + d.syarat[k]; }).join(', ');
     return Promise.resolve(h('div', { kelas: 'tumpuk lega', gaya: 'max-width:720px' },
       h('div', { kelas: 'tumpuk rapat' }, h('h1', {}, p.nama), h('p', { kelas: 'redup' }, jumlahSoal(p.jumlah) + ' soal, ' + p.durasi + ' menit untuk semua subtes')),
-      h('section', { kelas: 'kartu tabel' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Subtes'), h('th', {}, 'Jumlah'), h('th', {}, 'Penilaian'))), h('tbody', {}, SUBTES.map(function (s) {
+      h('section', { kelas: 'kartu' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Subtes'), h('th', {}, 'Jumlah'), h('th', {}, 'Penilaian'))), h('tbody', {}, SUBTES.map(function (s) {
         return h('tr', {}, h('td', { 'data-l': 'Subtes' }, h('span', { kelas: 'tebal' }, s)), h('td', { 'data-l': 'Jumlah' }, p.jumlah[s] + ' soal'), h('td', { 'data-l': 'Penilaian' }, s === 'TKP' ? 'Tiap pilihan bernilai 1-5' : 'Benar 5, salah 0'));
       })))),
       h('section', { kelas: 'kartu' }, h('h2', {}, 'Sebelum mulai'), h('ul', { kelas: 'daftar' },
@@ -572,7 +599,7 @@ function bukaUjian(tombol, api, p) {
   proses(tombol, 'Menyiapkan soal...', panggil(api, p)).then(function (d) { layarUjian(d, t0); }).catch(function (e) {
     if (tanganiSesi(e)) return;
     beritahu(e.message);
-    if (e.kode === 'TES_SELESAI' || e.kode === 'MASIH_BERJALAN') layarBeranda();
+    if (e.kode === 'TES_SELESAI' || e.kode === 'MASIH_BERJALAN' || e.kode === 'JATAH_HABIS') layarBeranda();
   });
 }
 
@@ -887,7 +914,7 @@ function kartuBahas(q, no, kepala) {
 function tabelRiwayat(daftar, menu, denganNama) {
   var kolom = [denganNama && 'Peserta', 'Tes', 'Mulai', 'TWK', 'TIU', 'TKP', 'Total', 'Terpakai', 'Sisa', 'Status', ''].filter(function (x) { return x !== false && x !== undefined; });
   function sel(l, isi) { return h('td', { 'data-l': l }, isi); }
-  return h('div', { kelas: 'kartu tabel', gaya: 'overflow-x:auto' }, h('table', {}, h('thead', {}, h('tr', {}, kolom.map(function (k) { return h('th', {}, k); }))),
+  return h('div', { kelas: 'kartu tabel', gaya: 'overflow-x:auto' }, h('table', { kelas: 'ringkas' }, h('thead', {}, h('tr', {}, kolom.map(function (k) { return h('th', {}, k); }))),
     h('tbody', {}, daftar.map(function (t) {
       return h('tr', {}, denganNama && sel('Peserta', h('b', {}, t.nama)), sel('Tes', h('span', {}, h('span', { kelas: 'tebal' }, t.ke ? 'Tes ke-' + t.ke : t.paket), t.ke ? h('span', { kelas: 'redup kecil', gaya: 'display:block' }, t.paket) : null)), sel('Mulai', tanggal(t.mulai)),
         SUBTES.map(function (s) { return sel(s, t.skor[s]); }), sel('Total', h('b', {}, t.total)), sel('Terpakai', lama(t.durasi)), sel('Sisa', lama(t.sisa)), sel('Status', labelAmbang(t)),
@@ -944,7 +971,7 @@ function layarPeringkat(menu) {
         ganti(wadah, tabelPeringkat(d[jenis]));
       }
       segar('terbaik');
-      pasang(el, [h('div', { kelas: 'saring' }, tombol), wadah,
+      pasang(el, [h('div', { kelas: 'saring bagi' }, tombol), wadah,
         d.belum.length ? h('p', {}, h('b', {}, 'Belum mengerjakan: '), d.belum.join(', ')) : null,
         h('p', { kelas: 'redup kecil' }, 'Urutan: memenuhi passing grade, total nilai, lalu TKP, TIU, TWK, dan waktu tercepat. Soal tiap orang berbeda, tetapi jumlah soal per materinya sama.')]);
       return el;
@@ -959,7 +986,7 @@ function tabelPeringkat(daftar) {
     isi.push(h('tr', { kelas: e.saya ? 'saya' : '' }, sel('Peringkat', h('span', { kelas: 'juara j' + (i + 1) }, i + 1)), sel('Nama', h('span', {}, h('b', {}, e.nama), e.saya ? h('span', { kelas: 'redup' }, ' (Anda)') : null)),
       sel('Total', h('b', {}, e.total)), SUBTES.map(function (s) { return sel(s, e.skor[s]); }), sel('Tes', h('span', { gaya: 'white-space:nowrap' }, 'ke-' + e.ke + ' dari ' + e.kali)), sel('Mulai', tanggal(e.mulai)), sel('Durasi', lama(e.durasi)), sel('Status', labelAmbang(e))));
   });
-  return h('div', { kelas: 'kartu tabel', gaya: 'overflow-x:auto' }, h('table', {}, h('thead', {}, h('tr', {}, ['#', 'Nama', 'Total', 'TWK', 'TIU', 'TKP', 'Tes', 'Mulai', 'Durasi', 'Status'].map(function (k) { return h('th', {}, k); }))), h('tbody', {}, isi)));
+  return h('div', { kelas: 'kartu tabel', gaya: 'overflow-x:auto' }, h('table', { kelas: 'ringkas urut' }, h('thead', {}, h('tr', {}, ['#', 'Nama', 'Total', 'TWK', 'TIU', 'TKP', 'Tes', 'Mulai', 'Durasi', 'Status'].map(function (k) { return h('th', {}, k); }))), h('tbody', {}, isi)));
 }
 
 function layarAkun() {
@@ -969,7 +996,7 @@ function layarAkun() {
       proses(keluar, 'Keluar...', panggil('apiLogout')).then(bersih, bersih);
     } }, 'Keluar dari akun');
     return Promise.resolve(h('div', { kelas: 'tumpuk lega', gaya: 'max-width:460px' }, h('h1', {}, 'Akun'),
-      h('section', { kelas: 'kartu tumpuk' }, h('div', {}, h('h2', {}, saya.nama), h('p', { kelas: 'redup' }, saya.username + ', jalur ' + NAMA_JALUR[saya.jalur])), h('div', {}, keluar)),
+      h('section', { kelas: 'kartu tumpuk' }, h('div', {}, h('div', { kelas: 'baris' }, h('h2', {}, saya.nama), tandaVip(saya)), h('p', { kelas: 'redup' }, saya.username + ', jalur ' + NAMA_JALUR[saya.jalur])), h('div', {}, keluar)),
       h('section', { kelas: 'kartu tumpuk' }, h('h2', {}, 'Ganti PIN'), formGantiPin(function () {}))));
   });
 }
@@ -1003,9 +1030,9 @@ function layarPeserta() {
       function sel(l, isi) { return h('td', { 'data-l': l }, isi); }
       return h('div', { kelas: 'tumpuk lega' },
         h('div', { kelas: 'baris pisah' }, h('h1', {}, 'Peserta'), h('button', { kelas: 'tbl utama', onclick: function () { formPeserta(null); } }, 'Tambah peserta')),
-        h('div', { kelas: 'kartu tabel' }, h('table', {}, h('thead', {}, h('tr', {}, ['Nama', 'Username', 'Jalur', 'Status', ''].map(function (k) { return h('th', {}, k); }))), h('tbody', {}, d.daftar.map(function (u) {
+        h('div', { kelas: 'kartu tabel' }, h('table', { kelas: 'ringkas akun' }, h('thead', {}, h('tr', {}, ['Nama', 'Username', 'Jalur', 'Status', ''].map(function (k) { return h('th', {}, k); }))), h('tbody', {}, d.daftar.map(function (u) {
           var st = !u.aktif ? ['', 'Nonaktif'] : u.terkunci ? ['buruk', 'Terkunci'] : u.wajibGantiPin ? ['awas', 'PIN awal'] : ['baik', 'Aktif'];
-          return h('tr', {}, sel('Nama', h('b', {}, u.nama)), sel('Username', u.username), sel('Jalur', NAMA_JALUR[u.jalur]), sel('Status', h('span', { kelas: 'label ' + st[0] }, st[1])),
+          return h('tr', {}, sel('Nama', h('span', { kelas: 'baris', gaya: 'gap:8px' }, h('b', {}, u.nama), tandaVip(u))), sel('Username', u.username), sel('Jalur', NAMA_JALUR[u.jalur]), sel('Status', h('span', { kelas: 'label ' + st[0] }, st[1])),
             h('td', { kelas: 'aksi' }, h('span', { kelas: 'baris', gaya: 'gap:8px;justify-content:flex-end' },
               u.terkunci ? h('button', { kelas: 'tbl kecil', onclick: function () { aksiAdmin(this, 'apiAdminBukaKunci', u, 'Kunci akun dibuka.'); } }, 'Buka kunci') : null,
               u.aktif && u.peran !== 'admin' ? h('button', { kelas: 'tbl kecil', onclick: function () { tampilPin({ username: u.username, pin: u.pin, wajibGanti: u.wajibGantiPin }, u.nama); } }, 'Pesan WA') : null,
@@ -1032,17 +1059,19 @@ function formPeserta(u) {
   var nama = h('input', { value: u ? u.nama : '', maxlength: 60 }), user = h('input', { value: u ? u.username : '', autocapitalize: 'none', maxlength: 20 });
   var jalur = h('select', {}, Object.keys(NAMA_JALUR).map(function (k) { return h('option', { value: k, selected: u && u.jalur === k }, NAMA_JALUR[k]); }));
   var pin = isianPin(), durasi = h('input', { inputmode: 'numeric', value: u ? u.durasiKhusus : '' });
+  var status = h('select', { name: 'status' }, h('option', { value: 'standar' }, 'Standar'), h('option', { value: 'vip', selected: u && u.vip }, 'VIP'));
   var aktif = h('input', { type: 'checkbox', gaya: 'width:20px;height:20px', checked: !u || u.aktif });
   var simpan = h('button', { kelas: 'tbl utama', type: 'submit' }, u ? 'Simpan' : 'Tambah');
   dialog(u ? 'Ubah peserta' : 'Tambah peserta', h('form', { kelas: 'tumpuk', onsubmit: function (e) {
     e.preventDefault();
     galat.hidden = true;
-    var data = { id: u && u.id, nama: nama.value, username: user.value, jalur: jalur.value, durasiKhusus: durasi.value, pin: pin.value, aktif: aktif.checked };
+    var data = { id: u && u.id, nama: nama.value, username: user.value, jalur: jalur.value, durasiKhusus: durasi.value, status: status.value, pin: pin.value, aktif: aktif.checked };
     proses(simpan, 'Menyimpan...', panggil('apiAdminSimpanPeserta', { data: data })).then(function (r) {
       tutup();
       if (r.pin) tampilPin(r, nama.value.trim()).then(layarPeserta); else { beritahu('Perubahan disimpan.'); layarPeserta(); }
     }).catch(function (x) { if (x.kode === 'SESI_HABIS') tutup(); if (!tanganiSesi(x)) { galat.textContent = x.message; galat.hidden = false; } });
   } }, galat, isian('Nama', nama), isian('Username', user, 'Huruf, angka, titik, atau garis bawah.'), u ? null : isian('PIN (4 angka)', pin, 'Tentukan sendiri, atau kosongkan untuk PIN acak. Hindari 1234, 0000, dan tahun.'), isian('Jalur formasi', jalur, 'Menentukan syarat ambang batas.'), isian('Durasi khusus (menit)', durasi, 'Kosongkan untuk durasi biasa.'),
+    u && u.peran === 'admin' ? null : isian('Status', status, 'Standar: satu simulasi per hari. VIP: bebas.'),
     u ? h('label', { kelas: 'baris' }, aktif, 'Akun aktif') : null,
     h('div', { kelas: 'aksi' }, h('button', { kelas: 'tbl', type: 'button', onclick: function () { tutup(null); } }, 'Batal'), simpan)), null, { siap: function (t) { tutup = t; } });
 }
@@ -1068,7 +1097,7 @@ function layarHasilSemua() {
 var TAB_ADMIN = [['ringkasan', 'Ringkasan', function () { layarRingkasan(); }], ['peserta', 'Peserta', function () { layarPeserta(); }], ['soal', 'Soal', function () { layarSoal(); }],
   ['peringkat-admin', 'Peringkat', function () { layarPeringkat('peringkat-admin'); }], ['hasil', 'Hasil', function () { layarHasilSemua(); }]];
 function tabAdmin(menu) {
-  return h('nav', { kelas: 'saring tab', 'aria-label': 'Menu admin' }, TAB_ADMIN.map(function (t) {
+  return h('nav', { kelas: 'saring bagi tab', 'aria-label': 'Menu admin' }, TAB_ADMIN.map(function (t) {
     return h('button', { kelas: t[0] === menu ? 'on' : '', 'aria-current': t[0] === menu ? 'page' : null, onclick: t[2] }, t[1]);
   }));
 }
