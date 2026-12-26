@@ -57,6 +57,7 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 footer { padding: 24px max(20px, calc((100% - 76rem) / 2 + 20px)); background: var(--malam); color: #c3d1e0; font-size: .95rem; }
 footer p + p { margin-top: 8px; }
 footer a { color: #fff; }
+@media (max-width: 480px) { footer .pemisah { display: none; } footer .studio { display: block; } }
 
 @media (max-width: 35.99rem) { .jauh { display: none; } }
 @media (min-width: 56rem) {

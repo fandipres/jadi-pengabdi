@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jadi Pengabdi - Simulasi SKD</title>
+<meta name="theme-color" content="#123559">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon-180x180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --tinta:#13263d; --teks:#2b3b50; --redup:#5a6a7e; --garis:#d8dfe8; --garis-kuat:#8593a5; --latar:#f2f5f8; --kartu:#fff;
+  --utama:#1c4a7c; --utama-gelap:#123559; --utama-muda:#e6eef7; --aksen:#e3a03a;
+  --baik:#19734a; --baik-muda:#e3f3ea; --buruk:#b3362c; --buruk-muda:#fbeae8; --awas:#855200; --awas-muda:#fdf2dd;
+  --r1:8px; --r2:14px; --bayang:0 1px 2px rgba(19,38,61,.06),0 6px 20px rgba(19,38,61,.05);
+  --huruf-soal:17px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--latar);color:var(--teks);font:400 15px/1.55 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+h1{font-size:26px;line-height:1.25;font-weight:800;color:var(--tinta);letter-spacing:-.02em}
+h2{font-size:18px;line-height:1.35;font-weight:700;color:var(--tinta)}
+h3{font-size:15px;font-weight:700;color:var(--tinta)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+svg{display:block;flex:none}
+.redup{color:var(--redup)} .kecil{font-size:13px} .tebal{font-weight:700;color:var(--tinta)}
+.tumpuk{display:flex;flex-direction:column;gap:16px} .tumpuk.rapat{gap:6px} .tumpuk.lega{gap:24px}
+.baris{display:flex;align-items:center;gap:12px;flex-wrap:wrap} .baris.pisah{justify-content:space-between}
+
+.tbl{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:var(--r1);border:1px solid var(--garis-kuat);background:#fff;font-weight:600;color:var(--tinta);transition:background .15s}
+.tbl:hover{background:var(--utama-muda)}
+.tbl.utama{background:var(--utama);border-color:var(--utama);color:#fff} .tbl.utama:hover{background:var(--utama-gelap)}
+.tbl.bahaya{background:var(--buruk);border-color:var(--buruk);color:#fff} .tbl.bahaya:hover{background:#8f2a22}
+.tbl.polos{border-color:transparent;background:transparent;color:var(--utama);padding:9px 12px} .tbl.polos:hover{background:var(--utama-muda)}
+.tbl.penuh{width:100%} .tbl.kecil{min-height:40px;padding:6px 12px;font-size:14px}
+.tbl:disabled{opacity:.55;cursor:default}
+
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:var(--r2);padding:20px;box-shadow:var(--bayang)}
+.label{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:#e9eef4;color:var(--teks);white-space:nowrap}
+.label.baik{background:var(--baik-muda);color:var(--baik)} .label.buruk{background:var(--buruk-muda);color:var(--buruk)} .label.awas{background:var(--awas-muda);color:var(--awas)}
+.isian{display:flex;flex-direction:column;gap:6px;font-weight:600;color:var(--tinta)}
+.isian input,.isian select,.isian textarea{min-height:46px;padding:9px 12px;border:1px solid var(--garis-kuat);border-radius:var(--r1);background:#fff;font-weight:500;font-size:16px;width:100%}
+.isian small{font-weight:400;color:var(--redup)}
+.galat{background:var(--buruk-muda);color:var(--buruk);padding:10px 14px;border-radius:var(--r1);font-weight:600;font-size:14px}
+.info{background:var(--awas-muda);color:var(--awas);padding:10px 14px;border-radius:var(--r1);font-size:14px}
+.pin{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pin input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;font-size:16px}
+.pin span{height:56px;border:1px solid var(--garis-kuat);border-radius:var(--r1);display:grid;place-items:center;background:#fff}
+.pin span.isi::after{content:'';width:12px;height:12px;border-radius:50%;background:var(--tinta)}
+.pin input:focus~span.kini{border-color:var(--utama);box-shadow:0 0 0 3px var(--utama-muda)}
+
+/* Masuk */
+.masuk{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.masuk-kiri{background:var(--utama-gelap);color:#d5e1ee;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.masuk-kiri h1{color:#fff;font-size:34px;max-width:15em}
+.masuk-kanan{display:grid;place-items:center;padding:32px 20px}
+.masuk-kanan form{width:100%;max-width:360px}
+.peta{display:flex;flex-direction:column;gap:18px}
+.peta-baris{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.peta-baris b{color:#fff}
+.peta-kotak{display:grid;grid-template-columns:repeat(auto-fill,18px);gap:5px}
+.peta-kotak i{width:18px;height:18px;border-radius:4px;border:1.5px solid #54789f}
+.peta-kotak i.on{background:var(--aksen);border-color:var(--aksen)}
+.merek{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--tinta);letter-spacing:-.01em}
+.merek svg{color:var(--utama)} .merek .isi-logo{fill:#fff}
+.kecil a,.kaki a{color:inherit} .rapat{display:inline-block}
+.masuk-kiri .merek,.masuk-kiri .merek svg{color:#fff} .masuk-kiri .merek .isi-logo{fill:var(--utama)}
+
+/* Kerangka */
+.rangka{min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr)}
+.sisi{background:#fff;border-right:1px solid var(--garis);padding:22px 14px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh}
+.sisi .merek{padding:0 10px}
+.menu{display:flex;flex-direction:column;gap:4px}
+.menu button{display:flex;align-items:center;gap:12px;min-height:44px;padding:9px 12px;border:0;border-radius:var(--r1);background:transparent;font-weight:600;color:var(--redup);text-align:left}
+.menu button:hover{background:var(--latar)} .menu button.on{background:var(--utama-muda);color:var(--utama)}
+.isi{padding:32px;max-width:1080px;width:100%;margin:0 auto}
+.atas{display:none}
+.kaki{margin-top:32px;font-size:13px;color:var(--redup)}
+
+/* Beranda */
+.aktif{background:var(--utama-gelap);border-color:var(--utama-gelap);color:#d5e1ee} .aktif h2{color:#fff}
+.dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+/* Baris jumlah soal dan tombol menempel di bawah, supaya sejajar antarkartu. */
+.dua>.kartu>p:nth-of-type(2){margin-top:auto}
+.tiga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.angka{font-size:32px;line-height:1.1;font-weight:800;color:var(--tinta);letter-spacing:-.02em}
+.skor{display:flex;flex-direction:column;gap:8px}
+.bilah{position:relative;height:10px;border-radius:99px;background:#e2e8ef}
+.bilah i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--utama)}
+.bilah i.baik{background:var(--baik)} .bilah i.buruk{background:var(--buruk)}
+.bilah u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--tinta);border-radius:2px;box-shadow:0 0 0 2px #fff}
+.bilah.berbatas{margin-bottom:26px}
+.bilah u{text-decoration:none} .bilah em{position:absolute;top:18px;left:0;font-style:normal;font-size:13px;font-weight:700;color:var(--tinta);white-space:nowrap} .bilah em.kiri{left:auto;right:0}
+.putusan{display:flex;gap:14px;align-items:flex-start;border-radius:var(--r2);padding:18px 20px} .putusan.baik{background:var(--baik-muda);color:var(--baik)} .putusan.buruk{background:var(--buruk-muda);color:var(--buruk)} .putusan h2{color:inherit} .putusan p{color:var(--teks);margin-top:4px}
+.juara{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;font-weight:800;color:var(--tinta);background:#e9eef4} .juara.j1{background:var(--aksen)} .juara.j2{background:#c5d0dc} .juara.j3{background:#e2bf9c}
+tr.saya td{background:var(--utama-muda)}
+tr.garis-batas td{padding:6px 12px;text-align:center;font-size:13px;font-weight:700;color:var(--buruk);background:var(--buruk-muda);border-bottom:2px dashed var(--buruk)}
+.kosong{text-align:center;padding:36px 20px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.daftar{margin:0;padding-left:20px} .daftar li{margin:7px 0}
+
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;font-weight:600;color:var(--redup);text-align:left;padding:10px 12px;border-bottom:1px solid var(--garis);white-space:nowrap}
+td{padding:13px 12px;border-bottom:1px solid var(--garis)} tr:last-child td{border-bottom:0}
+.kartu.tabel{padding:6px 8px}
+td.kanan,th.kanan{text-align:right}
+
+/* Grafik riwayat */
+.grafik{position:relative;height:120px;margin:14px 8px 8px;border-bottom:1px solid var(--garis-kuat)}
+.grafik svg{position:absolute;inset:0;color:var(--utama);overflow:visible}
+.g-batas{position:absolute;left:-8px;right:-8px;border-top:2px dashed var(--garis-kuat)}
+.grafik button{position:absolute;width:24px;height:24px;margin:0 0 -12px -12px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,var(--utama) 0 4.5px,var(--kartu) 5px 6.5px,transparent 7px)}
+.grafik button:hover,.grafik button:focus-visible{z-index:2}
+.grafik button:hover::after,.grafik button:focus-visible::after{content:attr(data-ket);position:absolute;bottom:26px;left:0;width:max-content;padding:7px 10px;border-radius:var(--r1);background:var(--tinta);color:#fff;font-size:13px;line-height:1.4;text-align:left;white-space:pre} .grafik button.kiri::after{left:auto!important;right:0}
+
+/* Ujian */
+.ujian{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.u-atas{background:var(--utama-gelap);color:#d5e1ee;display:flex;align-items:center;gap:22px;padding:10px 24px}
+.u-atas .nama{flex:1;min-width:0} .u-atas .nama b{color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u-hitung{text-align:center;font-size:13px;line-height:1.3} .u-hitung b{display:block;font-size:18px;color:#fff}
+.waktu{background:#fff;color:var(--tinta);border-radius:var(--r1);padding:6px 14px;font-size:22px;font-weight:800;min-width:118px;text-align:center}
+.waktu.awas{background:var(--aksen)} .waktu.genting{background:var(--buruk);color:#fff}
+.u-isi{display:grid;grid-template-columns:minmax(0,1fr) 336px;min-height:0}
+.u-kiri{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.u-soal{overflow:auto;padding:26px 32px}
+.u-soal:focus{outline:0}
+.u-soal>div{max-width:780px;margin:0 auto}
+.u-aksi{background:#fff;border-top:1px solid var(--garis);padding:12px 32px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.u-nav{background:#fff;border-left:1px solid var(--garis);padding:20px;overflow:auto;display:flex;flex-direction:column;gap:18px}
+.teks-soal{font-size:var(--huruf-soal);line-height:1.7;color:var(--tinta);white-space:pre-line;overflow-wrap:anywhere}
+.gambar-soal{display:block;max-width:100%;width:340px;margin:18px 0 0}
+.opsi{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.opsi.bergambar{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.pilih{display:flex;align-items:flex-start;gap:14px;text-align:left;width:100%;min-height:52px;padding:11px 14px;background:#fff;border:1.5px solid var(--garis);border-radius:var(--r1);font-size:var(--huruf-soal);line-height:1.55;color:var(--tinta)}
+button.pilih:hover{border-color:var(--utama)}
+.pilih .huruf{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--garis-kuat);display:grid;place-items:center;font-size:14px;font-weight:700}
+.pilih.on{border-color:var(--utama);background:var(--utama-muda)} .pilih.on .huruf{background:var(--utama);border-color:var(--utama);color:#fff}
+.pilih img{width:100px;max-width:100%}
+.pilih .tulisan{flex:1;min-width:0;overflow-wrap:anywhere}
+.nomor{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.nomor button{position:relative;aspect-ratio:1;min-height:36px;border-radius:7px;border:1.5px dashed var(--buruk);background:#fff;color:var(--buruk);font-size:13px;font-weight:700;padding:0}
+.nomor button.sudah{border:1.5px solid var(--baik);background:var(--baik);color:#fff}
+.nomor button.kini{outline:3px solid var(--aksen);outline-offset:1px}
+.contoh-no{display:inline-block;width:14px;height:14px;border-radius:4px;border:1.5px dashed var(--buruk)} .contoh-no.sudah{background:var(--baik);border:0} .contoh-no.kini{border:3px solid var(--aksen)}
+.simpan-status{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--redup)} .simpan-status::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--baik)}
+.simpan-status.proses::before{background:var(--aksen)} .simpan-status.putus{color:var(--buruk);font-weight:600} .simpan-status.putus::before{background:var(--buruk)}
+.hanya-hp{display:none!important}
+
+/* Pembahasan */
+.saring{display:flex;gap:8px;overflow-x:auto;padding:3px} .saring button{flex:none;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--garis-kuat);background:#fff;font-weight:600;font-size:14px}
+.saring button.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.bahas .teks-soal,.bahas .pilih{font-size:16px} .bahas .pilih{min-height:0;border-width:1px}
+.bahas .pilih.benar{border:1.5px solid var(--baik);background:var(--baik-muda)} .bahas .pilih.salah{border:1.5px solid var(--buruk);background:var(--buruk-muda)}
+.penjelasan{border-top:1px solid var(--garis);margin-top:18px;padding-top:16px;line-height:1.7}
+
+/* Admin */
+.tab{margin-bottom:22px}
+.empat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.butir{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--garis)} .butir:first-child{padding-top:0} .butir:last-child{border-bottom:0;padding-bottom:0} .butir>.baris{flex:none}
+.butir.soal{width:100%;border-width:0 0 1px;background:none;text-align:left} .butir.soal:last-child{border:0} .butir.soal:hover b{color:var(--utama);text-decoration:underline}
+.potong{min-width:0;display:flex;flex-direction:column;gap:2px} .potong>span:nth-child(2){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.judul-soal{font-size:18px}
+.isian textarea{line-height:1.6;resize:vertical}
+.opsi-form{display:grid;grid-template-columns:20px minmax(0,1fr) 68px;gap:12px;align-items:center} .opsi-form img{width:110px}
+.opsi-form label{display:flex;flex-direction:column;align-items:center;gap:4px} .opsi-form select{min-height:44px;width:100%;border:1px solid var(--garis-kuat);border-radius:var(--r1);background:#fff;padding:0 8px} .opsi-form input{width:22px;height:22px}
+
+/* Dialog, notifikasi, pemuatan */
+.tirai{position:fixed;inset:0;background:rgba(13,27,44,.55);display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+.dialog{background:#fff;border-radius:var(--r2);padding:24px;width:100%;max-width:440px;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 60px rgba(13,27,44,.3)}
+.dialog .aksi{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.pin-besar{font-size:38px;font-weight:800;letter-spacing:.25em;text-align:center;color:var(--tinta);background:var(--latar);border-radius:var(--r1);padding:14px 0 14px .25em}
+#notifikasi{position:fixed;left:50%;top:72px;pointer-events:none;transform:translateX(-50%);z-index:30;width:max-content;max-width:calc(100vw - 32px)}
+#notifikasi div{background:var(--tinta);color:#fff;padding:12px 18px;border-radius:var(--r1);font-weight:600;box-shadow:0 8px 24px rgba(13,27,44,.25)}
+.tulang{background:#e2e8ef;border-radius:var(--r2);animation:napas 1.2s ease-in-out infinite alternate} @keyframes napas{to{opacity:.5}}
+
+@media(max-width:900px){
+  .masuk{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .masuk-kiri{padding:22px 20px;gap:14px} .masuk-kiri h1{font-size:22px} .masuk-kiri .peta,.masuk-kiri .kecil{display:none}
+  .masuk-kanan{place-items:start center}
+  .rangka{display:block} .sisi{position:fixed;inset:auto 0 0 0;height:auto;z-index:10;border-right:0;border-top:1px solid var(--garis);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+  .sisi .merek{display:none} .menu{flex-direction:row;gap:2px} .menu button{flex:1;min-width:0;flex-direction:column;gap:3px;font-size:11.5px;padding:6px 0;text-align:center}
+  .atas{display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid var(--garis);padding:12px 16px}
+  .isi{padding:20px 16px 100px} h1{font-size:22px}
+  .dua{grid-template-columns:1fr}
+  .u-isi{grid-template-columns:1fr} .u-atas{padding:8px 14px;gap:12px} .waktu{font-size:18px;min-width:96px;padding:6px 10px}
+  .u-hitung.belum{display:none} .u-hitung b{font-size:16px}
+  .u-soal{padding:18px 16px} .u-aksi{padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px} .u-aksi .tbl{padding:9px 12px} .u-aksi .utama{flex:1}
+  .u-nav{display:none} .u-nav.buka{display:flex;position:fixed;inset:0;z-index:15;border:0}
+  .hanya-hp{display:inline-flex!important} .hanya-laptop{display:none!important}
+}
+@media(max-width:640px){
+  .tiga{grid-template-columns:1fr} .empat{grid-template-columns:1fr 1fr;gap:12px}
+  .butir{flex-direction:column;align-items:stretch;gap:8px} .butir>.label{align-self:flex-start}
+  .kartu{padding:16px}
+  .kartu.tabel{background:transparent;border:0;box-shadow:none;padding:0}
+  .tabel table,.tabel tbody,.tabel tr,.tabel td{display:block} .tabel thead{display:none}
+  .tabel tr{background:#fff;border:1px solid var(--garis);border-radius:var(--r2);padding:12px 16px;margin-bottom:12px}
+  .tabel td{border:0;padding:5px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:right} .tabel td::before{content:attr(data-l);color:var(--redup);font-size:13px;font-weight:600;text-align:left}
+  .tabel td.aksi::before{content:none} .tabel td.aksi>*{flex:1}
+  .tabel tr.saya{background:var(--utama-muda);border-color:var(--utama)} .tabel tr.garis-batas{padding:0;border-color:transparent;background:transparent} .tabel tr.garis-batas td{display:block;border-radius:var(--r1);text-align:center} .tabel tr.garis-batas td::before{content:none}
+  .dialog .aksi .tbl{flex:1}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="lapisan"></div>
+<div id="notifikasi" role="status" aria-live="polite"></div>
+<script>
+/* Catatan: jangan memakai dua garis miring berurutan di file ini, karena HtmlService dapat salah membacanya. */
+(function () {
+'use strict';
+
+var NAMA_APLIKASI = 'Jadi Pengabdi';
+var NAMA_SUBTES = { TWK: 'Tes Wawasan Kebangsaan', TIU: 'Tes Intelegensia Umum', TKP: 'Tes Karakteristik Pribadi' };
+var NAMA_JALUR = { umum: 'Umum', cumlaude: 'Cumlaude', diaspora: 'Diaspora', disabilitas: 'Penyandang disabilitas', papua: 'Putra/putri Papua' };
+var SUBTES = ['TWK', 'TIU', 'TKP'];
+var app = document.getElementById('app');
+var token = null, saya = null, halaman = 0;
+
+/* ---------- Alat bantu ---------- */
+
+function h(tag, sifat) {
+  var el = document.createElement(tag);
+  Object.keys(sifat || {}).forEach(function (k) {
+    var v = sifat[k];
+    if (v === null || v === undefined || v === false) return;
+    if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+    else if (k === 'kelas') el.className = v;
+    else if (k === 'gaya') el.style.cssText = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  });
+  for (var i = 2; i < arguments.length; i++) pasang(el, arguments[i]);
+  return el;
+}
+function pasang(el, anak) {
+  if (Array.isArray(anak)) anak.forEach(function (a) { pasang(el, a); });
+  else if (anak !== null && anak !== undefined && anak !== false) el.appendChild(anak.nodeType ? anak : document.createTextNode(String(anak)));
+}
+function ganti(el) {
+  el.textContent = '';
+  for (var i = 1; i < arguments.length; i++) pasang(el, arguments[i]);
+}
+
+var JALUR_IKON = {
+  beranda: 'M3 11l9-8 9 8v10h-6v-6H9v6H3z', riwayat: 'M12 7v5l3 2M3 12a9 9 0 1 0 3-6.7M3 4v4h4', akun: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6',
+  peringkat: 'M7 4h10v5a5 5 0 0 1-10 0zM7 6H3c0 3 1.500 5 4 5M17 6h4c0 3-1.500 5-4 5M12 14v4M8 21h8',
+  peserta: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 3.5a4 4 0 0 1 0 7M22 21c0-3-1.500-5-4-5.700', hasil: 'M5 21V11M12 21V4M19 21v-7',
+  admin: 'M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4',
+  kiri: 'M15 5l-7 7 7 7', kanan: 'M9 5l7 7-7 7', kisi: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', tutup: 'M5 5l14 14M19 5L5 19', cek: 'M4 12l5 5L20 6', layar: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'
+};
+function svg(isi, ukuran, sifat) {
+  var NS = 'http:/' + '/www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', ukuran); s.setAttribute('height', ukuran); s.setAttribute('aria-hidden', 'true');
+  isi.forEach(function (x) {
+    var e = document.createElementNS(NS, x[0]);
+    Object.keys(x[1]).forEach(function (k) { e.setAttribute(k, x[1][k]); });
+    s.appendChild(e);
+  });
+  return s;
+}
+function ikon(n, ukuran) {
+  return svg([['path', { d: JALUR_IKON[n], fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }]], ukuran || 20);
+}
+/* Logo: huruf j dari kotak nomor soal, di dalam bingkai supaya sejajar dengan nama. Titiknya adalah soal yang sedang dikerjakan. Berkas induk ada di brand-kit. */
+function merek() {
+  var kotak = [[2, 0], [2, 1], [2, 2], [2, 3], [1, 3], [0, 3], [0, 2]].map(function (k, i) {
+    return ['rect', { x: 5.82 + k[0] * 4.21, y: 3.9 + k[1] * 4.21, width: 3.57, height: 3.57, rx: 0.9, fill: '#e3a03a', 'class': i ? 'isi-logo' : '' }];
+  });
+  return h('span', { kelas: 'merek' }, svg([['rect', { width: 24, height: 24, rx: 5.4, fill: 'currentColor' }]].concat(kotak), 34), NAMA_APLIKASI);
+}
+
+function simpanan(kunci, nilai) {
+  try {
+    if (nilai === undefined) return JSON.parse(localStorage.getItem('rt_' + kunci));
+    if (nilai === null) localStorage.removeItem('rt_' + kunci);
+    else localStorage.setItem('rt_' + kunci, JSON.stringify(nilai));
+  } catch (e) { /* Penyimpanan browser tidak tersedia; aplikasi tetap berjalan tanpa cadangan lokal. */ }
+  return null;
+}
+
+var SERVER = location.hostname === 'localhost' ? '/exec' : 'https:/' + '/script.google.com/macros/s/AKfycbzxhDY_5Za3llkWn_s_qEg8vTql2B9qv-QufqBiNlQ-AUlzows6mGWIVj-G2ThHty_Z/exec';
+
+/* Memanggil server. Galat dari aplikasi membawa .kode; gangguan jaringan memakai kode JARINGAN. */
+function panggil(nama, p) {
+  return new Promise(function (ya, tidak) {
+    function gagal(kode, pesan) { var e = new Error(pesan); e.kode = kode; tidak(e); }
+    var selesai = false, batas = setTimeout(function () { if (!selesai) { selesai = true; gagal('JARINGAN', 'Server tidak merespons. Periksa koneksi, lalu coba lagi.'); } }, 60000);
+    function akhir(fn) { return function (x) { if (selesai) return; selesai = true; clearTimeout(batas); fn(x); }; }
+    /* Tanpa kuki akun Google dan tanpa header JSON, karena Apps Script tidak melayani preflight CORS. */
+    fetch(SERVER, { method: 'POST', credentials: 'omit', body: JSON.stringify({ fungsi: nama, data: Object.assign({ token: token }, p) }) })
+      .then(function (r) { return r.json(); })
+      .then(akhir(function (r) { if (r.ok) ya(r.data); else gagal(r.kode, r.pesan); }), akhir(function () { gagal('JARINGAN', 'Tidak dapat menghubungi server. Periksa koneksi, lalu coba lagi.'); }));
+  });
+}
+
+function beritahu(teks) {
+  var el = h('div', {}, teks);
+  ganti(document.getElementById('notifikasi'), el);
+  setTimeout(function () { el.remove(); }, 4000);
+}
+
+/* Menutup dialog tanpa memilih apa pun, sekaligus melepas pendengar tombolnya. */
+var dialogTerbuka = [];
+function tutupSemuaDialog() { dialogTerbuka.slice().forEach(function (buang) { buang(); }); }
+
+/* aksi: [{teks, jenis, nilai}]; tombol dengan jalan menjalankan fungsi itu tanpa menutup dialog. Mengembalikan nilai tombol yang ditekan, atau null bila ditutup dengan Escape. */
+function dialog(judul, isi, aksi, opsi) {
+  return new Promise(function (ya) {
+    var sebelum = document.activeElement;
+    function buang() { tirai.remove(); document.removeEventListener('keydown', tombol, true); dialogTerbuka.splice(dialogTerbuka.indexOf(buang), 1); }
+    function tutup(v) { buang(); if (sebelum && sebelum.focus) sebelum.focus(); ya(v); }
+    function tombol(e) {
+      e.stopPropagation();
+      if (e.key === 'Escape' && !(opsi && opsi.wajib)) tutup(null);
+      if (e.key === 'Tab') {
+        var f = tirai.querySelectorAll('button,input,select'), a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      }
+    }
+    var tirai = h('div', { kelas: 'tirai' }, h('div', { kelas: 'dialog', role: 'dialog', 'aria-modal': 'true', 'aria-label': judul },
+      h('h2', {}, judul), isi, aksi && h('div', { kelas: 'aksi' }, aksi.map(function (a) {
+        return h('button', { kelas: 'tbl ' + (a.jenis || ''), onclick: a.jalan || function () { tutup(a.nilai); } }, a.teks);
+      }))));
+    dialogTerbuka.push(buang);
+    if (opsi && opsi.siap) opsi.siap(tutup);
+    document.getElementById('lapisan').appendChild(tirai);
+    document.addEventListener('keydown', tombol, true);
+    var fokus = tirai.querySelector('input,select') || tirai.querySelector('.aksi button:last-child');
+    if (fokus) fokus.focus();
+  });
+}
+
+/* Mencegah tombol ditekan dua kali selama proses berjalan. */
+function proses(tombol, teks, janji) {
+  var isi = Array.prototype.slice.call(tombol.childNodes);
+  tombol.disabled = true;
+  ganti(tombol, teks);
+  function pulih() { tombol.disabled = false; ganti(tombol, isi); }
+  return janji.then(function (x) { pulih(); return x; }, function (e) { pulih(); throw e; });
+}
+
+/* Menangani galat umum. Mengembalikan true bila sudah ditangani dengan berpindah layar. */
+function tanganiSesi(e) {
+  if (e.kode === 'SESI_HABIS') { token = null; simpanan('token', null); layarMasuk(e.message); return true; }
+  if (e.kode === 'GANTI_PIN') { layarGantiPin(true); return true; }
+  return false;
+}
+
+function dua(n) { return (n < 10 ? '0' : '') + n; }
+function jamMenit(ms) {
+  var d = Math.max(0, Math.ceil(ms / 1000));
+  return dua(Math.floor(d / 3600)) + ':' + dua(Math.floor(d / 60) % 60) + ':' + dua(d % 60);
+}
+function lama(ms) {
+  var d = Math.round(ms / 1000), m = Math.floor(d / 60);
+  return m ? m + ' mnt ' + (d % 60) + ' dtk' : d + ' dtk';
+}
+/* Semua waktu ditampilkan dalam WIB, sama dengan sheet Rekap. */
+function tanggal(ms) { return new Date(ms).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB'; }
+function jamSekarang(server) {
+  var geser = server - Date.now(), el = h('p', { kelas: 'redup' });
+  function segar() {
+    var d = new Date(Date.now() + geser);
+    el.textContent = d.toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + d.toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' }) + ' WIB';
+  }
+  segar();
+  var detik = setInterval(function () { if (el.isConnected) segar(); else clearInterval(detik); }, 5000);
+  return el;
+}
+function gambar(kode, kelas, alt) { return h('img', { kelas: kelas, alt: alt, src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(kode) }); }
+
+function kotakPin(label, nama) {
+  var kotak = [0, 1, 2, 3].map(function () { return h('span', { 'aria-hidden': 'true' }); });
+  function segar() {
+    input.value = input.value.replace(/\D/g, '').slice(0, 4);
+    kotak.forEach(function (k, i) { k.className = (i < input.value.length ? 'isi ' : '') + (i === Math.min(input.value.length, 3) ? 'kini' : ''); });
+  }
+  var input = h('input', { type: 'password', inputmode: 'numeric', maxlength: 4, autocomplete: 'off', name: nama, 'aria-label': label, oninput: segar });
+  var el = h('div', { kelas: 'isian' }, label, h('div', { kelas: 'pin' }, input, kotak));
+  segar();
+  el.input = input;
+  el.kosongkan = function () { input.value = ''; segar(); };
+  return el;
+}
+function keterangan() {
+  return h('span', {}, 'Simulasi latihan keluarga, bukan situs resmi pemerintah. ', h('span', { kelas: 'rapat' }, 'Bagian dari ', h('a', { href: 'https:/' + '/www.fandipres.my.id', target: '_blank', rel: 'noopener' }, 'Presly Studio'), '.'));
+}
+function isian(label, input, bantuan) { return h('label', { kelas: 'isian' }, label, input, bantuan && h('small', {}, bantuan)); }
+
+/* ---------- Masuk ---------- */
+
+function layarMasuk(pesan) {
+  halaman++;
+  hentikanUjian();
+  saya = null;
+  var galat = h('div', { kelas: 'galat', role: 'alert', hidden: !pesan }, pesan || '');
+  var user = h('input', { name: 'username', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false' });
+  var pin = kotakPin('PIN', 'pin'), tombol = h('button', { kelas: 'tbl utama penuh', type: 'submit' }, 'Masuk');
+  function kirim(e) {
+    e.preventDefault();
+    galat.hidden = true;
+    if (!user.value.trim() || pin.input.value.length < 4) { galat.textContent = 'Isi username dan 4 angka PIN.'; galat.hidden = false; return; }
+    proses(tombol, 'Memeriksa...', panggil('apiLogin', { username: user.value, pin: pin.input.value })).then(function (r) {
+      token = r.token; saya = r.pengguna;
+      simpanan('token', token);
+      if (saya.wajibGantiPin) layarGantiPin(true); else layarBeranda();
+    }).catch(function (x) { galat.textContent = x.message; galat.hidden = false; pin.kosongkan(); pin.input.focus(); });
+  }
+  function peta(s, n) {
+    var k = [];
+    for (var i = 0; i < n; i++) k.push(h('i', { kelas: i < n * 0.6 ? 'on' : '' }));
+    return h('div', { kelas: 'peta-baris' }, h('b', {}, s), h('div', { kelas: 'peta-kotak' }, k));
+  }
+  ganti(app, h('main', { kelas: 'masuk' },
+    h('section', { kelas: 'masuk-kiri' }, merek(),
+      h('div', { kelas: 'tumpuk lega' }, h('h1', {}, '110 soal, 100 menit. Biasakan sebelum hari ujian.'), h('div', { kelas: 'peta', 'aria-hidden': 'true' }, peta('TWK', 30), peta('TIU', 35), peta('TKP', 45))),
+      h('p', { kelas: 'kecil' }, keterangan())),
+    h('section', { kelas: 'masuk-kanan' }, h('form', { kelas: 'tumpuk', onsubmit: kirim },
+      h('div', { kelas: 'tumpuk rapat' }, h('h2', {}, 'Masuk ke akun Anda'), h('p', { kelas: 'redup' }, 'Gunakan username dan PIN dari admin.')),
+      galat, isian('Username', user), pin, tombol,
+      h('p', { kelas: 'redup kecil' }, 'Lupa PIN? Minta admin meresetnya.'),
+      h('p', { kelas: 'redup kecil hanya-hp' }, keterangan())))));
+  user.focus();
+}
+
+function formGantiPin(selesai) {
+  var galat = h('div', { kelas: 'galat', role: 'alert', hidden: true });
+  var a = kotakPin('PIN lama', 'lama'), b = kotakPin('PIN baru', 'baru'), c = kotakPin('Ulangi PIN baru', 'ulang');
+  var tombol = h('button', { kelas: 'tbl utama penuh', type: 'submit' }, 'Simpan PIN baru');
+  return h('form', { kelas: 'tumpuk', onsubmit: function (e) {
+    e.preventDefault();
+    galat.hidden = true;
+    if (b.input.value !== c.input.value) { galat.textContent = 'PIN baru dan ulangannya tidak sama.'; galat.hidden = false; return; }
+    proses(tombol, 'Menyimpan...', panggil('apiGantiPin', { pinLama: a.input.value, pinBaru: b.input.value })).then(function () {
+      [a, b, c].forEach(function (x) { x.kosongkan(); });
+      beritahu('PIN berhasil diganti.');
+      selesai();
+    }).catch(function (x) { if (!tanganiSesi(x)) { galat.textContent = x.message; galat.hidden = false; } });
+  } }, galat, a, b, c, h('p', { kelas: 'redup kecil' }, 'Hindari angka berurutan, angka kembar, dan tahun lahir. Jangan pakai PIN ATM.'), tombol);
+}
+
+function layarGantiPin() {
+  halaman++;
+  ganti(app, h('main', { kelas: 'masuk-kanan', gaya: 'min-height:100vh' }, h('div', { kelas: 'kartu tumpuk lega', gaya: 'width:100%;max-width:420px' },
+    merek(), h('div', { kelas: 'tumpuk rapat' }, h('h2', {}, 'Buat PIN Anda sendiri'), h('p', { kelas: 'redup' }, 'PIN awal hanya berlaku untuk masuk pertama kali.')), formGantiPin(layarBeranda))));
+}
+
+/* ---------- Kerangka halaman ---------- */
+
+function rangka(menu, muat) {
+  hentikanUjian();
+  var nomor = ++halaman;
+  var daftar = [['beranda', 'Beranda', layarBeranda], ['riwayat', 'Riwayat', layarRiwayat], ['peringkat', 'Peringkat', function () { layarPeringkat('peringkat'); }], ['akun', 'Akun', layarAkun]];
+  if (saya && saya.peran === 'admin') daftar.splice(3, 0, ['admin', 'Admin', layarRingkasan]);
+  var tab = TAB_ADMIN.some(function (t) { return t[0] === menu; }) ? tabAdmin(menu) : null, induk = tab ? 'admin' : menu;
+  var isi = h('main', { kelas: 'isi' }, tab, h('div', { kelas: 'tumpuk', 'aria-label': 'Memuat' },
+    h('div', { kelas: 'tulang', gaya: 'height:34px;width:55%' }), h('div', { kelas: 'tulang', gaya: 'height:150px' }), h('div', { kelas: 'tulang', gaya: 'height:210px' })));
+  ganti(app, h('div', { kelas: 'rangka' },
+    h('div', { kelas: 'atas' }, merek(), h('span', { kelas: 'redup kecil' }, saya ? saya.nama : '')),
+    h('div', { kelas: 'sisi' }, merek(), h('nav', { kelas: 'menu' }, daftar.map(function (d) {
+      return h('button', { 'data-menu': d[0], kelas: d[0] === induk ? 'on' : '', 'aria-current': d[0] === induk ? 'page' : null, onclick: d[2] }, ikon(d[0]), d[1]);
+    }))), isi));
+  scrollTo(0, 0);
+  muat().then(function (el) {
+    if (nomor !== halaman) return;
+    ganti(isi, tab, el, h('p', { kelas: 'kaki' }, keterangan()));
+  }).catch(function (e) {
+    if (nomor !== halaman || tanganiSesi(e)) return;
+    ganti(isi, tab, h('div', { kelas: 'kartu kosong' }, h('h2', {}, 'Halaman belum dapat dimuat'), h('p', { kelas: 'redup' }, e.message),
+      h('button', { kelas: 'tbl utama', onclick: function () { rangka(menu, muat); } }, 'Coba lagi')));
+  });
+}
+
+function labelAmbang(t) {
+  if (t.ambang === 'ya') return h('span', { kelas: 'label baik' }, 'Memenuhi ambang batas');
+  if (t.ambang === 'tidak') return h('span', { kelas: 'label buruk' }, 'Belum memenuhi');
+  return h('span', { kelas: 'label' }, 'Paket contoh');
+}
+function jumlahSoal(j) { return j.TWK + j.TIU + j.TKP; }
+
+/* s: 'TWK', 'TIU', 'TKP', atau 'total'. Garis tegak menandai passing grade. */
+function bilahSkor(t, s) {
+  var total = s === 'total', batas = t.batasNilai[s] || 0, nilai = total ? t.total : t.skor[s], maks = total ? t.maks.TWK + t.maks.TIU + t.maks.TKP : t.maks[s];
+  var contoh = t.ambang === 'tidak berlaku', warna = batas ? (nilai >= batas ? 'baik' : 'buruk') : '';
+  return h('div', { kelas: 'skor' },
+    h('div', { kelas: 'baris pisah' }, h('h3', {}, total ? 'Total' : s), batas ? h('span', { kelas: 'label ' + warna }, nilai >= batas ? 'Tercapai' : 'Kurang ' + (batas - nilai) + ' poin') : null),
+    h('div', {}, h('span', { kelas: 'angka' }, nilai), h('span', { kelas: 'redup' }, ' dari ' + maks)),
+    h('div', { kelas: 'bilah' + (batas ? ' berbatas' : '') }, h('i', { kelas: warna, gaya: 'width:' + (maks ? nilai / maks * 100 : 0) + '%' }),
+      batas ? h('u', { gaya: 'left:' + batas / maks * 100 + '%' }, h('em', { kelas: batas / maks > 0.6 ? 'kiri' : '' }, (contoh ? 'Batas setara ' : 'Batas lulus ') + batas)) : null),
+    batas ? null : h('span', { kelas: 'redup kecil' }, total ? '' : NAMA_SUBTES[s] + (contoh ? '' : ', tanpa batas tersendiri')));
+}
+
+function putusanAmbang(t) {
+  if (t.ambang === 'tidak berlaku') return h('p', { kelas: 'info' }, 'Ini paket contoh. Garis batas diperkecil sebanding dengan jumlah soal, hanya untuk gambaran, dan bukan penentu kelulusan.');
+  var kurang = Object.keys(t.syarat).map(function (k) { return [k === 'total' ? 'total' : k, t.syarat[k] - (k === 'total' ? t.total : t.skor[k])]; }).filter(function (x) { return x[1] > 0; });
+  return h('section', { kelas: 'putusan ' + (kurang.length ? 'buruk' : 'baik') }, ikon(kurang.length ? 'tutup' : 'cek', 26), h('div', {},
+    h('h2', {}, kurang.length ? 'Belum memenuhi passing grade' : 'Memenuhi passing grade'),
+    h('p', {}, kurang.length ? 'Kurang ' + kurang.map(function (x) { return x[1] + ' poin ' + x[0]; }).join(', ') + '. Semua batas harus tercapai supaya dapat bersaing ke seleksi berikutnya (SKB).'
+      : 'Nilai ini memenuhi syarat minimal untuk bersaing ke seleksi berikutnya (SKB). Penentunya tetap peringkat nilai di antara pelamar formasi yang sama.')));
+}
+
+/* ---------- Beranda ---------- */
+
+function layarBeranda() {
+  rangka('beranda', function () {
+    return panggil('apiBeranda').then(function (d) {
+      saya = d.pengguna;
+      if (saya.peran === 'admin' && !document.querySelector('[data-menu=admin]')) setTimeout(layarBeranda, 0);
+      var akhir = d.riwayat[0], el = h('div', { kelas: 'tumpuk lega' });
+      var hari = d.tanggalUjian ? Math.ceil((new Date(d.tanggalUjian + 'T00:00:00+07:00') - d.sekarang) / 86400000) : NaN;
+      pasang(el, h('div', { kelas: 'baris pisah' }, h('div', { kelas: 'tumpuk rapat' }, h('h1', {}, 'Halo, ' + saya.nama), jamSekarang(d.sekarang)), hari >= 0 ? h('span', { kelas: 'label awas' }, hari ? hari + ' hari menuju ujian' : 'Ujian hari ini') : null));
+      if (d.aktif) {
+        var lanjut = h('button', { kelas: 'tbl', onclick: function () { bukaUjian(lanjut, 'apiLanjutkan'); } }, 'Lanjutkan tes');
+        pasang(el, h('section', { kelas: 'kartu aktif baris pisah' }, h('div', {}, h('h2', {}, d.aktif.paket + ' masih berjalan'),
+          h('p', {}, d.aktif.terjawab + ' dari ' + d.aktif.jumlah + ' soal terjawab. Waktu tetap berjalan, sisa ' + Math.max(0, Math.ceil((d.aktif.batas - d.sekarang) / 60000)) + ' menit.')), lanjut));
+      }
+      if (akhir) {
+        pasang(el, h('section', { kelas: 'kartu tumpuk' },
+          h('div', { kelas: 'baris pisah' }, h('div', {}, h('h2', {}, 'Hasil terakhir'), h('p', { kelas: 'redup kecil' }, akhir.paket + ', ' + tanggal(akhir.selesai) + '. Terpakai ' + lama(akhir.durasi) + ', sisa ' + lama(akhir.sisa))), labelAmbang(akhir)),
+          h('div', { kelas: 'tiga' }, SUBTES.map(function (s) { return bilahSkor(akhir, s); })),
+          h('div', {}, h('button', { kelas: 'tbl kecil', onclick: function () { layarHasil(akhir.id, 'riwayat'); } }, 'Lihat hasil dan pembahasan'))));
+      }
+      pasang(el, h('section', { kelas: 'tumpuk' }, h('h2', {}, 'Mulai tes'), d.paket.length
+        ? h('div', { kelas: 'dua' }, d.paket.reverse().map(function (p) { return kartuPaket(p, d); }))
+        : h('div', { kelas: 'kartu kosong' }, h('h3', {}, 'Belum ada paket aktif'), h('p', { kelas: 'redup' }, 'Admin perlu mengaktifkan paket soal terlebih dahulu.'))));
+      return el;
+    });
+  });
+}
+
+function kartuPaket(p, d) {
+  var lalu = d.riwayat.filter(function (t) { return t.paketId === p.id; }), jalan = d.aktif && d.aktif.paketId === p.id;
+  var terbaik = lalu.reduce(function (a, t) { return Math.max(a, t.total); }, 0);
+  return h('article', { kelas: 'kartu tumpuk' },
+    h('div', { kelas: 'baris pisah' }, h('h3', {}, p.nama), h('span', { kelas: 'label ' + (jalan ? 'awas' : lalu.length ? 'baik' : '') }, jalan ? 'Sedang berjalan' : lalu.length ? 'Selesai ' + lalu.length + ' kali' : 'Belum dikerjakan')),
+    h('p', { kelas: 'redup' }, p.keterangan),
+    h('p', {}, h('span', { kelas: 'tebal' }, jumlahSoal(p.jumlah) + ' soal'), ' dalam ', h('span', { kelas: 'tebal' }, p.durasi + ' menit'), lalu.length ? h('span', { kelas: 'redup' }, '. Nilai terbaik ' + terbaik) : null),
+    h('button', { kelas: 'tbl ' + (d.aktif ? '' : 'utama'), disabled: !!d.aktif, onclick: function () { layarPetunjuk(p, d); } }, d.aktif ? 'Selesaikan tes berjalan dulu' : lalu.length ? 'Kerjakan lagi' : 'Mulai simulasi'));
+}
+
+function layarPetunjuk(p, d) {
+  rangka('beranda', function () {
+    var mulai = h('button', { kelas: 'tbl utama', disabled: true, onclick: function () { bukaUjian(mulai, 'apiMulai', { paketId: p.id }); } }, 'Mulai mengerjakan');
+    var siap = h('input', { type: 'checkbox', gaya: 'width:20px;height:20px;flex:none', onchange: function () { mulai.disabled = !siap.checked; } });
+    var syarat = Object.keys(d.syarat).map(function (k) { return (k === 'total' ? 'total' : k) + ' minimal ' + d.syarat[k]; }).join(', ');
+    return Promise.resolve(h('div', { kelas: 'tumpuk lega', gaya: 'max-width:720px' },
+      h('div', { kelas: 'tumpuk rapat' }, h('h1', {}, p.nama), h('p', { kelas: 'redup' }, jumlahSoal(p.jumlah) + ' soal, ' + p.durasi + ' menit untuk semua subtes')),
+      h('section', { kelas: 'kartu tabel' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Subtes'), h('th', {}, 'Jumlah'), h('th', {}, 'Penilaian'))), h('tbody', {}, SUBTES.map(function (s) {
+        return h('tr', {}, h('td', { 'data-l': 'Subtes' }, h('span', { kelas: 'tebal' }, s)), h('td', { 'data-l': 'Jumlah' }, p.jumlah[s] + ' soal'), h('td', { 'data-l': 'Penilaian' }, s === 'TKP' ? 'Tiap pilihan bernilai 1-5' : 'Benar 5, salah 0'));
+      })))),
+      h('section', { kelas: 'kartu' }, h('h2', {}, 'Sebelum mulai'), h('ul', { kelas: 'daftar' },
+        h('li', {}, 'Jawaban baru tercatat setelah Anda menekan ', h('b', {}, 'Simpan & Lanjutkan'), '.'),
+        h('li', {}, 'Tidak ada pengurangan nilai, jadi jangan biarkan soal kosong.'),
+        h('li', {}, 'Waktu tetap berjalan walaupun halaman ditutup. Anda dapat masuk lagi dan melanjutkan.'),
+        h('li', {}, 'Saat waktu habis, jawaban yang sudah disimpan dikirim otomatis.'),
+        h('li', {}, p.lengkap ? 'Syarat jalur ' + NAMA_JALUR[saya.jalur] + ': ' + syarat + '.' : 'Ini paket contoh, sehingga ambang batas tidak berlaku.'))),
+      h('label', { kelas: 'baris', gaya: 'flex-wrap:nowrap;cursor:pointer' }, siap, h('span', {}, 'Saya sudah membaca petunjuk dan siap mengerjakan.')),
+      h('div', { kelas: 'baris' }, mulai, h('button', { kelas: 'tbl polos', onclick: layarBeranda }, 'Kembali'))));
+  });
+}
+
+function bukaUjian(tombol, api, p) {
+  var t0 = Date.now();
+  proses(tombol, 'Menyiapkan soal...', panggil(api, p)).then(function (d) { layarUjian(d, t0); }).catch(function (e) {
+    if (tanganiSesi(e)) return;
+    beritahu(e.message);
+    if (e.kode === 'TES_SELESAI' || e.kode === 'MASIH_BERJALAN') layarBeranda();
+  });
+}
+
+/* ---------- Ujian ---------- */
+
+var U = null;
+function hentikanUjian() {
+  if (!U) return;
+  clearInterval(U.detak); clearTimeout(U.jadwal);
+  document.removeEventListener('keydown', U.tombol);
+  document.removeEventListener('visibilitychange', U.pindah);
+  removeEventListener('beforeunload', U.keluar);
+  tutupSemuaDialog();
+  U = null;
+}
+
+function layarUjian(d, t0) {
+  halaman++;
+  hentikanUjian();
+  var cad = simpanan('cadangan');
+  /* Cadangan lokal hanya dipakai bila berasal dari sesi terakhir dan lebih baru daripada data server. */
+  var pulih = cad && cad.tesId === d.tesId && cad.sesi === d.sesiSebelumnya && cad.nomorKirim > d.nomorKirim;
+  var u = U = {
+    d: d, no: 0, jawaban: pulih ? cad.jawaban : d.jawaban, waktu: pulih ? cad.waktu : d.waktu, pindahTab: pulih ? cad.pindahTab : d.pindahTab,
+    nomor: Math.max(d.nomorKirim, pulih ? cad.nomorKirim : 0), kotor: pulih, mengirim: false, gagal: 0, pilihan: '', masukSoal: Date.now(), ditutup: false, peringatan: {}
+  };
+  sesuaikanJam(d.sekarang, t0);
+
+  var nomorPertama = d.soal.findIndex(function (q) { return !u.jawaban[q.id]; });
+  u.no = nomorPertama < 0 ? 0 : nomorPertama;
+
+  var el = u.el = {
+    waktu: h('div', { kelas: 'waktu', role: 'timer', 'aria-label': 'Sisa waktu' }), sudah: h('b'), belum: h('b'), soal: h('div'), wadah: h('div', { kelas: 'u-soal', tabindex: -1 }),
+    status: h('span', { kelas: 'simpan-status' }, 'Tersimpan'), nomor: h('div', { kelas: 'tumpuk' }), nav: h('aside', { kelas: 'u-nav', 'aria-label': 'Navigasi nomor soal' })
+  };
+  u.tombolNo = [];
+  SUBTES.forEach(function (s) {
+    var k = h('div', { kelas: 'nomor' });
+    d.soal.forEach(function (q, i) {
+      if (q.subtes === s) k.appendChild(u.tombolNo[i] = h('button', { onclick: function () { el.nav.classList.remove('buka'); pindahKe(i); } }, i + 1));
+    });
+    if (k.childNodes.length) pasang(el.nomor, h('div', { kelas: 'tumpuk rapat' }, h('h3', {}, s), k));
+  });
+  pasang(el.nav, [
+    h('div', { kelas: 'baris pisah' }, h('h2', {}, 'Nomor soal'), h('button', { kelas: 'tbl kecil hanya-hp', 'aria-label': 'Tutup navigasi', onclick: function () { el.nav.classList.remove('buka'); } }, ikon('tutup', 18))),
+    h('div', { kelas: 'baris kecil', gaya: 'gap:8px 14px' }, [['', 'Belum'], ['sudah', 'Sudah'], ['kini', 'Dibuka']].map(function (x) { return h('span', { kelas: 'baris', gaya: 'gap:6px' }, h('i', { kelas: 'contoh-no ' + x[0] }), x[1]); })),
+    el.nomor, h('button', { kelas: 'tbl bahaya penuh', onclick: konfirmasiSelesai }, 'Selesai ujian')]);
+  el.wadah.appendChild(el.soal);
+
+  ganti(app, h('div', { kelas: 'ujian' },
+    h('header', { kelas: 'u-atas' }, h('div', { kelas: 'nama' }, h('b', {}, saya ? saya.nama : ''), h('span', { kelas: 'kecil' }, d.paket)),
+      h('div', { kelas: 'u-hitung' }, el.sudah, 'Dijawab'), h('div', { kelas: 'u-hitung belum' }, el.belum, 'Belum'), el.waktu),
+    h('div', { kelas: 'u-isi' }, h('div', { kelas: 'u-kiri' }, el.wadah,
+      h('div', { kelas: 'u-aksi' },
+        h('div', { kelas: 'baris hanya-laptop' }, h('button', { kelas: 'tbl', onclick: function () { pindahKe(U.no - 1); } }, ikon('kiri', 18), 'Sebelumnya'), el.status),
+        h('button', { kelas: 'tbl hanya-hp', 'aria-label': 'Buka navigasi nomor', onclick: function () { el.nav.classList.add('buka'); } }, ikon('kisi')),
+        h('div', { kelas: 'baris', gaya: 'flex:1;justify-content:flex-end;flex-wrap:nowrap;gap:8px' }, h('button', { kelas: 'tbl', onclick: lewati }, 'Lewati'), h('button', { kelas: 'tbl utama', onclick: simpanLanjut }, 'Simpan & Lanjutkan')))),
+      el.nav)));
+
+  u.tombol = function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('.tirai')) return;
+    var i = 'abcde'.indexOf(e.key.toLowerCase());
+    if (e.key.length === 1 && i >= 0) pilih(U.d.soal[U.no].opsi[i].id);
+    else if (e.key === 'ArrowRight') lewati();
+    else if (e.key === 'ArrowLeft') pindahKe(U.no - 1);
+    else if (e.key === 'Enter' && (e.target === document.body || e.target === U.el.wadah || e.target.classList.contains('pilih'))) { e.preventDefault(); simpanLanjut(); }
+  };
+  u.pindah = function () { if (document.hidden) { catatWaktu(); U.pindahTab++; tandaiKotor(); } else { U.masukSoal = Date.now(); detak(); } };
+  u.keluar = function (e) { if (U.kotor || U.mengirim) { e.preventDefault(); e.returnValue = ''; } };
+  document.addEventListener('keydown', u.tombol);
+  document.addEventListener('visibilitychange', u.pindah);
+  addEventListener('beforeunload', u.keluar);
+  u.detak = setInterval(detak, 500);
+  tampilSoal();
+  if (pulih) { beritahu('Jawaban yang belum terkirim berhasil dipulihkan.'); tandaiKotor(); }
+  detak();
+}
+
+function sesuaikanJam(server, t0) { U.selisih = server - (t0 + Date.now()) / 2; }
+
+function detak() {
+  if (!U || U.ditutup) return;
+  var sisa = U.d.batas - (Date.now() + U.selisih), w = U.el.waktu;
+  w.textContent = jamMenit(sisa);
+  w.className = 'waktu' + (sisa <= 300000 ? ' genting' : sisa <= 600000 ? ' awas' : '');
+  [10, 5].forEach(function (m) {
+    if (sisa <= m * 60000 && !U.peringatan[m]) { U.peringatan[m] = true; if (sisa > (m - 1) * 60000) beritahu('Sisa waktu ' + m + ' menit.'); }
+  });
+  if (sisa <= 0) kirimSelesai(true);
+}
+
+function catatWaktu() {
+  var id = U.d.soal[U.no].id;
+  if (!document.hidden || U.masukSoal) U.waktu[id] = (U.waktu[id] || 0) + (Date.now() - U.masukSoal) / 1000;
+  U.masukSoal = Date.now();
+}
+
+function tampilSoal() {
+  var q = U.d.soal[U.no], ukuran = simpanan('huruf') || 17;
+  U.pilihan = U.jawaban[q.id] || '';
+  document.documentElement.style.setProperty('--huruf-soal', ukuran + 'px');
+  function huruf(n) { return function () { simpanan('huruf', n); document.documentElement.style.setProperty('--huruf-soal', n + 'px'); }; }
+  U.opsi = {};
+  ganti(U.el.soal,
+    h('div', { kelas: 'baris pisah', gaya: 'margin-bottom:18px' }, h('div', {}, h('h2', {}, 'Soal ' + (U.no + 1) + ' dari ' + U.d.soal.length), h('span', { kelas: 'redup kecil' }, NAMA_SUBTES[q.subtes])),
+      h('div', { kelas: 'baris', gaya: 'gap:4px' }, [[16, 'A-', 'Huruf kecil'], [17, 'A', 'Huruf sedang'], [20, 'A+', 'Huruf besar']].map(function (x) { return h('button', { kelas: 'tbl polos kecil', 'aria-label': x[2], onclick: huruf(x[0]) }, x[1]); }),
+        document.fullscreenEnabled ? h('button', { kelas: 'tbl polos kecil hanya-laptop', 'aria-label': 'Layar penuh', onclick: function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); } }, ikon('layar', 18)) : null)),
+    h('p', { kelas: 'teks-soal' }, q.teks), q.gambar ? gambar(q.gambar, 'gambar-soal', 'Gambar soal') : null,
+    h('div', { kelas: 'opsi' + (q.opsi[0].svg ? ' bergambar' : ''), role: 'radiogroup', 'aria-label': 'Pilihan jawaban' }, q.opsi.map(function (o, i) {
+      return U.opsi[o.id] = h('button', { kelas: 'pilih', role: 'radio', onclick: function () { pilih(o.id); } }, h('span', { kelas: 'huruf' }, 'ABCDE'[i]), isiOpsi(o, 'ABCDE'[i]));
+    })));
+  U.el.wadah.scrollTop = 0;
+  /* Fokus dipindah ke soal supaya Enter menyimpan jawaban, bukan menekan ulang nomor yang baru diklik. */
+  U.el.wadah.focus({ preventScroll: true });
+  tandaiPilihan();
+  segarkanNomor();
+}
+function isiOpsi(o, huruf) { return h('span', { kelas: 'tulisan' }, o.svg ? gambar(o.svg, '', 'Gambar pilihan ' + huruf) : o.teks); }
+
+function tandaiPilihan() {
+  Object.keys(U.opsi).forEach(function (id) { U.opsi[id].classList.toggle('on', id === U.pilihan); U.opsi[id].setAttribute('aria-checked', id === U.pilihan); });
+}
+function pilih(id) { U.pilihan = id; tandaiPilihan(); }
+
+function segarkanNomor() {
+  var n = 0;
+  U.d.soal.forEach(function (q, i) {
+    var sudah = !!U.jawaban[q.id];
+    if (sudah) n++;
+    U.tombolNo[i].className = (sudah ? 'sudah' : '') + (i === U.no ? ' kini' : '');
+    U.tombolNo[i].setAttribute('aria-label', 'Soal ' + (i + 1) + (sudah ? ', sudah dijawab' : ', belum dijawab'));
+  });
+  U.el.sudah.textContent = n;
+  U.el.belum.textContent = U.d.soal.length - n;
+}
+
+function simpanPilihan() {
+  var q = U.d.soal[U.no];
+  if (U.pilihan && U.jawaban[q.id] !== U.pilihan) { U.jawaban[q.id] = U.pilihan; tandaiKotor(); }
+}
+function buka(i) { catatWaktu(); U.no = i; tampilSoal(); }
+
+function pindahKe(i) {
+  if (i < 0 || i >= U.d.soal.length || U.ditutup) return;
+  if (U.pilihan === (U.jawaban[U.d.soal[U.no].id] || '')) return buka(i);
+  dialog('Simpan jawaban nomor ' + (U.no + 1) + '?', h('p', {}, 'Anda sudah memilih jawaban, tetapi belum menyimpannya.'),
+    [{ teks: 'Jangan simpan', nilai: 'buang' }, { teks: 'Simpan', jenis: 'utama', nilai: 'simpan' }]).then(function (v) {
+    if (!v || !U || U.ditutup) return;
+    if (v === 'simpan') simpanPilihan();
+    buka(i);
+  });
+}
+function lewati() { if (U.no + 1 < U.d.soal.length) pindahKe(U.no + 1); else pindahKe(0); }
+function simpanLanjut() {
+  if (U.ditutup) return;
+  if (!U.pilihan) return beritahu('Pilih jawaban dulu, atau tekan Lewati.');
+  simpanPilihan();
+  if (U.no + 1 < U.d.soal.length) buka(U.no + 1);
+  else { segarkanNomor(); konfirmasiSelesai(); }
+}
+
+function muatan() {
+  catatWaktu();
+  U.nomor++;
+  var m = { tesId: U.d.tesId, sesi: U.d.sesi, nomorKirim: U.nomor, jawaban: Object.assign({}, U.jawaban), waktu: Object.assign({}, U.waktu), pindahTab: U.pindahTab };
+  simpanan('cadangan', m);
+  return m;
+}
+function status(kelas, teks) { U.el.status.className = 'simpan-status ' + kelas; U.el.status.textContent = teks; }
+
+function tandaiKotor() {
+  U.kotor = true;
+  simpanan('cadangan', { tesId: U.d.tesId, sesi: U.d.sesi, nomorKirim: U.nomor + 1, jawaban: U.jawaban, waktu: U.waktu, pindahTab: U.pindahTab });
+  if (!U.gagal) status('proses', 'Menyimpan...');
+  jadwalkan(3000);
+}
+function jadwalkan(ms) { if (!U.jadwal && !U.mengirim) U.jadwal = setTimeout(kirim, ms); }
+
+function kirim() {
+  var u = U, t0 = Date.now();
+  u.jadwal = null;
+  if (u.ditutup || !u.kotor) return;
+  u.mengirim = true; u.kotor = false;
+  panggil('apiSimpan', muatan()).then(function (r) {
+    u.mengirim = false;
+    if (U !== u || u.ditutup) return;
+    if (r.habis) return bukaHasilSelesai(u.d.tesId, 'Waktu ujian sudah habis.');
+    if (u.gagal) beritahu('Koneksi pulih. Jawaban sudah tersimpan.');
+    u.gagal = 0;
+    sesuaikanJam(r.sekarang, t0);
+    if (u.kotor) jadwalkan(3000); else status('', 'Tersimpan');
+  }).catch(function (e) {
+    u.mengirim = false; u.kotor = true;
+    if (U !== u || u.ditutup) return;
+    if (e.kode === 'TES_SELESAI') return bukaHasilSelesai(u.d.tesId, 'Tes ini sudah diselesaikan.');
+    if (e.kode === 'PERANGKAT_LAIN') return perangkatLain();
+    if (tanganiSesi(e)) return;
+    u.gagal++;
+    status('putus', 'Koneksi terputus, mencoba lagi');
+    if (u.gagal === 1) beritahu('Koneksi terputus. Lanjutkan mengerjakan, jawaban akan dikirim ulang.');
+    jadwalkan(Math.min(30000, 3000 * Math.pow(2, u.gagal - 1)));
+  });
+}
+
+function perangkatLain() {
+  U.ditutup = true;
+  dialog('Tes dibuka di tempat lain', h('p', {}, 'Tes ini baru saja dibuka di perangkat atau tab lain. Supaya jawaban tidak saling menimpa, hanya satu yang dapat dipakai.'),
+    [{ teks: 'Ke beranda', nilai: 'keluar' }, { teks: 'Lanjutkan di sini', jenis: 'utama', nilai: 'sini' }], { wajib: true }).then(function (v) {
+    if (v === 'keluar') return layarBeranda();
+    var t0 = Date.now();
+    panggil('apiLanjutkan').then(function (d) { layarUjian(d, t0); }).catch(function (e) { if (!tanganiSesi(e)) { beritahu(e.message); layarBeranda(); } });
+  });
+}
+
+function konfirmasiSelesai() {
+  if (U.ditutup) return;
+  var belumSimpan = U.pilihan !== (U.jawaban[U.d.soal[U.no].id] || '');
+  var kosong = U.d.soal.filter(function (q) { return !U.jawaban[q.id]; }).length;
+  dialog('Selesaikan ujian?', h('div', { kelas: 'tumpuk' },
+    kosong ? h('p', {}, h('b', {}, kosong + ' soal belum dijawab.'), ' Jawaban kosong bernilai 0.') : h('p', {}, 'Semua soal sudah dijawab.'),
+    belumSimpan ? h('p', { kelas: 'info' }, 'Pilihan pada nomor ' + (U.no + 1) + ' belum disimpan.') : null,
+    h('p', {}, 'Setelah selesai, jawaban tidak dapat diubah lagi.')),
+    [{ teks: 'Kembali ke soal', nilai: false }, { teks: 'Selesaikan', jenis: 'bahaya', nilai: true }]).then(function (v) { if (v && U && !U.ditutup) kirimSelesai(false); });
+}
+
+function kirimSelesai(habis) {
+  var u = U, isi = h('p', {}, 'Mengirim jawaban. Jangan tutup halaman ini.');
+  u.ditutup = true;
+  tutupSemuaDialog();
+  dialog(habis ? 'Waktu habis' : 'Menyelesaikan ujian', isi, null, { wajib: true });
+  var data = muatan(), kali = 0;
+  (function coba() {
+    panggil('apiSelesai', data).then(function () { bukaHasilSelesai(u.d.tesId); }).catch(function (e) {
+      if (U !== u) return;
+      if (e.kode === 'PERANGKAT_LAIN') { tutupSemuaDialog(); return perangkatLain(); }
+      if (tanganiSesi(e)) return;
+      kali++;
+      isi.textContent = 'Koneksi bermasalah. Mencoba lagi (percobaan ' + (kali + 1) + '). Jawaban Anda aman, jangan tutup halaman ini.';
+      setTimeout(coba, Math.min(15000, 2000 * kali));
+    });
+  })();
+}
+function bukaHasilSelesai(id, pesan) {
+  simpanan('cadangan', null);
+  hentikanUjian();
+  if (pesan) beritahu(pesan);
+  layarHasil(id, 'riwayat');
+}
+
+/* ---------- Hasil dan pembahasan ---------- */
+
+function layarHasil(id, menu) {
+  rangka(menu, function () {
+    return panggil('apiHasil', { tesId: id }).then(function (t) {
+      var el = h('div', { kelas: 'tumpuk lega' });
+      pasang(el, h('div', { kelas: 'baris pisah' }, h('div', {}, h('h1', {}, t.paket), h('p', { kelas: 'redup' }, (saya && t.penggunaId !== saya.id ? t.nama + '. ' : '') + 'Mulai ' + tanggal(t.mulai) + ', selesai ' + tanggal(t.selesai))), labelAmbang(t)));
+      if (t.status === 'kedaluwarsa') pasang(el, h('p', { kelas: 'info' }, 'Waktu habis sebelum ujian diselesaikan. Nilai dihitung dari jawaban yang sudah tersimpan.'));
+      pasang(el, putusanAmbang(t));
+      pasang(el, h('section', { kelas: 'kartu tumpuk lega' },
+        h('div', { kelas: 'tiga' }, SUBTES.map(function (s) { return bilahSkor(t, s); })),
+        t.syarat.total ? bilahSkor(t, 'total') : null,
+        h('div', { kelas: 'baris pisah', gaya: 'border-top:1px solid var(--garis);padding-top:18px' },
+          t.syarat.total ? null : h('div', {}, h('p', { kelas: 'redup kecil' }, 'Total poin'), h('span', { kelas: 'angka' }, t.total), h('span', { kelas: 'redup' }, ' dari ' + (t.maks.TWK + t.maks.TIU + t.maks.TKP))),
+          h('div', {}, h('p', { kelas: 'redup kecil' }, 'Terjawab'), h('b', {}, t.terjawab + ' dari ' + t.soal.length)),
+          h('div', {}, h('p', { kelas: 'redup kecil' }, 'Waktu terpakai'), h('b', {}, lama(t.durasi))),
+          h('div', {}, h('p', { kelas: 'redup kecil' }, 'Sisa waktu'), h('b', {}, lama(t.sisa))),
+          h('div', {}, h('p', { kelas: 'redup kecil' }, 'Pindah tab'), h('b', {}, t.pindahTab + ' kali')))));
+      pasang(el, h('section', { kelas: 'tumpuk' }, h('h2', {}, 'Hasil per materi'), h('div', { kelas: 'kartu tumpuk' }, t.materi.map(function (m) {
+        var persen = Math.round(m.poin / m.maks * 100);
+        return h('div', { kelas: 'skor' }, h('div', { kelas: 'baris pisah' }, h('span', {}, h('b', {}, m.materi), h('span', { kelas: 'redup' }, ' ' + m.subtes)),
+          h('span', { kelas: 'redup' }, m.subtes === 'TKP' ? 'rata-rata ' + (m.poin / m.jumlah).toFixed(1).replace('.', ',') + ' poin' : m.tepat + ' dari ' + m.jumlah + ' benar')),
+          h('div', { kelas: 'bilah' }, h('i', { gaya: 'width:' + persen + '%' })));
+      }))));
+      pasang(el, pembahasan(t.soal));
+      return el;
+    });
+  });
+}
+
+function pembahasan(soal) {
+  var wadah = h('div', { kelas: 'tumpuk' });
+  var filter = [['Semua', function () { return true; }], ['Belum tepat', function (q) { return q.jawaban && q.poin < 5; }], ['Kosong', function (q) { return !q.jawaban; }]]
+    .concat(SUBTES.map(function (s) { return [s, function (q) { return q.subtes === s; }]; }));
+  function pakai(i) {
+    tombol.forEach(function (t, j) { t.classList.toggle('on', i === j); t.setAttribute('aria-pressed', i === j); });
+    var hasil = soal.map(function (q, n) { return [q, n + 1]; }).filter(function (x) { return filter[i][1](x[0]); });
+    ganti(wadah, hasil.length ? hasil.map(function (x) { return kartuBahas(x[0], x[1]); }) : h('div', { kelas: 'kartu kosong' }, h('p', { kelas: 'redup' }, 'Tidak ada soal pada pilihan ini.')));
+  }
+  var tombol = filter.map(function (f, i) { return h('button', { onclick: function () { pakai(i); } }, f[0] + ' (' + soal.filter(f[1]).length + ')'); });
+  pakai(0);
+  return h('section', { kelas: 'tumpuk' }, h('h2', {}, 'Pembahasan'), h('div', { kelas: 'saring' }, tombol), wadah);
+}
+
+/* kepala menggantikan judul nomor dan hasil jawaban, dipakai pratinjau admin. */
+function kartuBahas(q, no, kepala) {
+  var tkp = q.subtes === 'TKP';
+  return h('article', { kelas: 'kartu bahas' },
+    kepala || h('div', { kelas: 'baris pisah', gaya: 'margin-bottom:12px' }, h('div', {}, h('h3', {}, 'Soal ' + no), h('span', { kelas: 'redup kecil' }, q.subtes + ', ' + q.materi + (q.waktu ? ', ' + lama(q.waktu * 1000) : ''))),
+      h('span', { kelas: 'label ' + (!q.jawaban ? '' : q.poin === 5 ? 'baik' : tkp ? 'awas' : 'buruk') }, !q.jawaban ? 'Kosong' : tkp ? q.poin + ' poin' : q.poin ? 'Benar' : 'Salah')),
+    h('p', { kelas: 'teks-soal' }, q.teks), q.gambar ? gambar(q.gambar, 'gambar-soal', 'Gambar soal') : null,
+    h('div', { kelas: 'opsi' }, q.opsi.map(function (o, i) {
+      var milik = o.id === q.jawaban, kunci = o.id === q.kunci;
+      var ket = [milik ? 'Jawaban Anda' : '', kunci ? (tkp ? 'Terbaik' : 'Kunci') : ''].filter(Boolean).join(', ');
+      return h('div', { kelas: 'pilih' + (kunci ? ' benar' : milik ? (tkp ? ' on' : ' salah') : '') }, h('span', { kelas: 'huruf' }, 'ABCDE'[i]),
+        h('span', { kelas: 'tulisan' }, isiOpsi(o, 'ABCDE'[i]), ket || tkp ? h('span', { kelas: 'kecil tebal', gaya: 'display:block' }, [tkp ? o.poin + ' poin' : '', ket].filter(Boolean).join(', ')) : null));
+    })),
+    h('div', { kelas: 'penjelasan' }, h('h3', {}, 'Penjelasan'), h('p', {}, q.pembahasan)));
+}
+
+/* ---------- Riwayat dan akun ---------- */
+
+function tabelRiwayat(daftar, menu, denganNama) {
+  var kolom = [denganNama && 'Peserta', 'Tes', 'Mulai', 'TWK', 'TIU', 'TKP', 'Total', 'Terpakai', 'Sisa', 'Status', ''].filter(function (x) { return x !== false && x !== undefined; });
+  function sel(l, isi) { return h('td', { 'data-l': l }, isi); }
+  return h('div', { kelas: 'kartu tabel', gaya: 'overflow-x:auto' }, h('table', {}, h('thead', {}, h('tr', {}, kolom.map(function (k) { return h('th', {}, k); }))),
+    h('tbody', {}, daftar.map(function (t) {
+      return h('tr', {}, denganNama && sel('Peserta', h('b', {}, t.nama)), sel('Tes', h('span', {}, h('span', { kelas: 'tebal' }, t.ke ? 'Tes ke-' + t.ke : t.paket), t.ke ? h('span', { kelas: 'redup kecil', gaya: 'display:block' }, t.paket) : null)), sel('Mulai', tanggal(t.mulai)),
+        SUBTES.map(function (s) { return sel(s, t.skor[s]); }), sel('Total', h('b', {}, t.total)), sel('Terpakai', lama(t.durasi)), sel('Sisa', lama(t.sisa)), sel('Status', labelAmbang(t)),
+        h('td', { kelas: 'aksi' }, h('button', { kelas: 'tbl kecil', onclick: function () { layarHasil(t.id, menu); } }, 'Lihat')));
+    }))));
+}
+
+/* Grafik nilai per tes. Setiap titik adalah satu simulasi, dan mengetuknya membuka hasilnya. daftar: terbaru di depan. */
+function grafikRiwayat(daftar, menu) {
+  var penuh = daftar.filter(function (t) { return t.ke; }), tes = penuh.slice(0, 10).reverse(), akhir = tes[tes.length - 1];
+  if (!tes.length) return null;
+  if (tes.length < 2) return h('p', { kelas: 'info' }, 'Grafik perkembangan nilai muncul setelah simulasi kedua.');
+  function satu(s) {
+    var total = s === 'total', maks = total ? akhir.maks.TWK + akhir.maks.TIU + akhir.maks.TKP : akhir.maks[s], batas = akhir.batasNilai[s];
+    function nilai(t) { return total ? t.total : t.skor[s]; }
+    function x(i) { return i / (tes.length - 1) * 100; }
+    function y(n) { return Math.min(100, n / maks * 100); }
+    var beda = nilai(akhir) - nilai(tes[tes.length - 2]);
+    var garis = svg([['polyline', { points: tes.map(function (t, i) { return x(i) + ',' + (100 - y(nilai(t))); }).join(' '), fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke' }]], '100%');
+    garis.setAttribute('viewBox', '0 0 100 100'); garis.setAttribute('preserveAspectRatio', 'none');
+    return h('div', { kelas: 'kartu tumpuk rapat' }, h('div', { kelas: 'baris pisah' }, h('h3', {}, total ? 'Total' : s), batas ? h('span', { kelas: 'redup kecil' }, 'Batas ' + batas) : null),
+      h('p', {}, h('span', { kelas: 'angka' }, nilai(akhir)), h('span', { kelas: 'redup' }, ' dari ' + maks)),
+      h('p', { kelas: 'redup kecil' }, beda ? (beda > 0 ? 'Naik ' : 'Turun ') + Math.abs(beda) + ' dari tes sebelumnya' : 'Sama dengan tes sebelumnya'),
+      h('div', { kelas: 'grafik' }, garis, batas ? h('div', { kelas: 'g-batas', gaya: 'bottom:' + y(batas) + '%' }) : null,
+        tes.map(function (t, i) {
+          var ket = 'Tes ke-' + t.ke + ': ' + nilai(t) + '\n' + tanggal(t.mulai);
+          return h('button', { kelas: x(i) > 50 ? 'kiri' : '', gaya: 'left:' + x(i) + '%;bottom:' + y(nilai(t)) + '%', 'data-ket': ket, 'aria-label': (total ? 'Total, ' : s + ', ') + ket, onclick: function () { layarHasil(t.id, menu); } });
+        })),
+      h('div', { kelas: 'baris pisah redup kecil' }, h('span', {}, 'Tes ke-' + tes[0].ke), h('span', {}, 'Tes ke-' + akhir.ke)));
+  }
+  return h('section', { kelas: 'tumpuk' }, h('h2', {}, 'Perkembangan nilai'), h('div', { kelas: 'empat' }, ['total'].concat(SUBTES).map(satu)),
+    h('p', { kelas: 'redup kecil' }, (penuh.length > 10 ? 'Menampilkan 10 simulasi terakhir. ' : '') + 'Ketuk titik untuk membuka hasil tesnya. Garis putus-putus adalah passing grade.'));
+}
+
+function layarRiwayat() {
+  rangka('riwayat', function () {
+    return panggil('apiBeranda').then(function (d) {
+      return h('div', { kelas: 'tumpuk lega' }, h('h1', {}, 'Riwayat tes'), d.riwayat.length ? [grafikRiwayat(d.riwayat, 'riwayat'), tabelRiwayat(d.riwayat, 'riwayat')]
+        : h('div', { kelas: 'kartu kosong' }, h('h2', {}, 'Belum ada tes yang selesai'), h('p', { kelas: 'redup' }, 'Nilai dan pembahasan akan tersimpan di sini.'), h('button', { kelas: 'tbl utama', onclick: layarBeranda }, 'Mulai simulasi')));
+    });
+  });
+}
+
+function layarPeringkat(menu) {
+  rangka(menu, function () {
+    return panggil('apiPeringkat').then(function (d) {
+      var el = h('div', { kelas: 'tumpuk lega' }, h('h1', {}, 'Peringkat'));
+      if (!d.aktif) { pasang(el, h('div', { kelas: 'kartu kosong' }, h('p', { kelas: 'redup' }, 'Admin sedang menyembunyikan peringkat.'))); return el; }
+      if (!d.terbaik.length) { pasang(el, h('div', { kelas: 'kartu kosong' }, h('h2', {}, 'Belum ada peringkat'), h('p', { kelas: 'redup' }, 'Peringkat muncul setelah ada simulasi yang selesai. Paket Contoh tidak dihitung.'), h('button', { kelas: 'tbl utama', onclick: layarBeranda }, 'Mulai simulasi'))); return el; }
+      var wadah = h('div');
+      var tombol = [['terbaik', 'Nilai terbaik'], ['pertama', 'Tes pertama'], ['terakhir', 'Tes terakhir']].map(function (x) { return h('button', { 'data-jenis': x[0], onclick: function () { segar(x[0]); } }, x[1]); });
+      function segar(jenis) {
+        tombol.forEach(function (t) { var on = t.getAttribute('data-jenis') === jenis; t.classList.toggle('on', on); t.setAttribute('aria-pressed', on); });
+        ganti(wadah, tabelPeringkat(d[jenis]));
+      }
+      segar('terbaik');
+      pasang(el, [h('div', { kelas: 'saring' }, tombol), wadah,
+        d.belum.length ? h('p', {}, h('b', {}, 'Belum mengerjakan: '), d.belum.join(', ')) : null,
+        h('p', { kelas: 'redup kecil' }, 'Urutan: memenuhi passing grade, total nilai, lalu TKP, TIU, TWK, dan waktu tercepat. Soal tiap orang berbeda, tetapi jumlah soal per materinya sama.')]);
+      return el;
+    });
+  });
+}
+function tabelPeringkat(daftar) {
+  var adaBatas = daftar.some(function (e) { return e.ambang === 'ya'; }) && daftar.some(function (e) { return e.ambang === 'tidak'; }), isi = [];
+  function sel(l, x) { return h('td', { 'data-l': l }, x); }
+  daftar.forEach(function (e, i) {
+    if (adaBatas && e.ambang === 'tidak' && daftar[i - 1].ambang === 'ya') isi.push(h('tr', { kelas: 'garis-batas' }, h('td', { colspan: 10 }, 'Batas passing grade')));
+    isi.push(h('tr', { kelas: e.saya ? 'saya' : '' }, sel('Peringkat', h('span', { kelas: 'juara j' + (i + 1) }, i + 1)), sel('Nama', h('span', {}, h('b', {}, e.nama), e.saya ? h('span', { kelas: 'redup' }, ' (Anda)') : null)),
+      sel('Total', h('b', {}, e.total)), SUBTES.map(function (s) { return sel(s, e.skor[s]); }), sel('Tes', h('span', { gaya: 'white-space:nowrap' }, 'ke-' + e.ke + ' dari ' + e.kali)), sel('Mulai', tanggal(e.mulai)), sel('Durasi', lama(e.durasi)), sel('Status', labelAmbang(e))));
+  });
+  return h('div', { kelas: 'kartu tabel', gaya: 'overflow-x:auto' }, h('table', {}, h('thead', {}, h('tr', {}, ['#', 'Nama', 'Total', 'TWK', 'TIU', 'TKP', 'Tes', 'Mulai', 'Durasi', 'Status'].map(function (k) { return h('th', {}, k); }))), h('tbody', {}, isi)));
+}
+
+function layarAkun() {
+  rangka('akun', function () {
+    var keluar = h('button', { kelas: 'tbl', onclick: function () {
+      function bersih() { token = null; simpanan('token', null); layarMasuk(); }
+      proses(keluar, 'Keluar...', panggil('apiLogout')).then(bersih, bersih);
+    } }, 'Keluar dari akun');
+    return Promise.resolve(h('div', { kelas: 'tumpuk lega', gaya: 'max-width:460px' }, h('h1', {}, 'Akun'),
+      h('section', { kelas: 'kartu tumpuk' }, h('div', {}, h('h2', {}, saya.nama), h('p', { kelas: 'redup' }, saya.username + ', jalur ' + NAMA_JALUR[saya.jalur])), h('div', {}, keluar)),
+      h('section', { kelas: 'kartu tumpuk' }, h('h2', {}, 'Ganti PIN'), formGantiPin(function () {}))));
+  });
+}
+
+/* ---------- Admin ---------- */
+
+function pesanAkun(r, nama) {
+  return ['Halo ' + nama + ',', '', 'Berikut akun Jadi Pengabdi untuk latihan simulasi SKD CPNS.', '', 'Alamat website: https:/' + '/jadi-pengabdi.fandipres.my.id', 'Username: ' + r.username, 'PIN: ' + (r.pin || 'yang sudah diberikan sebelumnya'), '',
+    'Buka alamat website itu, tekan "Mulai simulasi", lalu masuk dengan username dan PIN di atas.' + (r.wajibGanti ? ' PIN ini harus diganti saat pertama masuk.' : ''),
+    'Kerjakan Paket Contoh (15 menit) dulu untuk mengenal caranya, lalu lanjut ke Simulasi Acak (100 menit).', '', 'PIN ini jangan dibagikan ke orang lain.'].join('\n');
+}
+function tampilPin(r, nama) {
+  var pesan = h('textarea', { rows: 9, readonly: true }, pesanAkun(r, nama));
+  /* navigator.clipboard bisa diblokir di browser dalam aplikasi seperti WhatsApp, jadi memakai execCommand. */
+  function salin() {
+    pesan.select();
+    beritahu(document.execCommand('copy') ? 'Pesan disalin.' : 'Belum tersalin. Tekan lama teksnya, lalu pilih Salin.');
+  }
+  return dialog('Akun ' + r.username, h('div', { kelas: 'tumpuk' }, r.pin ? h('div', { kelas: 'pin-besar' }, r.pin) : null,
+    h('p', {}, r.pin ? 'Pesan ini bisa dibuka lagi lewat tombol Pesan WA, selama peserta belum mengganti PIN-nya.' : 'PIN ini dibuat sendiri oleh peserta, jadi tidak bisa ditampilkan. Kalau peserta lupa, buat yang baru lewat tombol Ganti PIN.'), isian('Pesan untuk peserta', pesan)),
+  [{ teks: 'Salin pesan', jalan: salin }, { teks: 'Selesai', jenis: 'utama', nilai: true }], { wajib: true });
+}
+function isianPin() {
+  var x = h('input', { name: 'pinbaru', inputmode: 'numeric', maxlength: 4, autocomplete: 'off', oninput: function () { x.value = x.value.replace(/\D/g, ''); } });
+  return x;
+}
+
+function layarPeserta() {
+  rangka('peserta', function () {
+    return panggil('apiAdminPeserta').then(function (d) {
+      function sel(l, isi) { return h('td', { 'data-l': l }, isi); }
+      return h('div', { kelas: 'tumpuk lega' },
+        h('div', { kelas: 'baris pisah' }, h('h1', {}, 'Peserta'), h('button', { kelas: 'tbl utama', onclick: function () { formPeserta(null); } }, 'Tambah peserta')),
+        h('div', { kelas: 'kartu tabel' }, h('table', {}, h('thead', {}, h('tr', {}, ['Nama', 'Username', 'Jalur', 'Status', ''].map(function (k) { return h('th', {}, k); }))), h('tbody', {}, d.daftar.map(function (u) {
+          var st = !u.aktif ? ['', 'Nonaktif'] : u.terkunci ? ['buruk', 'Terkunci'] : u.wajibGantiPin ? ['awas', 'PIN awal'] : ['baik', 'Aktif'];
+          return h('tr', {}, sel('Nama', h('b', {}, u.nama)), sel('Username', u.username), sel('Jalur', NAMA_JALUR[u.jalur]), sel('Status', h('span', { kelas: 'label ' + st[0] }, st[1])),
+            h('td', { kelas: 'aksi' }, h('span', { kelas: 'baris', gaya: 'gap:8px;justify-content:flex-end' },
+              u.terkunci ? h('button', { kelas: 'tbl kecil', onclick: function () { aksiAdmin(this, 'apiAdminBukaKunci', u, 'Kunci akun dibuka.'); } }, 'Buka kunci') : null,
+              u.aktif && u.peran !== 'admin' ? h('button', { kelas: 'tbl kecil', onclick: function () { tampilPin({ username: u.username, pin: u.pin, wajibGanti: u.wajibGantiPin }, u.nama); } }, 'Pesan WA') : null,
+              h('button', { kelas: 'tbl kecil', onclick: function () { formPeserta(u); } }, 'Ubah'), h('button', { kelas: 'tbl kecil', onclick: function () { resetPin(u); } }, 'Ganti PIN'))));
+        })))));
+    });
+  });
+}
+function aksiAdmin(tombol, api, u, pesan) {
+  proses(tombol, 'Memproses...', panggil(api, { id: u.id })).then(function () { beritahu(pesan); layarPeserta(); }).catch(function (e) { if (!tanganiSesi(e)) beritahu(e.message); });
+}
+function resetPin(u) {
+  var tutup, galat = h('div', { kelas: 'galat', role: 'alert', hidden: true }), pin = isianPin(), simpan = h('button', { kelas: 'tbl utama', type: 'submit' }, 'Ganti PIN');
+  dialog('Ganti PIN ' + u.nama, h('form', { kelas: 'tumpuk', onsubmit: function (e) {
+    e.preventDefault();
+    galat.hidden = true;
+    proses(simpan, 'Menyimpan...', panggil('apiAdminResetPin', { id: u.id, pin: pin.value })).then(function (r) { tutup(); tampilPin(r, u.nama).then(layarPeserta); })
+      .catch(function (x) { if (x.kode === 'SESI_HABIS') tutup(); if (!tanganiSesi(x)) { galat.textContent = x.message; galat.hidden = false; } });
+  } }, galat, h('p', {}, 'PIN lama tidak berlaku lagi dan pengguna akan keluar dari semua perangkat.'), isian('PIN baru (4 angka)', pin, 'Kosongkan untuk PIN acak.'),
+    h('div', { kelas: 'aksi' }, h('button', { kelas: 'tbl', type: 'button', onclick: function () { tutup(null); } }, 'Batal'), simpan)), null, { siap: function (t) { tutup = t; } });
+}
+function formPeserta(u) {
+  var tutup, galat = h('div', { kelas: 'galat', role: 'alert', hidden: true });
+  var nama = h('input', { value: u ? u.nama : '', maxlength: 60 }), user = h('input', { value: u ? u.username : '', autocapitalize: 'none', maxlength: 20 });
+  var jalur = h('select', {}, Object.keys(NAMA_JALUR).map(function (k) { return h('option', { value: k, selected: u && u.jalur === k }, NAMA_JALUR[k]); }));
+  var pin = isianPin(), durasi = h('input', { inputmode: 'numeric', value: u ? u.durasiKhusus : '' });
+  var aktif = h('input', { type: 'checkbox', gaya: 'width:20px;height:20px', checked: !u || u.aktif });
+  var simpan = h('button', { kelas: 'tbl utama', type: 'submit' }, u ? 'Simpan' : 'Tambah');
+  dialog(u ? 'Ubah peserta' : 'Tambah peserta', h('form', { kelas: 'tumpuk', onsubmit: function (e) {
+    e.preventDefault();
+    galat.hidden = true;
+    var data = { id: u && u.id, nama: nama.value, username: user.value, jalur: jalur.value, durasiKhusus: durasi.value, pin: pin.value, aktif: aktif.checked };
+    proses(simpan, 'Menyimpan...', panggil('apiAdminSimpanPeserta', { data: data })).then(function (r) {
+      tutup();
+      if (r.pin) tampilPin(r, nama.value.trim()).then(layarPeserta); else { beritahu('Perubahan disimpan.'); layarPeserta(); }
+    }).catch(function (x) { if (x.kode === 'SESI_HABIS') tutup(); if (!tanganiSesi(x)) { galat.textContent = x.message; galat.hidden = false; } });
+  } }, galat, isian('Nama', nama), isian('Username', user, 'Huruf, angka, titik, atau garis bawah.'), u ? null : isian('PIN (4 angka)', pin, 'Tentukan sendiri, atau kosongkan untuk PIN acak. Hindari 1234, 0000, dan tahun.'), isian('Jalur formasi', jalur, 'Menentukan syarat ambang batas.'), isian('Durasi khusus (menit)', durasi, 'Kosongkan untuk durasi biasa.'),
+    u ? h('label', { kelas: 'baris' }, aktif, 'Akun aktif') : null,
+    h('div', { kelas: 'aksi' }, h('button', { kelas: 'tbl', type: 'button', onclick: function () { tutup(null); } }, 'Batal'), simpan)), null, { siap: function (t) { tutup = t; } });
+}
+
+function layarHasilSemua() {
+  rangka('hasil', function () {
+    return panggil('apiAdminHasil').then(function (d) {
+      var orang = {}, wadah = h('div', { kelas: 'tumpuk lega' });
+      d.daftar.forEach(function (t) { orang[t.penggunaId] = t.nama; });
+      var pilih = h('select', { onchange: segar }, h('option', { value: '' }, 'Semua peserta'), Object.keys(orang).sort(function (a, b) { return orang[a].localeCompare(orang[b]); }).map(function (id) { return h('option', { value: id }, orang[id]); }));
+      function segar() {
+        var daftar = d.daftar.filter(function (t) { return !pilih.value || t.penggunaId === pilih.value; });
+        ganti(wadah, pilih.value ? grafikRiwayat(daftar, 'hasil') : null, tabelRiwayat(daftar, 'hasil', !pilih.value));
+      }
+      segar();
+      return h('div', { kelas: 'tumpuk lega' }, h('h1', {}, 'Hasil semua peserta'), d.daftar.length ? [h('div', { gaya: 'max-width:320px' }, isian('Peserta', pilih)), wadah] : h('div', { kelas: 'kartu kosong' }, h('h2', {}, 'Belum ada hasil'), h('p', { kelas: 'redup' }, 'Hasil muncul setelah peserta menyelesaikan tes.')));
+    });
+  });
+}
+
+/* ---------- Admin: ringkasan dan bank soal ---------- */
+
+var TAB_ADMIN = [['ringkasan', 'Ringkasan', function () { layarRingkasan(); }], ['peserta', 'Peserta', function () { layarPeserta(); }], ['soal', 'Soal', function () { layarSoal(); }],
+  ['peringkat-admin', 'Peringkat', function () { layarPeringkat('peringkat-admin'); }], ['hasil', 'Hasil', function () { layarHasilSemua(); }]];
+function tabAdmin(menu) {
+  return h('nav', { kelas: 'saring tab', 'aria-label': 'Menu admin' }, TAB_ADMIN.map(function (t) {
+    return h('button', { kelas: t[0] === menu ? 'on' : '', 'aria-current': t[0] === menu ? 'page' : null, onclick: t[2] }, t[1]);
+  }));
+}
+function persenSalah(q) { return Math.round(q.salah / q.kali * 100); }
+
+function layarRingkasan() {
+  rangka('ringkasan', function () {
+    return panggil('apiAdminRingkasan').then(function (d) {
+      function kotak(angka, judul, ket) { return h('div', { kelas: 'kartu' }, h('p', { kelas: 'redup kecil' }, judul), h('p', { kelas: 'angka' }, angka), h('p', { kelas: 'redup kecil' }, ket)); }
+      function bagian(judul, isi, aksi) { return h('section', { kelas: 'tumpuk' }, h('div', { kelas: 'baris pisah' }, h('h2', {}, judul), aksi), isi); }
+      function kosong(teks) { return h('div', { kelas: 'kartu' }, h('p', { kelas: 'redup' }, teks)); }
+      function semua(buka) { return h('button', { kelas: 'tbl polos kecil', onclick: buka }, 'Lihat semua'); }
+      var perlu = [];
+      if (d.terkunci.length) perlu.push(['Akun terkunci: ' + d.terkunci.join(', '), 'Buka peserta', layarPeserta]);
+      if (d.pinAwal.length) perlu.push(['Belum mengganti PIN awal: ' + d.pinAwal.join(', '), 'Buka peserta', layarPeserta]);
+      if (d.belumDiperiksa) perlu.push([d.belumDiperiksa + ' soal aktif belum diperiksa manusia', 'Periksa soal', function () { layarSoal({ status: 'belum' }); }]);
+      return h('div', { kelas: 'tumpuk lega' }, h('h1', {}, 'Ringkasan'),
+        h('div', { kelas: 'empat' }, kotak(d.peserta, 'Peserta aktif', d.berjalan.length + ' sedang mengerjakan'), kotak(d.selesai, 'Tes selesai', d.mingguIni + ' dalam 7 hari terakhir'),
+          kotak(d.soalAktif, 'Soal aktif', 'di bank soal'), kotak(d.soalAktif - d.belumDiperiksa, 'Soal diperiksa', 'dari ' + d.soalAktif + ' soal aktif')),
+        perlu.length ? bagian('Perlu perhatian', h('div', { kelas: 'kartu' }, perlu.map(function (x) { return h('div', { kelas: 'butir' }, h('span', {}, x[0]), h('button', { kelas: 'tbl kecil', onclick: function () { x[2](); } }, x[1])); }))) : null,
+        d.berjalan.length ? bagian('Sedang mengerjakan', h('div', { kelas: 'kartu' }, d.berjalan.map(function (x) { return h('div', { kelas: 'butir' }, h('span', {}, h('b', {}, x.nama), ', ' + x.paket), h('span', { kelas: 'label awas' }, 'Sisa ' + Math.ceil(x.sisa / 60000) + ' menit')); }))) : null,
+        bagian('Peringkat nilai terbaik', d.peringkat.length ? tabelPeringkat(d.peringkat) : kosong('Muncul setelah ada simulasi yang selesai.'), d.peringkat.length ? semua(function () { layarPeringkat('peringkat-admin'); }) : null),
+        bagian('Hasil terbaru', d.terbaru.length ? tabelRiwayat(d.terbaru, 'hasil', true) : kosong('Muncul setelah peserta menyelesaikan tes.'), d.terbaru.length ? semua(layarHasilSemua) : null),
+        bagian('Soal yang paling sering salah', d.sulit.length ? h('div', { kelas: 'kartu' }, d.sulit.map(function (q) {
+          return h('div', { kelas: 'butir' }, h('span', { kelas: 'potong' }, h('b', {}, q.subtes + ', ' + q.submateri), h('span', { kelas: 'redup' }, q.teks)),
+            h('span', { kelas: 'baris' }, h('span', { kelas: 'label buruk' }, persenSalah(q) + '% salah'), h('button', { kelas: 'tbl kecil', onclick: function () { layarSoalRinci(q.id, [q.id]); } }, 'Periksa')));
+        })) : kosong('Muncul setelah satu soal dikerjakan minimal dua kali. Soal yang hampir selalu salah sering kali kuncinya keliru.')));
+    });
+  });
+}
+
+var STATUS_SOAL = { semua: 'Semua status', belum: 'Belum diperiksa', sudah: 'Sudah diperiksa', nonaktif: 'Nonaktif', salah: 'Sering salah' };
+var saringSoal = { cari: '', subtes: '', status: 'semua' }, komposisi = null;
+
+function labelSoal(q) {
+  return [!q.aktif ? h('span', { kelas: 'label buruk' }, 'Nonaktif') : null, h('span', { kelas: 'label ' + (q.diperiksa ? 'baik' : 'awas') }, q.diperiksa ? 'Diperiksa' : 'Belum diperiksa')];
+}
+function pilihan(isi, nilai, ubah) {
+  return h('select', { onchange: ubah }, Object.keys(isi).map(function (k) { return h('option', { value: k, selected: k === nilai }, isi[k]); }));
+}
+function samaKunci(daftar) { var o = {}; daftar.forEach(function (x) { o[x] = x; }); return o; }
+
+function layarSoal(saring) {
+  if (saring) saringSoal = Object.assign({ cari: '', subtes: '', status: 'semua' }, saring);
+  rangka('soal', function () {
+    return panggil('apiAdminSoal').then(function (d) {
+      komposisi = d.komposisi;
+      var wadah = h('div', { kelas: 'tumpuk' }), tampil = 30;
+      var cari = h('input', { type: 'search', value: saringSoal.cari, placeholder: 'Kata dalam soal atau ID', oninput: ulang });
+      var subtes = pilihan({ '': 'Semua subtes', TWK: 'TWK', TIU: 'TIU', TKP: 'TKP' }, saringSoal.subtes, ulang), status = pilihan(STATUS_SOAL, saringSoal.status, ulang);
+      function ulang() { tampil = 30; segar(); }
+      function segar() {
+        saringSoal = { cari: cari.value, subtes: subtes.value, status: status.value };
+        var kata = cari.value.trim().toLowerCase(), st = status.value;
+        var hasil = d.daftar.filter(function (q) {
+          return (!subtes.value || q.subtes === subtes.value) && (!kata || (q.id + ' ' + q.submateri + ' ' + q.teks).toLowerCase().indexOf(kata) >= 0) &&
+            (st === 'semua' || (st === 'belum' && q.aktif && !q.diperiksa) || (st === 'sudah' && q.diperiksa) || (st === 'nonaktif' && !q.aktif) || (st === 'salah' && q.kali > 1 && q.salah / q.kali >= 0.5));
+        });
+        if (st === 'salah') hasil.sort(function (a, b) { return b.salah / b.kali - a.salah / a.kali; });
+        var ids = hasil.map(function (q) { return q.id; });
+        ganti(wadah, h('p', { kelas: 'redup', role: 'status' }, hasil.length + ' dari ' + d.daftar.length + ' soal'), hasil.length ? h('div', { kelas: 'kartu' }, hasil.slice(0, tampil).map(function (q) {
+          return h('button', { kelas: 'butir soal', onclick: function () { layarSoalRinci(q.id, ids); } },
+            h('span', { kelas: 'potong' }, h('b', {}, q.subtes + ', ' + q.submateri), h('span', {}, q.teks), h('span', { kelas: 'redup kecil' }, q.id + ', ' + q.tingkat + (q.kali ? ', ' + persenSalah(q) + '% salah dari ' + q.kali + ' kali' : ''))),
+            h('span', { kelas: 'baris' }, labelSoal(q)));
+        })) : h('div', { kelas: 'kartu kosong' }, h('p', { kelas: 'redup' }, 'Tidak ada soal yang cocok. Ubah kata pencarian atau pilihannya.')),
+        hasil.length > tampil ? h('div', {}, h('button', { kelas: 'tbl', onclick: function () { tampil += 30; segar(); } }, 'Tampilkan 30 lagi')) : null);
+      }
+      segar();
+      return h('div', { kelas: 'tumpuk lega' }, h('div', { kelas: 'baris pisah' }, h('h1', {}, 'Bank soal'), h('button', { kelas: 'tbl utama', onclick: function () { layarFormSoal(null); } }, 'Tambah soal')),
+        h('div', { kelas: 'tiga' }, isian('Cari', cari), isian('Subtes', subtes), isian('Status', status)), wadah);
+    });
+  });
+}
+
+/* ids: urutan hasil saringan, supaya soal bisa diperiksa satu per satu tanpa kembali ke daftar. */
+function layarSoalRinci(id, ids) {
+  rangka('soal', function () {
+    return panggil('apiAdminSoalRinci', { id: id }).then(function (q) {
+      var n = ids.indexOf(id), galat = h('div', { kelas: 'galat', role: 'alert', hidden: true });
+      function ke(i) { return i >= 0 && i < ids.length ? function () { layarSoalRinci(ids[i], ids); } : null; }
+      function tandai(tombol, ubah, pesan, lanjut) {
+        galat.hidden = true;
+        proses(tombol, 'Menyimpan...', panggil('apiAdminTandaiSoal', Object.assign({ id: id }, ubah))).then(function () { beritahu(pesan); (lanjut || function () { layarSoalRinci(id, ids); })(); })
+          .catch(function (e) { if (!tanganiSesi(e)) { galat.textContent = e.message; galat.hidden = false; } });
+      }
+      var periksa = h('button', { kelas: 'tbl ' + (q.diperiksa ? '' : 'utama'), onclick: function () { tandai(periksa, { diperiksa: !q.diperiksa }, q.diperiksa ? 'Tanda diperiksa dilepas.' : 'Soal ditandai sudah diperiksa.', q.diperiksa ? null : ke(n + 1)); } },
+        q.diperiksa ? 'Lepas tanda diperiksa' : ke(n + 1) ? 'Sudah benar, lanjut' : 'Sudah benar');
+      var aktif = h('button', { kelas: 'tbl', onclick: function () {
+        if (!q.aktif) { tandai(aktif, { aktif: true }, 'Soal diaktifkan.'); return; }
+        dialog('Nonaktifkan soal ini?', h('p', {}, q.paket.length ? 'Soal ini dipakai di ' + q.paket.join(', ') + '. Paket itu akan berkurang satu soal, dan passing grade tidak dihitung sampai soalnya diaktifkan lagi.' : 'Soal tidak akan muncul di tes berikutnya. Riwayat peserta tidak berubah.'),
+          [{ teks: 'Batal', nilai: false }, { teks: 'Nonaktifkan', jenis: 'bahaya', nilai: true }]).then(function (ya) { if (ya) tandai(aktif, { aktif: false }, 'Soal dinonaktifkan.'); });
+      } }, q.aktif ? 'Nonaktifkan' : 'Aktifkan');
+      return h('div', { kelas: 'tumpuk', gaya: 'max-width:780px' },
+        h('div', { kelas: 'baris pisah' }, h('button', { kelas: 'tbl polos', onclick: function () { layarSoal(); } }, ikon('kiri'), 'Daftar soal'), h('span', { kelas: 'baris' },
+          h('button', { kelas: 'tbl kecil', 'aria-label': 'Soal sebelumnya', disabled: !ke(n - 1), onclick: ke(n - 1) }, ikon('kiri')), h('span', { kelas: 'redup' }, (n + 1) + ' dari ' + ids.length), h('button', { kelas: 'tbl kecil', 'aria-label': 'Soal berikutnya', disabled: !ke(n + 1), onclick: ke(n + 1) }, ikon('kanan')))),
+        galat,
+        kartuBahas(q, 0, h('div', { kelas: 'baris pisah', gaya: 'margin-bottom:12px' }, h('div', {}, h('h1', { kelas: 'judul-soal' }, q.subtes + ', ' + q.submateri), h('p', { kelas: 'redup kecil' }, q.id + ', ' + q.tingkat + (q.paket.length ? ', dipakai di ' + q.paket.join(', ') : ''))), h('span', { kelas: 'baris' }, labelSoal(q)))),
+        q.sumber ? h('p', { kelas: 'redup kecil' }, 'Sumber: ' + q.sumber) : null,
+        h('div', { kelas: 'baris' }, periksa, h('button', { kelas: 'tbl', onclick: function () { layarFormSoal(q, ids); } }, 'Ubah'), aktif));
+    });
+  });
+}
+
+function layarFormSoal(q, ids) {
+  rangka('soal', function () {
+    var baru = !q, galat = h('div', { kelas: 'galat', role: 'alert', hidden: true }), wadahOpsi = h('div', { kelas: 'tumpuk' }), submateri;
+    var subtes = pilihan({ TWK: 'TWK', TIU: 'TIU', TKP: 'TKP' }, q ? q.subtes : saringSoal.subtes || 'TWK', function () { isiMateri(); isiPilihan(); });
+    var wadahMateri = h('div'), tingkat = pilihan({ mudah: 'Mudah', sedang: 'Sedang', sulit: 'Sulit' }, q ? q.tingkat : 'sedang');
+    function area(nilai, baris) { var a = h('textarea', { rows: baris }); a.value = nilai || ''; return a; }
+    var teks = area(q && q.teks, 6), bahas = area(q && q.pembahasan, 5), sumber = h('input', { value: q ? q.sumber : '', maxlength: 500 });
+    var diperiksa = h('input', { type: 'checkbox', gaya: 'width:20px;height:20px;flex:none', checked: q && q.diperiksa });
+    var opsi = (q ? q.opsi : [0, 1, 2, 3, 4].map(function () { return { teks: '', svg: '', poin: 0 }; })).map(function (o, i) { return { id: o.id, svg: o.svg, awal: o.poin, teks: area(o.teks, 2), huruf: 'ABCDE'[i] }; });
+    function isiMateri() {
+      var m = Object.keys(komposisi[subtes.value]);
+      if (q && m.indexOf(q.submateri) < 0) m.unshift(q.submateri);
+      submateri = pilihan(samaKunci(m), q && q.submateri);
+      ganti(wadahMateri, isian('Materi', submateri));
+    }
+    function isiPilihan() {
+      var tkp = subtes.value === 'TKP';
+      ganti(wadahOpsi, h('p', { kelas: 'redup kecil' }, tkp ? 'Beri tiap pilihan poin yang berbeda, 5 untuk yang terbaik sampai 1.' : 'Tandai satu jawaban yang benar.'), opsi.map(function (o, i) {
+        o.nilai = tkp ? pilihan(samaKunci(['1', '2', '3', '4', '5']), String(o.awal || 5 - i)) : h('input', { type: 'radio', name: 'kunci', checked: o.awal === 5 });
+        o.nilai.setAttribute('aria-label', (tkp ? 'Poin pilihan ' : 'Jawaban benar pilihan ') + o.huruf);
+        o.teks.setAttribute('aria-label', 'Teks pilihan ' + o.huruf);
+        return h('div', { kelas: 'opsi-form' }, h('b', {}, o.huruf), h('div', { kelas: 'isian' }, o.svg ? gambar(o.svg, '', 'Gambar pilihan ' + o.huruf) : o.teks), h('label', {}, o.nilai, h('span', { kelas: 'kecil' }, tkp ? 'poin' : 'benar')));
+      }));
+    }
+    var simpan = h('button', { kelas: 'tbl utama', type: 'submit' }, baru ? 'Tambah soal' : 'Simpan perubahan');
+    function kembali() { if (q) layarSoalRinci(q.id, ids); else layarSoal(); }
+    function kirim(e) {
+      e.preventDefault();
+      galat.hidden = true;
+      var tkp = subtes.value === 'TKP';
+      var data = { id: q && q.id, subtes: subtes.value, submateri: submateri.value, tingkat: tingkat.value, teks: teks.value, pembahasan: bahas.value, sumber: sumber.value, diperiksa: diperiksa.checked,
+        opsi: opsi.map(function (o) { return { id: o.id, teks: o.teks.value, poin: tkp ? Number(o.nilai.value) : o.nilai.checked ? 5 : 0 }; }) };
+      proses(simpan, 'Menyimpan...', panggil('apiAdminSimpanSoal', { data: data })).then(function (r) { beritahu(baru ? 'Soal ditambahkan ke bank.' : 'Perubahan disimpan.'); layarSoalRinci(r.item.id, ids || [r.item.id]); })
+        .catch(function (x) { if (!tanganiSesi(x)) { galat.textContent = x.message; galat.hidden = false; galat.scrollIntoView({ block: 'center' }); } });
+    }
+    return (komposisi ? Promise.resolve() : panggil('apiAdminSoal').then(function (d) { komposisi = d.komposisi; })).then(function () {
+      isiMateri(); isiPilihan();
+      return h('form', { kelas: 'tumpuk lega', gaya: 'max-width:780px', onsubmit: kirim }, h('div', {}, h('h1', {}, baru ? 'Tambah soal' : 'Ubah soal'), h('p', { kelas: 'redup' }, baru ? 'Soal baru masuk ke Simulasi Acak. Isi Paket 1-4 tidak berubah.' : q.id + '. Nilai tes yang sudah dikerjakan tidak berubah.')),
+        h('section', { kelas: 'kartu tumpuk' }, h('div', { kelas: 'tiga' }, baru ? isian('Subtes', subtes) : null, wadahMateri, isian('Tingkat', tingkat)), isian('Teks soal', teks), q && q.gambar ? h('div', {}, gambar(q.gambar, 'gambar-soal', 'Gambar soal'), h('p', { kelas: 'redup kecil' }, 'Gambar tidak dapat diubah dari sini.')) : null),
+        h('section', { kelas: 'kartu tumpuk' }, h('h2', {}, 'Pilihan jawaban'), wadahOpsi),
+        h('section', { kelas: 'kartu tumpuk' }, isian('Pembahasan', bahas), isian('Sumber', sumber, 'Misalnya pasal atau dokumen resmi. Boleh kosong.'), h('label', { kelas: 'baris', gaya: 'flex-wrap:nowrap' }, diperiksa, 'Isi dan kuncinya sudah saya periksa')),
+        galat, h('div', { kelas: 'baris' }, simpan, h('button', { kelas: 'tbl', type: 'button', onclick: kembali }, 'Batal')));
+    });
+  });
+}
+
+/* ---------- Mulai ---------- */
+token = simpanan('token');
+if (token) layarBeranda(); else layarMasuk();
+})();
+
+</script>
+</body>
+</html>
