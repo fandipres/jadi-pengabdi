@@ -52,7 +52,7 @@ svg{display:block;flex:none}
 .pin{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .pin input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;font-size:16px}
 .pin span{height:56px;border:1px solid var(--garis-kuat);border-radius:var(--r1);display:grid;place-items:center;background:#fff}
-.pin span.isi::after{content:'';width:12px;height:12px;border-radius:50%;background:var(--tinta)}
+.pin span.terisi::after{content:'';width:12px;height:12px;border-radius:50%;background:var(--tinta)}
 .pin input:focus~span.kini{border-color:var(--utama);box-shadow:0 0 0 3px var(--utama-muda)}
 
 /* Masuk */
@@ -399,7 +399,7 @@ function kotakPin(label, nama) {
   var kotak = [0, 1, 2, 3].map(function () { return h('span', { 'aria-hidden': 'true' }); });
   function segar() {
     input.value = input.value.replace(/\D/g, '').slice(0, 4);
-    kotak.forEach(function (k, i) { k.className = (i < input.value.length ? 'isi ' : '') + (i === Math.min(input.value.length, 3) ? 'kini' : ''); });
+    kotak.forEach(function (k, i) { k.className = (i < input.value.length ? 'terisi ' : '') + (i === Math.min(input.value.length, 3) ? 'kini' : ''); });
   }
   var input = h('input', { type: 'password', inputmode: 'numeric', maxlength: 4, autocomplete: 'off', name: nama, 'aria-label': label, oninput: segar });
   var el = h('div', { kelas: 'isian' }, label, h('div', { kelas: 'pin' }, input, kotak));
