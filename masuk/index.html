@@ -42,7 +42,7 @@ svg{display:block;flex:none}
 
 .kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:var(--r2);padding:20px;box-shadow:var(--bayang)}
 .label{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:#e9eef4;color:var(--teks);white-space:nowrap}
-.label.baik{background:var(--baik-muda);color:var(--baik)} .label.buruk{background:var(--buruk-muda);color:var(--buruk)} .label.awas{background:var(--awas-muda);color:var(--awas)} .label.berbayar{background:var(--utama-muda);color:var(--utama)} .label.vip{background:#10243e;color:#ffd86b}
+.label.baik{background:var(--baik-muda);color:var(--baik)} .label.buruk{background:var(--buruk-muda);color:var(--buruk)} .label.awas{background:var(--awas-muda);color:var(--awas)} .label.pejuang,.label.pengabdi,.label.berbayar{background:var(--utama-muda);color:var(--utama)} .label.vip{background:#10243e;color:#ffd86b}
 .minta-akun a{text-decoration:none} .minta-akun{padding-top:16px;border-top:1px solid var(--garis)} .minta-akun.rapat{gap:10px}
 .isian{display:flex;flex-direction:column;gap:6px;font-weight:600;color:var(--tinta)}
 .isian input,.isian select,.isian textarea{min-height:46px;padding:9px 12px;border:1px solid var(--garis-kuat);border-radius:var(--r1);background:#fff;font-weight:500;font-size:16px;width:100%}
@@ -516,8 +516,8 @@ function labelAmbang(t) {
   return h('span', { kelas: 'label' }, 'Tanpa passing grade');
 }
 function tandaHabis() { return h('span', { kelas: 'label awas' }, 'Jatah hari ini habis'); }
-/* Nilai 'standar' di Spreadsheet ditampilkan sebagai Tester. */
-var NAMA_STATUS = { standar: 'Tester', berbayar: 'Berbayar', vip: 'VIP' };
+/* Nilai 'standar' di Spreadsheet ditampilkan sebagai Sahabat. 'berbayar' adalah status lama Pejuang dan Pengabdi, tidak ditawarkan lagi. */
+var NAMA_STATUS = { standar: 'Sahabat', pejuang: 'Pejuang', pengabdi: 'Pengabdi', vip: 'VIP', berbayar: 'Berbayar' };
 function tandaStatus(u) { return u.peran === 'admin' ? null : h('span', { kelas: 'label ' + u.status }, NAMA_STATUS[u.status]); }
 function jumlahSoal(j) { return j.TWK + j.TIU + j.TKP; }
 
@@ -1179,7 +1179,7 @@ function formPeserta(u) {
   var nama = h('input', { value: u ? u.nama : '', maxlength: 60 }), user = h('input', { value: u ? u.username : '', autocapitalize: 'none', maxlength: 20 });
   var jalur = h('select', {}, Object.keys(NAMA_JALUR).map(function (k) { return h('option', { value: k, selected: u && u.jalur === k }, NAMA_JALUR[k]); }));
   var pin = isianPin(), durasi = h('input', { inputmode: 'numeric', value: u ? u.durasiKhusus : '' });
-  var status = h('select', { name: 'status' }, Object.keys(NAMA_STATUS).map(function (s) { return h('option', { value: s, selected: u && u.status === s }, NAMA_STATUS[s]); }));
+  var status = h('select', { name: 'status' }, Object.keys(NAMA_STATUS).filter(function (s) { return s !== 'berbayar' || u && u.status === s; }).map(function (s) { return h('option', { value: s, selected: u && u.status === s }, NAMA_STATUS[s]); }));
   function tanggalIsian(ms) { return new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' }); }
   var sampai = h('input', { type: 'date', name: 'sampai', value: u && u.berlakuSampai ? tanggalIsian(u.berlakuSampai) : '' });
   /* Dihitung dari hari ini, atau dari tanggal akhir yang belum lewat supaya sisa harinya tidak hilang. */
@@ -1200,7 +1200,7 @@ function formPeserta(u) {
       if (r.pin) tampilPin(r, nama.value.trim()).then(layarPeserta); else { beritahu('Perubahan disimpan.'); layarPeserta(); }
     }).catch(function (x) { if (x.kode === 'SESI_HABIS') tutup(); if (!tanganiSesi(x)) { galat.textContent = x.message; galat.hidden = false; } });
   } }, galat, isian('Nama', nama), isian('Username', user, 'Huruf, angka, titik, atau garis bawah.'), u ? null : isian('PIN (4 angka)', pin, 'Tentukan sendiri, atau kosongkan untuk PIN acak. Hindari 1234, 0000, dan tahun.'), isian('Jalur formasi', jalur, 'Menentukan syarat ambang batas.'), isian('Durasi khusus (menit)', durasi, 'Kosongkan untuk durasi biasa.'),
-    u && u.peran === 'admin' ? null : [isian('Status', status, 'Tester: 1 simulasi dan 1 latihan per hari. Berbayar: 1 simulasi dan 3 latihan per hari. VIP (keluarga dan teman dekat): bebas.'),
+    u && u.peran === 'admin' ? null : [isian('Status', status, 'Sahabat (30 hari): 1 simulasi dan 1 latihan per hari. Pejuang (7 hari) dan Pengabdi (30 hari): 1 simulasi dan 3 latihan per hari. VIP (keluarga dan teman dekat): bebas.'),
       isian('Akses sampai', sampai, 'Kosongkan untuk akses tanpa batas waktu.'), h('div', { kelas: 'baris', gaya: 'gap:8px' }, tambahHari(7), tambahHari(30))],
     u ? h('label', { kelas: 'baris' }, aktif, 'Akun aktif') : null,
     h('div', { kelas: 'aksi' }, h('button', { kelas: 'tbl', type: 'button', onclick: function () { tutup(null); } }, 'Batal'), simpan)), null, { siap: function (t) { tutup = t; } });
