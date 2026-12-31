@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minta akun Jadi Pengabdi</title>
-<meta name="description" content="Minta akun simulasi SKD CPNS: gratis dengan ikut mencoba dua aplikasi Android dari Presly Studio, atau bayar mulai Rp20.000.">
+<meta name="description" content="Minta akun simulasi SKD CPNS: gratis dengan ikut mencoba dua aplikasi Android dari Presly Studio, atau bayar mulai Rp30.000.">
 <link rel="canonical" href="https://jadi-pengabdi.fandipres.my.id/minta-akun/">
 <meta name="theme-color" content="#123559">
 <link rel="icon" href="../favicon.ico" sizes="any">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="id_ID">
 <meta property="og:url" content="https://jadi-pengabdi.fandipres.my.id/minta-akun/">
 <meta property="og:title" content="Minta akun Jadi Pengabdi">
-<meta property="og:description" content="Minta akun simulasi SKD CPNS: gratis dengan ikut mencoba dua aplikasi Android dari Presly Studio, atau bayar mulai Rp20.000.">
+<meta property="og:description" content="Minta akun simulasi SKD CPNS: gratis dengan ikut mencoba dua aplikasi Android dari Presly Studio, atau bayar mulai Rp30.000.">
 <meta property="og:image" content="https://jadi-pengabdi.fandipres.my.id/og-image-1200x630.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,15 +28,15 @@
 <main>
   <div class="judul"><div>
     <h1>Minta akun</h1>
-    <p>Gratis kalau kamu ikut menguji aplikasi kami, atau bayar mulai Rp20.000.</p>
+    <p>Gratis kalau kamu ikut menguji aplikasi kami, atau bayar mulai Rp30.000.</p>
   </div></div>
   <form id="minta" class="isi sempit" novalidate>
     <fieldset>
       <legend>Pilih cara mendapat akun</legend>
       <ul class="aplikasi cara">
         <li><label><input type="radio" name="cara" value="uji" checked><span><b>Tester</b>Gratis untuk 30 hari. 1 simulasi dan 1 latihan per hari. Syaratnya, uji dua aplikasi Android dari Presly Studio.</span></label></li>
-        <li><label><input type="radio" name="cara" value="7"><span><b>7 hari</b>Rp20.000. 1 simulasi dan 3 latihan per hari.</span></label></li>
-        <li><label><input type="radio" name="cara" value="30"><span><b>30 hari</b>Rp50.000. 1 simulasi dan 3 latihan per hari.</span></label></li>
+        <li><label><input type="radio" name="cara" value="7"><span><b>7 hari</b>Rp30.000. 1 simulasi dan 3 latihan per hari, total 7 simulasi dan 21 latihan.</span></label></li>
+        <li><label><input type="radio" name="cara" value="30"><span><b>30 hari</b>Rp100.000. 1 simulasi dan 3 latihan per hari, total 30 simulasi dan 90 latihan.</span></label></li>
       </ul>
       <p>Satu simulasi berisi 110 soal, satu latihan 10 soal. Masa akses dihitung sejak akun dikirim, dan jatah yang tidak dipakai tidak bisa disimpan untuk hari berikutnya.</p>
     </fieldset>
@@ -99,7 +99,7 @@
 <script>
 const form = document.getElementById("minta"), kotak = [...form.aplikasi], galat = document.getElementById("galat");
 const pilihan = () => kotak.filter(k => k.checked).map(k => k.value);
-const HARGA = { 7: "Rp20.000", 30: "Rp50.000" }, bayar = () => form.cara.value in HARGA;
+const HARGA = { 7: "Rp30.000", 30: "Rp100.000" }, bayar = () => form.cara.value in HARGA;
 function hitung() {
   document.querySelectorAll("[data-cara]").forEach(x => { x.hidden = (x.dataset.cara === "bayar") !== bayar(); });
   const n = pilihan().length;
