@@ -222,7 +222,7 @@ button.pilih:hover{border-color:var(--utama)}
   .tabel .ringkas td[data-l=Peserta]{grid-column:1/-1} .tabel .ringkas td[data-l=Nama]{grid-column:2/5;font-size:16px} .tabel .ringkas td[data-l=Peringkat]{grid-column:1}
   .tabel .ringkas td[data-l=Tes]{grid-column:span 4} .tabel .ringkas td[data-l=Total]{grid-column:5/7;text-align:right;font-size:22px;line-height:1.2}
   .tabel .ringkas td:is([data-l=Peringkat],[data-l=Peserta],[data-l=Nama],[data-l=Tes]){order:-2} .tabel .ringkas td[data-l=Total]{order:-1} .tabel .ringkas td[data-l=Mulai]{order:1;grid-column:1/-1} .tabel .ringkas td:is([data-l=Terpakai],[data-l=Sisa]){order:2} .tabel .ringkas td:is([data-l=Status],.aksi){order:3}
-  .tabel .urut td[data-l=Tes]{order:1;grid-column:span 2} .tabel .urut td[data-l=Mulai]{grid-column:span 4;text-align:right} .tabel .urut td[data-l=Durasi]{order:4;grid-column:span 2;text-align:right}
+  .tabel .urut td[data-l=Durasi]{order:4;grid-column:span 2;text-align:right}
   .tabel .ringkas td[data-l=TWK],.tabel .ringkas td[data-l=TIU],.tabel .ringkas td[data-l=TKP]{grid-column:span 2;padding:6px 10px;border-radius:var(--r1);background:var(--latar);font-size:15px;font-weight:700;color:var(--tinta)}
   .tabel .ringkas td:is([data-l=TWK],[data-l=TIU],[data-l=TKP],[data-l=Terpakai],[data-l=Sisa])::before{content:attr(data-l) ' ';font-size:13px;font-weight:600;color:var(--redup)}
   .tabel .ringkas td[data-l=Status]{grid-column:span 4} .tabel .ringkas td.aksi{grid-column:span 2} .tabel .ringkas td.aksi>.tbl{width:100%}
@@ -417,7 +417,7 @@ function kotakPin(label, nama) {
   return el;
 }
 function keterangan() {
-  return h('span', {}, 'Simulasi latihan, bukan situs resmi pemerintah. ', h('span', { kelas: 'rapat' }, 'Bagian dari ', h('a', { href: 'https:/' + '/www.fandipres.my.id', target: '_blank', rel: 'noopener' }, 'Presly Studio'), '.'));
+  return h('span', {}, 'Bukan situs resmi pemerintah. ', h('span', { kelas: 'rapat' }, 'Bagian dari ', h('a', { href: 'https:/' + '/www.fandipres.my.id', target: '_blank', rel: 'noopener' }, 'Presly Studio'), '.'));
 }
 function isian(label, input, bantuan) { return h('label', { kelas: 'isian' }, label, input, bantuan && h('small', {}, bantuan)); }
 
@@ -513,7 +513,7 @@ function rangka(menu, muat) {
 function labelAmbang(t) {
   if (t.ambang === 'ya') return h('span', { kelas: 'label baik' }, 'Memenuhi ambang batas');
   if (t.ambang === 'tidak') return h('span', { kelas: 'label buruk' }, 'Belum memenuhi');
-  return h('span', { kelas: 'label' }, 'Paket contoh');
+  return h('span', { kelas: 'label' }, 'Tanpa passing grade');
 }
 function tandaHabis() { return h('span', { kelas: 'label awas' }, 'Jatah hari ini habis'); }
 /* Nilai 'standar' di Spreadsheet ditampilkan sebagai Tester. */
@@ -534,7 +534,7 @@ function bilahSkor(t, s) {
 }
 
 function putusanAmbang(t) {
-  if (t.ambang === 'tidak berlaku') return h('p', { kelas: 'info' }, 'Ini paket contoh. Garis batas diperkecil sebanding dengan jumlah soal, hanya untuk gambaran, dan bukan penentu kelulusan.');
+  if (t.ambang === 'tidak berlaku') return h('p', { kelas: 'info' }, 'Simulasi Singkat tidak dinilai dengan passing grade. Garis batas diperkecil sebanding dengan jumlah soal, hanya untuk gambaran, dan bukan penentu kelulusan.');
   var kurang = Object.keys(t.syarat).map(function (k) { return [k === 'total' ? 'total' : k, t.syarat[k] - (k === 'total' ? t.total : t.skor[k])]; }).filter(function (x) { return x[1] > 0; });
   return h('section', { kelas: 'putusan ' + (kurang.length ? 'buruk' : 'baik') }, ikon(kurang.length ? 'tutup' : 'cek', 26), h('div', {},
     h('h2', {}, kurang.length ? 'Belum memenuhi passing grade' : 'Memenuhi passing grade'),
@@ -554,13 +554,13 @@ function layarBeranda() {
       pasang(el, h('div', { kelas: 'baris pisah' }, h('div', { kelas: 'tumpuk rapat' }, h('div', { kelas: 'baris' }, h('h1', {}, 'Halo, ' + saya.nama), tandaStatus(saya)), jamSekarang(d.sekarang)), hari >= 0 ? h('span', { kelas: 'label awas' }, hari ? hari + ' hari menuju ujian' : 'Ujian hari ini') : null));
       if (saya.berlakuSampai && saya.berlakuSampai - d.sekarang < 3 * 86400000) pasang(el, h('p', { kelas: 'info' }, 'Akses Anda berlaku sampai ' + tanggalSaja(saya.berlakuSampai) + '. Hubungi admin untuk memperpanjang.'));
       if (d.aktif) {
-        var lanjut = h('button', { kelas: 'tbl', onclick: function () { bukaUjian(lanjut, 'apiLanjutkan'); } }, 'Lanjutkan tes');
+        var lanjut = h('button', { kelas: 'tbl', onclick: function () { bukaUjian(lanjut, 'apiLanjutkan'); } }, 'Lanjutkan simulasi');
         pasang(el, h('section', { kelas: 'kartu aktif baris pisah' }, h('div', {}, h('h2', {}, d.aktif.paket + ' masih berjalan'),
           h('p', {}, d.aktif.terjawab + ' dari ' + d.aktif.jumlah + ' soal terjawab. Waktu tetap berjalan, sisa ' + Math.max(0, Math.ceil((d.aktif.batas - d.sekarang) / 60000)) + ' menit.')), lanjut));
       }
-      pasang(el, h('section', { kelas: 'tumpuk' }, h('h2', {}, 'Mulai tes'), d.paket.length
+      pasang(el, h('section', { kelas: 'tumpuk' }, h('h2', {}, 'Pilih simulasi'), d.paket.length
         ? h('div', { kelas: 'dua' }, d.paket.reverse().map(function (p) { return kartuPaket(p, d); }))
-        : h('div', { kelas: 'kartu kosong' }, h('h3', {}, 'Belum ada paket aktif'), h('p', { kelas: 'redup' }, 'Admin perlu mengaktifkan paket soal terlebih dahulu.'))));
+        : h('div', { kelas: 'kartu kosong' }, h('h3', {}, 'Belum ada simulasi aktif'), h('p', { kelas: 'redup' }, 'Admin perlu mengaktifkan simulasi terlebih dahulu.'))));
       pasang(el, kartuTarget(d));
       if (akhir) {
         pasang(el, h('section', { kelas: 'kartu tumpuk' },
@@ -574,7 +574,7 @@ function layarBeranda() {
   });
 }
 
-/* Target total nilai, dibandingkan dengan simulasi terbaik. Paket Contoh tidak dihitung. */
+/* Target total nilai, dibandingkan dengan simulasi terbaik. Simulasi Singkat tidak dihitung. */
 function kartuTarget(d) {
   var t = saya.target, tes = d.riwayat.filter(function (r) { return r.ke; });
   var ubah = h('button', { kelas: 'tbl kecil', onclick: function () { formTarget(d); } }, t ? 'Ubah target' : 'Pasang target');
@@ -608,7 +608,7 @@ function kartuPaket(p, d) {
     h('div', { kelas: 'baris pisah' }, h('h3', {}, p.nama), p.habis && !jalan ? tandaHabis() : jalan || lalu.length ? h('span', { kelas: 'label ' + (jalan ? 'awas' : 'baik') }, jalan ? 'Sedang berjalan' : 'Selesai ' + lalu.length + ' kali') : null),
     h('p', { kelas: 'takaran' }, [[jumlahSoal(p.jumlah), ' soal'], [p.durasi, ' menit']].concat(lalu.length ? [[terbaik, ' terbaik']] : []).map(function (x) { return h('span', {}, h('b', {}, x[0]), x[1]); })),
     h('p', { kelas: 'redup' }, p.keterangan),
-    h('button', { kelas: 'tbl penuh', disabled: tutup, onclick: function () { layarPetunjuk(p, d); } }, d.aktif ? 'Selesaikan tes berjalan dulu' : p.habis ? 'Bisa dikerjakan lagi besok' : lalu.length ? 'Kerjakan lagi' : 'Mulai simulasi'));
+    h('button', { kelas: 'tbl penuh', disabled: tutup, onclick: function () { layarPetunjuk(p, d); } }, d.aktif ? 'Selesaikan simulasi berjalan dulu' : p.habis ? 'Bisa dikerjakan lagi besok' : lalu.length ? 'Kerjakan lagi' : 'Mulai simulasi'));
 }
 
 function layarPetunjuk(p, d) {
@@ -626,7 +626,7 @@ function layarPetunjuk(p, d) {
         h('li', {}, 'Tidak ada pengurangan nilai, jadi jangan biarkan soal kosong.'),
         h('li', {}, 'Waktu tetap berjalan walaupun halaman ditutup. Anda dapat masuk lagi dan melanjutkan.'),
         h('li', {}, 'Saat waktu habis, jawaban yang sudah disimpan dikirim otomatis.'),
-        h('li', {}, p.lengkap ? 'Syarat jalur ' + NAMA_JALUR[saya.jalur] + ': ' + syarat + '.' : 'Ini paket contoh, sehingga ambang batas tidak berlaku.'))),
+        h('li', {}, p.lengkap ? 'Syarat jalur ' + NAMA_JALUR[saya.jalur] + ': ' + syarat + '.' : 'Passing grade tidak berlaku di Simulasi Singkat.'))),
       h('label', { kelas: 'baris', gaya: 'flex-wrap:nowrap;cursor:pointer' }, siap, h('span', {}, 'Saya sudah membaca petunjuk dan siap mengerjakan.')),
       h('div', { kelas: 'baris' }, mulai, h('button', { kelas: 'tbl polos', onclick: layarBeranda }, 'Kembali'))));
   });
@@ -684,7 +684,7 @@ function layarUjian(d, t0) {
   pasang(el.nav, [
     h('div', { kelas: 'baris pisah' }, h('h2', {}, 'Nomor soal'), h('button', { kelas: 'tbl kecil hanya-hp', 'aria-label': 'Tutup navigasi', onclick: function () { el.nav.classList.remove('buka'); } }, ikon('tutup', 18))),
     h('div', { kelas: 'baris kecil', gaya: 'gap:8px 14px' }, [['', 'Belum'], ['sudah', 'Sudah'], ['kini', 'Dibuka']].map(function (x) { return h('span', { kelas: 'baris', gaya: 'gap:6px' }, h('i', { kelas: 'contoh-no ' + x[0] }), x[1]); })),
-    el.nomor, h('button', { kelas: 'tbl bahaya penuh', onclick: konfirmasiSelesai }, 'Selesai ujian')]);
+    el.nomor, h('button', { kelas: 'tbl bahaya penuh', onclick: konfirmasiSelesai }, 'Selesaikan simulasi')]);
   el.wadah.appendChild(el.soal);
 
   ganti(app, h('div', { kelas: 'ujian' },
@@ -828,7 +828,7 @@ function kirim() {
   panggil('apiSimpan', muatan()).then(function (r) {
     u.mengirim = false;
     if (U !== u || u.ditutup) return;
-    if (r.habis) return bukaHasilSelesai(u.d.tesId, 'Waktu ujian sudah habis.');
+    if (r.habis) return bukaHasilSelesai(u.d.tesId, 'Waktu simulasi sudah habis.');
     if (u.gagal) beritahu('Koneksi pulih. Jawaban sudah tersimpan.');
     u.gagal = 0;
     sesuaikanJam(r.sekarang, t0);
@@ -836,7 +836,7 @@ function kirim() {
   }).catch(function (e) {
     u.mengirim = false; u.kotor = true;
     if (U !== u || u.ditutup) return;
-    if (e.kode === 'TES_SELESAI') return bukaHasilSelesai(u.d.tesId, 'Tes ini sudah diselesaikan.');
+    if (e.kode === 'TES_SELESAI') return bukaHasilSelesai(u.d.tesId, 'Simulasi ini sudah diselesaikan.');
     if (e.kode === 'PERANGKAT_LAIN') return perangkatLain();
     if (tanganiSesi(e)) return;
     u.gagal++;
@@ -848,7 +848,7 @@ function kirim() {
 
 function perangkatLain() {
   U.ditutup = true;
-  dialog('Tes dibuka di tempat lain', h('p', {}, 'Tes ini baru saja dibuka di perangkat atau tab lain. Supaya jawaban tidak saling menimpa, hanya satu yang dapat dipakai.'),
+  dialog('Simulasi dibuka di tempat lain', h('p', {}, 'Simulasi ini baru saja dibuka di perangkat atau tab lain. Supaya jawaban tidak saling menimpa, hanya satu yang dapat dipakai.'),
     [{ teks: 'Ke beranda', nilai: 'keluar' }, { teks: 'Lanjutkan di sini', jenis: 'utama', nilai: 'sini' }], { wajib: true }).then(function (v) {
     if (v === 'keluar') return layarBeranda();
     var t0 = Date.now();
@@ -860,7 +860,7 @@ function konfirmasiSelesai() {
   if (U.ditutup) return;
   var belumSimpan = U.pilihan !== (U.jawaban[U.d.soal[U.no].id] || '');
   var kosong = U.d.soal.filter(function (q) { return !U.jawaban[q.id]; }).length;
-  dialog('Selesaikan ujian?', h('div', { kelas: 'tumpuk' },
+  dialog('Selesaikan simulasi?', h('div', { kelas: 'tumpuk' },
     kosong ? h('p', {}, h('b', {}, kosong + ' soal belum dijawab.'), ' Jawaban kosong bernilai 0.') : h('p', {}, 'Semua soal sudah dijawab.'),
     belumSimpan ? h('p', { kelas: 'info' }, 'Pilihan pada nomor ' + (U.no + 1) + ' belum disimpan.') : null,
     h('p', {}, 'Setelah selesai, jawaban tidak dapat diubah lagi.')),
@@ -871,7 +871,7 @@ function kirimSelesai(habis) {
   var u = U, isi = h('p', {}, 'Mengirim jawaban. Jangan tutup halaman ini.');
   u.ditutup = true;
   tutupSemuaDialog();
-  dialog(habis ? 'Waktu habis' : 'Menyelesaikan ujian', isi, null, { wajib: true });
+  dialog(habis ? 'Waktu habis' : 'Menyelesaikan simulasi', isi, null, { wajib: true });
   var data = muatan(), kali = 0;
   (function coba() {
     panggil('apiSelesai', data).then(function () { bukaHasilSelesai(u.d.tesId); }).catch(function (e) {
@@ -898,7 +898,7 @@ function layarHasil(id, menu) {
     return panggil('apiHasil', { tesId: id }).then(function (t) {
       var el = h('div', { kelas: 'tumpuk lega' });
       pasang(el, h('div', { kelas: 'baris pisah' }, h('div', {}, h('h1', {}, t.paket), h('p', { kelas: 'redup' }, (saya && t.penggunaId !== saya.id ? t.nama + '. ' : '') + 'Mulai ' + tanggal(t.mulai) + ', selesai ' + tanggal(t.selesai))), labelAmbang(t)));
-      if (t.status === 'kedaluwarsa') pasang(el, h('p', { kelas: 'info' }, 'Waktu habis sebelum ujian diselesaikan. Nilai dihitung dari jawaban yang sudah tersimpan.'));
+      if (t.status === 'kedaluwarsa') pasang(el, h('p', { kelas: 'info' }, 'Waktu habis sebelum simulasi diselesaikan. Nilai dihitung dari jawaban yang sudah tersimpan.'));
       pasang(el, putusanAmbang(t));
       pasang(el, h('section', { kelas: 'kartu tumpuk lega' },
         h('div', { kelas: 'tiga' }, SUBTES.map(function (s) { return bilahSkor(t, s); })),
@@ -1039,11 +1039,11 @@ function laporkan(q) {
 /* ---------- Riwayat dan akun ---------- */
 
 function tabelRiwayat(daftar, menu, denganNama) {
-  var kolom = [denganNama && 'Peserta', 'Tes', 'Mulai', 'TWK', 'TIU', 'TKP', 'Total', 'Terpakai', 'Sisa', 'Status', ''].filter(function (x) { return x !== false && x !== undefined; });
+  var kolom = [denganNama && 'Peserta', 'Simulasi', 'Mulai', 'TWK', 'TIU', 'TKP', 'Total', 'Terpakai', 'Sisa', 'Status', ''].filter(function (x) { return x !== false && x !== undefined; });
   function sel(l, isi) { return h('td', { 'data-l': l }, isi); }
   return h('div', { kelas: 'kartu tabel', gaya: 'overflow-x:auto' }, h('table', { kelas: 'ringkas' }, h('thead', {}, h('tr', {}, kolom.map(function (k) { return h('th', {}, k); }))),
     h('tbody', {}, daftar.map(function (t) {
-      return h('tr', {}, denganNama && sel('Peserta', h('b', {}, t.nama)), sel('Tes', h('span', {}, h('span', { kelas: 'tebal' }, t.ke ? 'Tes ke-' + t.ke : t.paket), t.ke ? h('span', { kelas: 'redup kecil', gaya: 'display:block' }, t.paket) : null)), sel('Mulai', tanggal(t.mulai)),
+      return h('tr', {}, denganNama && sel('Peserta', h('b', {}, t.nama)), sel('Tes', h('span', {}, h('span', { kelas: 'tebal', gaya: 'white-space:nowrap' }, t.ke ? 'Simulasi ke-' + t.ke : t.paket), t.ke ? h('span', { kelas: 'redup kecil', gaya: 'display:block' }, t.paket) : null)), sel('Mulai', tanggal(t.mulai)),
         SUBTES.map(function (s) { return sel(s, t.skor[s]); }), sel('Total', h('b', {}, t.total)), sel('Terpakai', lama(t.durasi)), sel('Sisa', lama(t.sisa)), sel('Status', labelAmbang(t)),
         h('td', { kelas: 'aksi' }, h('button', { kelas: 'tbl kecil', onclick: function () { layarHasil(t.id, menu); } }, 'Lihat')));
     }))));
@@ -1064,23 +1064,23 @@ function grafikRiwayat(daftar, menu) {
     garis.setAttribute('viewBox', '0 0 100 100'); garis.setAttribute('preserveAspectRatio', 'none');
     return h('div', { kelas: 'kartu tumpuk rapat' }, h('div', { kelas: 'baris pisah' }, h('h3', {}, total ? 'Total' : s), batas ? h('span', { kelas: 'redup kecil' }, 'Batas ' + batas) : null),
       h('p', {}, h('span', { kelas: 'angka' }, nilai(akhir)), h('span', { kelas: 'redup' }, ' dari ' + maks)),
-      h('p', { kelas: 'redup kecil' }, beda ? (beda > 0 ? 'Naik ' : 'Turun ') + Math.abs(beda) + ' dari tes sebelumnya' : 'Sama dengan tes sebelumnya'),
+      h('p', { kelas: 'redup kecil' }, beda ? (beda > 0 ? 'Naik ' : 'Turun ') + Math.abs(beda) + ' dari simulasi sebelumnya' : 'Sama dengan simulasi sebelumnya'),
       h('div', { kelas: 'grafik' }, garis, batas ? h('div', { kelas: 'g-batas', gaya: 'bottom:' + y(batas) + '%' }) : null,
         tes.map(function (t, i) {
-          var ket = 'Tes ke-' + t.ke + ': ' + nilai(t) + '\n' + tanggal(t.mulai);
+          var ket = 'Simulasi ke-' + t.ke + ': ' + nilai(t) + '\n' + tanggal(t.mulai);
           return h('button', { kelas: x(i) > 50 ? 'kiri' : '', gaya: 'left:' + x(i) + '%;bottom:' + y(nilai(t)) + '%', 'data-ket': ket, 'aria-label': (total ? 'Total, ' : s + ', ') + ket, onclick: function () { layarHasil(t.id, menu); } });
         })),
-      h('div', { kelas: 'baris pisah redup kecil' }, h('span', {}, 'Tes ke-' + tes[0].ke), h('span', {}, 'Tes ke-' + akhir.ke)));
+      h('div', { kelas: 'baris pisah redup kecil' }, h('span', {}, 'Simulasi ke-' + tes[0].ke), h('span', {}, 'Simulasi ke-' + akhir.ke)));
   }
   return h('section', { kelas: 'tumpuk' }, h('h2', {}, 'Perkembangan nilai'), h('div', { kelas: 'empat' }, ['total'].concat(SUBTES).map(satu)),
-    h('p', { kelas: 'redup kecil' }, (penuh.length > 10 ? 'Menampilkan 10 simulasi terakhir. ' : '') + 'Ketuk titik untuk membuka hasil tesnya. Garis putus-putus adalah passing grade.'));
+    h('p', { kelas: 'redup kecil' }, (penuh.length > 10 ? 'Menampilkan 10 simulasi terakhir. ' : '') + 'Ketuk titik untuk membuka hasilnya. Garis putus-putus adalah passing grade.'));
 }
 
 function layarRiwayat() {
   rangka('riwayat', function () {
     return panggil('apiBeranda').then(function (d) {
-      return h('div', { kelas: 'tumpuk lega' }, h('h1', {}, 'Riwayat tes'), d.riwayat.length ? [grafikRiwayat(d.riwayat, 'riwayat'), tabelRiwayat(d.riwayat, 'riwayat')]
-        : h('div', { kelas: 'kartu kosong' }, h('h2', {}, 'Belum ada tes yang selesai'), h('p', { kelas: 'redup' }, 'Nilai dan pembahasan akan tersimpan di sini.'), h('button', { kelas: 'tbl utama', onclick: layarBeranda }, 'Mulai simulasi')));
+      return h('div', { kelas: 'tumpuk lega' }, h('h1', {}, 'Riwayat simulasi'), d.riwayat.length ? [grafikRiwayat(d.riwayat, 'riwayat'), tabelRiwayat(d.riwayat, 'riwayat')]
+        : h('div', { kelas: 'kartu kosong' }, h('h2', {}, 'Belum ada simulasi yang selesai'), h('p', { kelas: 'redup' }, 'Nilai dan pembahasan akan tersimpan di sini.'), h('button', { kelas: 'tbl utama', onclick: layarBeranda }, 'Mulai simulasi')));
     });
   });
 }
@@ -1090,17 +1090,10 @@ function layarPeringkat(menu) {
     return panggil('apiPeringkat').then(function (d) {
       var el = h('div', { kelas: 'tumpuk lega' }, h('h1', {}, 'Peringkat'));
       if (!d.aktif) { pasang(el, h('div', { kelas: 'kartu kosong' }, h('p', { kelas: 'redup' }, 'Admin sedang menyembunyikan peringkat.'))); return el; }
-      if (!d.terbaik.length) { pasang(el, h('div', { kelas: 'kartu kosong' }, h('h2', {}, 'Belum ada peringkat'), h('p', { kelas: 'redup' }, 'Peringkat muncul setelah ada simulasi yang selesai. Paket Contoh tidak dihitung.'), h('button', { kelas: 'tbl utama', onclick: layarBeranda }, 'Mulai simulasi'))); return el; }
-      var wadah = h('div');
-      var tombol = [['terbaik', 'Nilai terbaik'], ['pertama', 'Tes pertama'], ['terakhir', 'Tes terakhir']].map(function (x) { return h('button', { 'data-jenis': x[0], onclick: function () { segar(x[0]); } }, x[1]); });
-      function segar(jenis) {
-        tombol.forEach(function (t) { var on = t.getAttribute('data-jenis') === jenis; t.classList.toggle('on', on); t.setAttribute('aria-pressed', on); });
-        ganti(wadah, tabelPeringkat(d[jenis]));
-      }
-      segar('terbaik');
-      pasang(el, [h('div', { kelas: 'saring bagi' }, tombol), wadah,
+      if (!d.terbaik.length) { pasang(el, h('div', { kelas: 'kartu kosong' }, h('h2', {}, 'Belum ada peringkat'), h('p', { kelas: 'redup' }, 'Peringkat muncul setelah ada Simulasi Lengkap yang selesai. Simulasi Singkat tidak dihitung.'), h('button', { kelas: 'tbl utama', onclick: layarBeranda }, 'Mulai simulasi'))); return el; }
+      pasang(el, [tabelPeringkat(d.terbaik),
         d.belum.length ? h('p', {}, h('b', {}, 'Belum mengerjakan: '), d.belum.join(', ')) : null,
-        h('p', { kelas: 'redup kecil' }, 'Urutan: memenuhi passing grade, total nilai, lalu TKP, TIU, TWK, dan waktu tercepat. Soal tiap orang berbeda, tetapi jumlah soal per materinya sama.')]);
+        h('p', { kelas: 'redup kecil' }, 'Diambil dari simulasi terbaik tiap peserta. Urutan: memenuhi passing grade, total nilai tertinggi, lalu waktu tercepat. Soal tiap orang berbeda, tetapi jumlah soal per materinya sama.')]);
       return el;
     });
   });
@@ -1109,11 +1102,11 @@ function tabelPeringkat(daftar) {
   var adaBatas = daftar.some(function (e) { return e.ambang === 'ya'; }) && daftar.some(function (e) { return e.ambang === 'tidak'; }), isi = [];
   function sel(l, x) { return h('td', { 'data-l': l }, x); }
   daftar.forEach(function (e, i) {
-    if (adaBatas && e.ambang === 'tidak' && daftar[i - 1].ambang === 'ya') isi.push(h('tr', { kelas: 'garis-batas' }, h('td', { colspan: 10 }, 'Batas passing grade')));
+    if (adaBatas && e.ambang === 'tidak' && daftar[i - 1].ambang === 'ya') isi.push(h('tr', { kelas: 'garis-batas' }, h('td', { colspan: 9 }, 'Batas passing grade')));
     isi.push(h('tr', { kelas: e.saya ? 'saya' : '' }, sel('Peringkat', h('span', { kelas: 'juara j' + (i + 1) }, i + 1)), sel('Nama', h('span', {}, h('b', {}, e.nama), e.saya ? h('span', { kelas: 'redup' }, ' (Anda)') : null)),
-      sel('Total', h('b', {}, e.total)), SUBTES.map(function (s) { return sel(s, e.skor[s]); }), sel('Tes', h('span', { gaya: 'white-space:nowrap' }, 'ke-' + e.ke + ' dari ' + e.kali)), sel('Mulai', tanggal(e.mulai)), sel('Durasi', lama(e.durasi)), sel('Status', labelAmbang(e))));
+      sel('Total', h('b', {}, e.total)), SUBTES.map(function (s) { return sel(s, e.skor[s]); }), sel('Mulai', tanggal(e.mulai)), sel('Durasi', lama(e.durasi)), sel('Status', labelAmbang(e))));
   });
-  return h('div', { kelas: 'kartu tabel', gaya: 'overflow-x:auto' }, h('table', { kelas: 'ringkas urut' }, h('thead', {}, h('tr', {}, ['#', 'Nama', 'Total', 'TWK', 'TIU', 'TKP', 'Tes', 'Mulai', 'Durasi', 'Status'].map(function (k) { return h('th', {}, k); }))), h('tbody', {}, isi)));
+  return h('div', { kelas: 'kartu tabel', gaya: 'overflow-x:auto' }, h('table', { kelas: 'ringkas urut' }, h('thead', {}, h('tr', {}, ['#', 'Nama', 'Total', 'TWK', 'TIU', 'TKP', 'Mulai', 'Durasi', 'Status'].map(function (k) { return h('th', {}, k); }))), h('tbody', {}, isi)));
 }
 
 function layarAkun() {
@@ -1133,7 +1126,7 @@ function layarAkun() {
 function pesanAkun(r, nama) {
   return ['Halo ' + nama + ',', '', 'Berikut akun Jadi Pengabdi untuk latihan simulasi SKD CPNS.', '', 'Alamat website: https:/' + '/jadi-pengabdi.fandipres.my.id', 'Username: ' + r.username, 'PIN: ' + (r.pin || 'yang sudah diberikan sebelumnya')].concat(r.berlakuSampai ? 'Akses berlaku sampai: ' + tanggalSaja(r.berlakuSampai) : [], '',
     'Buka alamat website itu, tekan "Mulai simulasi", lalu masuk dengan username dan PIN di atas.' + (r.wajibGanti ? ' PIN ini harus diganti saat pertama masuk.' : ''),
-    'Kerjakan Paket Contoh (15 menit) dulu untuk mengenal caranya, lalu lanjut ke Simulasi Acak (100 menit).', '', 'PIN ini jangan dibagikan ke orang lain.').join('\n');
+    'Kerjakan Simulasi Singkat (15 menit) dulu untuk mengenal caranya, lalu lanjut ke Simulasi Lengkap (100 menit).', '', 'PIN ini jangan dibagikan ke orang lain.').join('\n');
 }
 function tampilPin(r, nama) {
   var pesan = h('textarea', { rows: 9, readonly: true }, pesanAkun(r, nama));
@@ -1224,7 +1217,7 @@ function layarHasilSemua() {
         ganti(wadah, pilih.value ? grafikRiwayat(daftar, 'hasil') : null, tabelRiwayat(daftar, 'hasil', !pilih.value));
       }
       segar();
-      return h('div', { kelas: 'tumpuk lega' }, h('h1', {}, 'Hasil semua peserta'), d.daftar.length ? [h('div', { gaya: 'max-width:320px' }, isian('Peserta', pilih)), wadah] : h('div', { kelas: 'kartu kosong' }, h('h2', {}, 'Belum ada hasil'), h('p', { kelas: 'redup' }, 'Hasil muncul setelah peserta menyelesaikan tes.')));
+      return h('div', { kelas: 'tumpuk lega' }, h('h1', {}, 'Hasil semua peserta'), d.daftar.length ? [h('div', { gaya: 'max-width:320px' }, isian('Peserta', pilih)), wadah] : h('div', { kelas: 'kartu kosong' }, h('h2', {}, 'Belum ada hasil'), h('p', { kelas: 'redup' }, 'Hasil muncul setelah peserta menyelesaikan simulasi.')));
     });
   });
 }
@@ -1253,12 +1246,12 @@ function layarRingkasan() {
       if (d.dilaporkan) perlu.push([d.dilaporkan + ' soal dilaporkan peserta', 'Lihat laporan', function () { layarSoal({ status: 'lapor' }); }]);
       if (d.belumDiperiksa) perlu.push([d.belumDiperiksa + ' soal aktif belum diperiksa', 'Periksa soal', function () { layarSoal({ status: 'belum' }); }]);
       return h('div', { kelas: 'tumpuk lega' }, h('h1', {}, 'Ringkasan'),
-        h('div', { kelas: 'empat' }, kotak(d.peserta, 'Peserta aktif', d.berjalan.length + ' sedang mengerjakan'), kotak(d.selesai, 'Tes selesai', d.mingguIni + ' dalam 7 hari terakhir'),
+        h('div', { kelas: 'empat' }, kotak(d.peserta, 'Peserta aktif', d.berjalan.length + ' sedang mengerjakan'), kotak(d.selesai, 'Simulasi selesai', d.mingguIni + ' dalam 7 hari terakhir'),
           kotak(d.soalAktif, 'Soal aktif', 'di bank soal'), kotak(d.soalAktif - d.belumDiperiksa, 'Soal diperiksa', 'dari ' + d.soalAktif + ' soal aktif')),
         perlu.length ? bagian('Perlu perhatian', h('div', { kelas: 'kartu' }, perlu.map(function (x) { return h('div', { kelas: 'butir' }, h('span', {}, x[0]), h('button', { kelas: 'tbl kecil', onclick: function () { x[2](); } }, x[1])); }))) : null,
         d.berjalan.length ? bagian('Sedang mengerjakan', h('div', { kelas: 'kartu' }, d.berjalan.map(function (x) { return h('div', { kelas: 'butir' }, h('span', {}, h('b', {}, x.nama), ', ' + x.paket), h('span', { kelas: 'label awas' }, 'Sisa ' + Math.ceil(x.sisa / 60000) + ' menit')); }))) : null,
         bagian('Peringkat nilai terbaik', d.peringkat.length ? tabelPeringkat(d.peringkat) : kosong('Muncul setelah ada simulasi yang selesai.'), d.peringkat.length ? semua(function () { layarPeringkat('peringkat-admin'); }) : null),
-        bagian('Hasil terbaru', d.terbaru.length ? tabelRiwayat(d.terbaru, 'hasil', true) : kosong('Muncul setelah peserta menyelesaikan tes.'), d.terbaru.length ? semua(layarHasilSemua) : null),
+        bagian('Hasil terbaru', d.terbaru.length ? tabelRiwayat(d.terbaru, 'hasil', true) : kosong('Muncul setelah peserta menyelesaikan simulasi.'), d.terbaru.length ? semua(layarHasilSemua) : null),
         bagian('Soal yang paling sering salah', d.sulit.length ? h('div', { kelas: 'kartu' }, d.sulit.map(function (q) {
           return h('div', { kelas: 'butir' }, h('span', { kelas: 'potong' }, h('b', {}, q.subtes + ', ' + q.submateri), h('span', { kelas: 'redup' }, q.teks)),
             h('span', { kelas: 'baris' }, h('span', { kelas: 'label buruk' }, persenSalah(q) + '% salah'), h('button', { kelas: 'tbl kecil', onclick: function () { layarSoalRinci(q.id, [q.id]); } }, 'Periksa')));
@@ -1326,7 +1319,7 @@ function layarSoalRinci(id, ids) {
       var beres = h('button', { kelas: 'tbl kecil', onclick: function () { tandai(beres, { laporanSelesai: true }, 'Laporan ditandai selesai.'); } }, 'Tandai laporan selesai');
       var aktif = h('button', { kelas: 'tbl', onclick: function () {
         if (!q.aktif) { tandai(aktif, { aktif: true }, 'Soal diaktifkan.'); return; }
-        dialog('Nonaktifkan soal ini?', h('p', {}, q.paket.length ? 'Soal ini dipakai di ' + q.paket.join(', ') + '. Paket itu akan berkurang satu soal, dan passing grade tidak dihitung sampai soalnya diaktifkan lagi.' : 'Soal tidak akan muncul di tes berikutnya. Riwayat peserta tidak berubah.'),
+        dialog('Nonaktifkan soal ini?', h('p', {}, q.paket.length ? 'Soal ini dipakai di ' + q.paket.join(', ') + '. Simulasi itu akan berkurang satu soal, dan passing grade tidak dihitung sampai soalnya diaktifkan lagi.' : 'Soal tidak akan muncul di simulasi berikutnya. Riwayat peserta tidak berubah.'),
           [{ teks: 'Batal', nilai: false }, { teks: 'Nonaktifkan', jenis: 'bahaya', nilai: true }]).then(function (ya) { if (ya) tandai(aktif, { aktif: false }, 'Soal dinonaktifkan.'); });
       } }, q.aktif ? 'Nonaktifkan' : 'Aktifkan');
       return h('div', { kelas: 'tumpuk', gaya: 'max-width:780px' },
@@ -1378,7 +1371,7 @@ function layarFormSoal(q, ids) {
     }
     return (komposisi ? Promise.resolve() : panggil('apiAdminSoal').then(function (d) { komposisi = d.komposisi; })).then(function () {
       isiMateri(); isiPilihan();
-      return h('form', { kelas: 'tumpuk lega', gaya: 'max-width:780px', onsubmit: kirim }, h('div', {}, h('h1', {}, baru ? 'Tambah soal' : 'Ubah soal'), h('p', { kelas: 'redup' }, baru ? 'Soal baru masuk ke Simulasi Acak. Isi Paket 1-4 tidak berubah.' : q.id + '. Nilai tes yang sudah dikerjakan tidak berubah.')),
+      return h('form', { kelas: 'tumpuk lega', gaya: 'max-width:780px', onsubmit: kirim }, h('div', {}, h('h1', {}, baru ? 'Tambah soal' : 'Ubah soal'), h('p', { kelas: 'redup' }, baru ? 'Soal baru masuk ke Simulasi Lengkap.' : q.id + '. Nilai simulasi yang sudah dikerjakan tidak berubah.')),
         h('section', { kelas: 'kartu tumpuk' }, h('div', { kelas: 'tiga' }, baru ? isian('Subtes', subtes) : null, wadahMateri, isian('Tingkat', tingkat)), isian('Teks soal', teks), q && q.gambar ? h('div', {}, gambar(q.gambar, 'gambar-soal', 'Gambar soal'), h('p', { kelas: 'redup kecil' }, 'Gambar tidak dapat diubah dari sini.')) : null),
         h('section', { kelas: 'kartu tumpuk' }, h('h2', {}, 'Pilihan jawaban'), wadahOpsi),
         h('section', { kelas: 'kartu tumpuk' }, isian('Pembahasan', bahas), isian('Sumber', sumber, 'Misalnya pasal atau dokumen resmi. Boleh kosong.'), h('label', { kelas: 'baris', gaya: 'flex-wrap:nowrap' }, diperiksa, 'Isi dan kuncinya sudah saya periksa')),
