@@ -54,7 +54,7 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 .bilah i { position: absolute; left: var(--b); top: -5px; width: 4px; height: 20px; margin-left: -2px; background: var(--aksen); }
 .banding { width: 100%; max-width: 60rem; margin-top: 28px; border-collapse: collapse; table-layout: fixed; }
 .banding th, .banding td { padding: 14px 10px 14px 0; border-bottom: 1px solid var(--garis); text-align: left; vertical-align: top; overflow-wrap: break-word; }
-.banding th { color: var(--tinta); } .banding thead th { font-size: 1.25rem; } .banding .harga td { color: var(--tinta); font-size: 1.5rem; font-weight: 800; }
+.banding th { color: var(--tinta); } .banding thead th { font-size: 1.25rem; } .banding .harga td { color: var(--tinta); font-size: 1.5rem; font-weight: 800; } .banding .untung td:last-child { color: var(--tinta); font-weight: 700; }
 @media (max-width: 40rem) { .banding { font-size: .8125rem; line-height: 1.45; table-layout: auto; } .banding th, .banding td { padding-right: 8px; } .banding thead th { font-size: .9375rem; } .banding .harga td { font-size: .875rem; white-space: nowrap; } }
 .catatan { margin-top: 32px; max-width: 68ch; }
 
