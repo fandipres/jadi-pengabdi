@@ -42,7 +42,7 @@ svg{display:block;flex:none}
 
 .kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:var(--r2);padding:20px;box-shadow:var(--bayang)}
 .label{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:#e9eef4;color:var(--teks);white-space:nowrap}
-.label.baik{background:var(--baik-muda);color:var(--baik)} .label.buruk{background:var(--buruk-muda);color:var(--buruk)} .label.awas{background:var(--awas-muda);color:var(--awas)} .label.pejuang,.label.pengabdi,.label.berbayar{background:var(--utama-muda);color:var(--utama)} .label.vip{background:#10243e;color:#ffd86b}
+.label.baik{background:var(--baik-muda);color:var(--baik)} .label.buruk{background:var(--buruk-muda);color:var(--buruk)} .label.awas{background:var(--awas-muda);color:var(--awas)} .label.kuota,.label.pejuang,.label.pengabdi,.label.berbayar{background:var(--utama-muda);color:var(--utama)} .label.vip{background:#10243e;color:#ffd86b}
 .minta-akun a{text-decoration:none} .minta-akun{padding-top:16px;border-top:1px solid var(--garis)} .minta-akun.rapat{gap:10px}
 .isian{display:flex;flex-direction:column;gap:6px;font-weight:600;color:var(--tinta)}
 .isian input,.isian select,.isian textarea{min-height:46px;padding:9px 12px;border:1px solid var(--garis-kuat);border-radius:var(--r1);background:#fff;font-weight:500;font-size:16px;width:100%}
@@ -69,7 +69,7 @@ svg{display:block;flex:none}
 .peta-kotak i.on{background:var(--aksen);border-color:var(--aksen)}
 .merek{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--tinta);letter-spacing:-.01em}
 .merek svg{color:var(--utama)} .merek .isi-logo{fill:#fff}
-.kecil a,.kaki a{color:inherit} .rapat{display:inline-block}
+.kecil a,.kaki a,.redup a,.info a{color:inherit} .rapat{display:inline-block}
 .masuk-kiri .merek,.masuk-kiri .merek svg{color:#fff} .masuk-kiri .merek .isi-logo{fill:var(--utama)}
 
 /* Kerangka */
@@ -515,9 +515,15 @@ function labelAmbang(t) {
   if (t.ambang === 'tidak') return h('span', { kelas: 'label buruk' }, 'Belum memenuhi');
   return h('span', { kelas: 'label' }, 'Tanpa passing grade');
 }
-function tandaHabis() { return h('span', { kelas: 'label awas' }, 'Jatah hari ini habis'); }
-/* Nilai 'standar' di Spreadsheet ditampilkan sebagai Sahabat. 'berbayar' adalah status lama Pejuang dan Pengabdi, tidak ditawarkan lagi. */
-var NAMA_STATUS = { standar: 'Sahabat', pejuang: 'Pejuang', pengabdi: 'Pengabdi', vip: 'VIP', berbayar: 'Berbayar' };
+function tandaHabis(kuota) { return h('span', { kelas: 'label awas' }, kuota ? 'Kuota habis' : 'Jatah hari ini habis'); }
+/* Nilai null berarti dibatasi per hari atau bebas. */
+function berkuota(u) { return !!u && u.kuota !== null && u.kuota !== undefined; }
+function teksKuota(u) { return u.kuota + ' Simulasi Lengkap dan ' + u.kuotaLatihan + ' latihan'; }
+function tautanKuota() {
+  return h('a', { href: 'https:/' + '/wa.me/6285275551454?text=' + encodeURIComponent('Halo Admin Jadi Pengabdi, saya ingin menambah kuota simulasi.\n\nUsername: ' + saya.username + '\nJumlah simulasi: '), target: '_blank', rel: 'noopener' }, 'Tambah kuota lewat WhatsApp');
+}
+/* Nilai 'standar' di Spreadsheet ditampilkan sebagai Tester. Tiga yang terakhir adalah akun lama berbasis hari, tidak ditawarkan lagi. */
+var NAMA_STATUS = { standar: 'Tester', kuota: 'Kuota', vip: 'VIP', berbayar: 'Berbayar', pejuang: 'Berbayar', pengabdi: 'Berbayar' };
 function tandaStatus(u) { return u.peran === 'admin' ? null : h('span', { kelas: 'label ' + u.status }, NAMA_STATUS[u.status]); }
 function jumlahSoal(j) { return j.TWK + j.TIU + j.TKP; }
 
@@ -553,6 +559,7 @@ function layarBeranda() {
       var hari = d.tanggalUjian ? Math.ceil((new Date(d.tanggalUjian + 'T00:00:00+07:00') - d.sekarang) / 86400000) : NaN;
       pasang(el, h('div', { kelas: 'baris pisah' }, h('div', { kelas: 'tumpuk rapat' }, h('div', { kelas: 'baris' }, h('h1', {}, 'Halo, ' + saya.nama), tandaStatus(saya)), jamSekarang(d.sekarang)), hari >= 0 ? h('span', { kelas: 'label awas' }, hari ? hari + ' hari menuju ujian' : 'Ujian hari ini') : null));
       if (saya.berlakuSampai && saya.berlakuSampai - d.sekarang < 3 * 86400000) pasang(el, h('p', { kelas: 'info' }, 'Akses Anda berlaku sampai ' + tanggalSaja(saya.berlakuSampai) + '. Hubungi admin untuk memperpanjang.'));
+      if (berkuota(saya)) pasang(el, h('p', { kelas: saya.kuota ? 'redup' : 'info' }, saya.kuota ? ['Sisa kuota: ', h('b', {}, teksKuota(saya)), '. '] : 'Kuota Simulasi Lengkap sudah habis' + (saya.kuotaLatihan ? ', tetapi masih ada ' + saya.kuotaLatihan + ' latihan. ' : '. Riwayat dan pembahasan tetap bisa dibuka. '), tautanKuota(), '.'));
       if (d.aktif) {
         var lanjut = h('button', { kelas: 'tbl', onclick: function () { bukaUjian(lanjut, 'apiLanjutkan'); } }, 'Lanjutkan simulasi');
         pasang(el, h('section', { kelas: 'kartu aktif baris pisah' }, h('div', {}, h('h2', {}, d.aktif.paket + ' masih berjalan'),
@@ -601,14 +608,14 @@ function formTarget(d) {
 function kartuPaket(p, d) {
   var lalu = d.riwayat.filter(function (t) { return t.paketId === p.id; }), jalan = d.aktif && d.aktif.paketId === p.id;
   var terbaik = lalu.reduce(function (a, t) { return Math.max(a, t.total); }, 0);
-  var tutup = !!d.aktif || p.habis;
+  var tutup = !!d.aktif || p.habis, kuota = berkuota(saya) && p.id !== 'contoh';
   /* Hanya simulasi yang bisa dimulai yang ditonjolkan, supaya satu layar punya satu tombol utama. */
   var tonjol = !tutup && p.id !== 'contoh';
   return h('article', { kelas: 'kartu tumpuk' + (tonjol ? ' sorot' : '') },
-    h('div', { kelas: 'baris pisah' }, h('h3', {}, p.nama), p.habis && !jalan ? tandaHabis() : jalan || lalu.length ? h('span', { kelas: 'label ' + (jalan ? 'awas' : 'baik') }, jalan ? 'Sedang berjalan' : 'Selesai ' + lalu.length + ' kali') : null),
+    h('div', { kelas: 'baris pisah' }, h('h3', {}, p.nama), p.habis && !jalan ? tandaHabis(kuota) : jalan || lalu.length ? h('span', { kelas: 'label ' + (jalan ? 'awas' : 'baik') }, jalan ? 'Sedang berjalan' : 'Selesai ' + lalu.length + ' kali') : null),
     h('p', { kelas: 'takaran' }, [[jumlahSoal(p.jumlah), ' soal'], [p.durasi, ' menit']].concat(lalu.length ? [[terbaik, ' terbaik']] : []).map(function (x) { return h('span', {}, h('b', {}, x[0]), x[1]); })),
     h('p', { kelas: 'redup' }, p.keterangan),
-    h('button', { kelas: 'tbl penuh', disabled: tutup, onclick: function () { layarPetunjuk(p, d); } }, d.aktif ? 'Selesaikan simulasi berjalan dulu' : p.habis ? 'Bisa dikerjakan lagi besok' : lalu.length ? 'Kerjakan lagi' : 'Mulai simulasi'));
+    h('button', { kelas: 'tbl penuh', disabled: tutup, onclick: function () { layarPetunjuk(p, d); } }, d.aktif ? 'Selesaikan simulasi berjalan dulu' : p.habis ? kuota ? 'Kuota simulasi habis' : 'Bisa dikerjakan lagi besok' : lalu.length ? 'Kerjakan lagi' : 'Mulai simulasi'));
 }
 
 function layarPetunjuk(p, d) {
@@ -626,6 +633,7 @@ function layarPetunjuk(p, d) {
         h('li', {}, 'Tidak ada pengurangan nilai, jadi jangan biarkan soal kosong.'),
         h('li', {}, 'Waktu tetap berjalan walaupun halaman ditutup. Anda dapat masuk lagi dan melanjutkan.'),
         h('li', {}, 'Saat waktu habis, jawaban yang sudah disimpan dikirim otomatis.'),
+        berkuota(saya) && p.id !== 'contoh' ? h('li', {}, 'Memulai simulasi ini memakai ', h('b', {}, '1 kuota'), ' dari sisa ' + saya.kuota + '. Kuotanya tetap terpakai walaupun simulasi tidak diselesaikan.') : null,
         h('li', {}, p.lengkap ? 'Syarat jalur ' + NAMA_JALUR[saya.jalur] + ': ' + syarat + '.' : 'Passing grade tidak berlaku di Simulasi Singkat.'))),
       h('label', { kelas: 'baris', gaya: 'flex-wrap:nowrap;cursor:pointer' }, siap, h('span', {}, 'Saya sudah membaca petunjuk dan siap mengerjakan.')),
       h('div', { kelas: 'baris' }, mulai, h('button', { kelas: 'tbl polos', onclick: layarBeranda }, 'Kembali'))));
@@ -915,7 +923,7 @@ function layarHasil(id, menu) {
           h('span', { kelas: 'redup' }, m.subtes === 'TKP' ? 'rata-rata ' + (m.poin / m.jumlah).toFixed(1).replace('.', ',') + ' poin' : m.tepat + ' dari ' + m.jumlah + ' benar')),
           h('div', { kelas: 'bilah' }, h('i', { gaya: 'width:' + persen + '%' })));
       }))));
-      if (t.terlemah.length) pasang(el, h('section', { kelas: 'tumpuk' }, h('h2', {}, 'Paling perlu dilatih'), saya && t.penggunaId === saya.id && !t.bisaLatihan ? h('p', { kelas: 'info' }, LATIHAN_HABIS) : null, h('div', { kelas: 'kartu' }, t.terlemah.map(function (m) { return barisMateri(m, saya && t.penggunaId === saya.id && t.bisaLatihan ? tombolLatih(m) : null); }))));
+      if (t.terlemah.length) pasang(el, h('section', { kelas: 'tumpuk' }, h('h2', {}, 'Paling perlu dilatih'), saya && t.penggunaId === saya.id && !t.bisaLatihan ? h('p', { kelas: 'info' }, latihanHabis()) : null, h('div', { kelas: 'kartu' }, t.terlemah.map(function (m) { return barisMateri(m, saya && t.penggunaId === saya.id && t.bisaLatihan ? tombolLatih(m) : null); }))));
       pasang(el, pembahasan(t.soal));
       return el;
     });
@@ -955,7 +963,7 @@ function kartuBahas(q, no, kepala) {
 
 /* ---------- Latihan ---------- */
 
-var LATIHAN_HABIS = 'Jatah latihan hari ini sudah habis. Latihan berikutnya bisa dimulai besok.';
+function latihanHabis() { return berkuota(saya) ? ['Kuota latihan sudah habis. Setiap simulasi yang ditambah membawa 3 latihan. ', tautanKuota(), '.'] : 'Jatah latihan hari ini sudah habis. Latihan berikutnya bisa dimulai besok.'; }
 
 function keteranganMateri(m) { return m.subtes === 'TKP' ? 'rata-rata ' + (m.poin / m.jumlah).toFixed(1).replace('.', ',') + ' dari 5 poin' : m.tepat + ' dari ' + m.jumlah + ' benar'; }
 /* Satu baris materi. aksi: tombol di kanan, boleh kosong. */
@@ -972,11 +980,11 @@ function layarLatihan() {
   rangka('latihan', function () {
     return panggil('apiLatihan').then(function (d) {
       function daftar(isi) { return h('div', { kelas: 'kartu' }, isi.map(function (m) { return barisMateri(m, tombolLatih(m, d.berjalan || d.habis)); })); }
-      return h('div', { kelas: 'tumpuk lega' }, h('div', { kelas: 'tumpuk rapat' }, h('div', { kelas: 'baris' }, h('h1', {}, 'Latihan per materi'), d.habis ? tandaHabis() : null), h('p', { kelas: 'redup' }, 'Tiap latihan berisi 10 soal, tanpa batas waktu. Pembahasan muncul setelah tiap jawaban, dan nilainya tidak masuk peringkat.')),
+      return h('div', { kelas: 'tumpuk lega' }, h('div', { kelas: 'tumpuk rapat' }, h('div', { kelas: 'baris' }, h('h1', {}, 'Latihan per materi'), d.habis ? tandaHabis(berkuota(saya)) : null), h('p', { kelas: 'redup' }, 'Tiap latihan berisi 10 soal, tanpa batas waktu. Pembahasan muncul setelah tiap jawaban, dan nilainya tidak masuk peringkat.')),
         d.berjalan ? h('p', { kelas: 'info' }, 'Masih ada simulasi yang berjalan. Latihan bisa dibuka lagi setelah simulasi itu selesai.') : null,
-        d.lanjut ? h('section', { kelas: 'kartu aktif baris pisah' }, h('div', {}, h('h2', {}, 'Latihan ' + d.lanjut.submateri + ' belum selesai'), h('p', {}, 'Tersisa ' + d.lanjut.sisa + ' soal. Bisa dilanjutkan sampai pukul 24.00 WIB.')),
+        d.lanjut ? h('section', { kelas: 'kartu aktif baris pisah' }, h('div', {}, h('h2', {}, 'Latihan ' + d.lanjut.submateri + ' belum selesai'), h('p', {}, 'Tersisa ' + d.lanjut.sisa + ' soal.' + (berkuota(saya) ? '' : ' Bisa dilanjutkan sampai pukul 24.00 WIB.'))),
           h('button', { kelas: 'tbl', disabled: d.berjalan, onclick: function () { layarSesiLatihan(d.lanjut.subtes, d.lanjut.submateri, d.lanjut.id); } }, 'Lanjutkan latihan')) : null,
-        d.habis ? h('p', { kelas: 'info' }, d.lanjut ? 'Latihan yang belum selesai masih bisa dilanjutkan. Materi lain bisa dilatih besok.' : LATIHAN_HABIS) : null,
+        d.habis ? h('p', { kelas: 'info' }, d.lanjut && !berkuota(saya) ? 'Latihan yang belum selesai masih bisa dilanjutkan. Materi lain bisa dilatih besok.' : latihanHabis()) : null,
         d.terlemah.length ? h('section', { kelas: 'tumpuk' }, h('div', {}, h('h2', {}, 'Paling perlu dilatih'), h('p', { kelas: 'redup kecil' }, 'Dibandingkan dengan passing grade tiap subtes, dari jawaban terakhir Anda di simulasi dan latihan.')), daftar(d.terlemah))
           : h('p', { kelas: 'info' }, 'Materi terlemah muncul setelah minimal tiga soal dari satu materi dikerjakan.'),
         SUBTES.map(function (s) {
@@ -1015,7 +1023,7 @@ function layarSesiLatihan(subtes, submateri, id) {
       function ringkasan() {
         var m = { subtes: subtes, submateri: submateri, jumlah: hasil.length, tepat: 0, poin: 0 };
         hasil.forEach(function (r) { m.poin += r.poin; if (r.poin === 5) m.tepat++; });
-        tampil(h('h1', {}, 'Latihan selesai'), h('div', { kelas: 'kartu' }, barisMateri(m)), d.bisaLagi ? null : h('p', { kelas: 'info' }, LATIHAN_HABIS),
+        tampil(h('h1', {}, 'Latihan selesai'), h('div', { kelas: 'kartu' }, barisMateri(m)), d.bisaLagi ? null : h('p', { kelas: 'info' }, latihanHabis()),
           h('div', { kelas: 'baris' }, d.bisaLagi ? h('button', { kelas: 'tbl utama', onclick: function () { layarSesiLatihan(subtes, submateri); } }, 'Latih lagi') : null, h('button', { kelas: 'tbl', onclick: layarLatihan }, 'Kembali ke daftar materi')));
       }
       if (hasil.length < d.soal.length) soal(hasil.length); else ringkasan();
@@ -1116,7 +1124,7 @@ function layarAkun() {
       proses(keluar, 'Keluar...', panggil('apiLogout')).then(bersih, bersih);
     } }, 'Keluar dari akun');
     return Promise.resolve(h('div', { kelas: 'tumpuk lega', gaya: 'max-width:460px' }, h('h1', {}, 'Akun'),
-      h('section', { kelas: 'kartu tumpuk' }, h('div', {}, h('div', { kelas: 'baris' }, h('h2', {}, saya.nama), tandaStatus(saya)), h('p', { kelas: 'redup' }, saya.username + ', jalur ' + NAMA_JALUR[saya.jalur]), saya.berlakuSampai ? h('p', { kelas: 'redup' }, 'Akses sampai ' + tanggalSaja(saya.berlakuSampai)) : null), h('div', {}, keluar)),
+      h('section', { kelas: 'kartu tumpuk' }, h('div', {}, h('div', { kelas: 'baris' }, h('h2', {}, saya.nama), tandaStatus(saya)), h('p', { kelas: 'redup' }, saya.username + ', jalur ' + NAMA_JALUR[saya.jalur]), saya.berlakuSampai ? h('p', { kelas: 'redup' }, 'Akses sampai ' + tanggalSaja(saya.berlakuSampai)) : null, berkuota(saya) ? h('p', { kelas: 'redup' }, 'Sisa kuota: ' + teksKuota(saya)) : null), h('div', {}, keluar)),
       h('section', { kelas: 'kartu tumpuk' }, h('h2', {}, 'Ganti PIN'), formGantiPin(function () {}))));
   });
 }
@@ -1124,7 +1132,7 @@ function layarAkun() {
 /* ---------- Admin ---------- */
 
 function pesanAkun(r, nama) {
-  return ['Halo ' + nama + ',', '', 'Berikut akun Jadi Pengabdi untuk latihan simulasi SKD CPNS.', '', 'Alamat website: https:/' + '/jadi-pengabdi.fandipres.my.id', 'Username: ' + r.username, 'PIN: ' + (r.pin || 'yang sudah diberikan sebelumnya')].concat(r.berlakuSampai ? 'Akses berlaku sampai: ' + tanggalSaja(r.berlakuSampai) : [], '',
+  return ['Halo ' + nama + ',', '', 'Berikut akun Jadi Pengabdi untuk latihan simulasi SKD CPNS.', '', 'Alamat website: https:/' + '/jadi-pengabdi.fandipres.my.id', 'Username: ' + r.username, 'PIN: ' + (r.pin || 'yang sudah diberikan sebelumnya')].concat(r.berlakuSampai ? 'Akses berlaku sampai: ' + tanggalSaja(r.berlakuSampai) : [], berkuota(r) ? 'Kuota: ' + teksKuota(r) : [], '',
     'Buka alamat website itu, tekan "Mulai simulasi", lalu masuk dengan username dan PIN di atas.' + (r.wajibGanti ? ' PIN ini harus diganti saat pertama masuk.' : ''),
     'Kerjakan Simulasi Singkat (15 menit) dulu untuk mengenal caranya, lalu lanjut ke Simulasi Lengkap (100 menit).', '', 'PIN ini jangan dibagikan ke orang lain.').join('\n');
 }
@@ -1152,10 +1160,10 @@ function layarPeserta() {
         h('div', { kelas: 'baris pisah' }, h('h1', {}, 'Peserta'), h('button', { kelas: 'tbl utama', onclick: function () { formPeserta(null); } }, 'Tambah peserta')),
         h('div', { kelas: 'kartu tabel' }, h('table', { kelas: 'ringkas akun' }, h('thead', {}, h('tr', {}, ['Nama', 'Username', 'Jalur', 'Status', ''].map(function (k) { return h('th', {}, k); }))), h('tbody', {}, d.daftar.map(function (u) {
           var st = !u.aktif ? ['', 'Nonaktif'] : u.berakhir ? ['buruk', 'Berakhir'] : u.terkunci ? ['buruk', 'Terkunci'] : u.wajibGantiPin ? ['awas', 'PIN awal'] : ['baik', 'Aktif'];
-          return h('tr', {}, sel('Nama', h('span', { kelas: 'baris', gaya: 'gap:8px' }, h('b', {}, u.nama), tandaStatus(u))), sel('Username', u.username), sel('Jalur', NAMA_JALUR[u.jalur]), sel('Status', h('span', { kelas: 'baris', gaya: 'gap:8px' }, h('span', { kelas: 'label ' + st[0] }, st[1]), u.berlakuSampai ? h('span', { kelas: 'redup kecil' }, 'sampai ' + tanggalSaja(u.berlakuSampai)) : null)),
+          return h('tr', {}, sel('Nama', h('span', { kelas: 'baris', gaya: 'gap:8px' }, h('b', {}, u.nama), tandaStatus(u))), sel('Username', u.username), sel('Jalur', NAMA_JALUR[u.jalur]), sel('Status', h('span', { kelas: 'baris', gaya: 'gap:8px' }, h('span', { kelas: 'label ' + st[0] }, st[1]), u.berlakuSampai ? h('span', { kelas: 'redup kecil' }, 'sampai ' + tanggalSaja(u.berlakuSampai)) : null, berkuota(u) ? h('span', { kelas: 'redup kecil' }, 'sisa ' + u.kuota + ' simulasi, ' + u.kuotaLatihan + ' latihan') : null)),
             h('td', { kelas: 'aksi' }, h('span', { kelas: 'baris', gaya: 'gap:8px;justify-content:flex-end' },
               u.terkunci ? h('button', { kelas: 'tbl kecil', onclick: function () { aksiAdmin(this, 'apiAdminBukaKunci', u, 'Kunci akun dibuka.'); } }, 'Buka kunci') : null,
-              u.aktif && u.peran !== 'admin' ? h('button', { kelas: 'tbl kecil', onclick: function () { tampilPin({ username: u.username, pin: u.pin, wajibGanti: u.wajibGantiPin, berlakuSampai: u.berlakuSampai }, u.nama); } }, 'Pesan WA') : null,
+              u.aktif && u.peran !== 'admin' ? h('button', { kelas: 'tbl kecil', onclick: function () { tampilPin({ username: u.username, pin: u.pin, wajibGanti: u.wajibGantiPin, berlakuSampai: u.berlakuSampai, kuota: u.kuota, kuotaLatihan: u.kuotaLatihan }, u.nama); } }, 'Pesan WA') : null,
               h('button', { kelas: 'tbl kecil', onclick: function () { formPeserta(u); } }, 'Ubah'), h('button', { kelas: 'tbl kecil', onclick: function () { resetPin(u); } }, 'Ganti PIN'))));
         })))));
     });
@@ -1179,9 +1187,18 @@ function formPeserta(u) {
   var nama = h('input', { value: u ? u.nama : '', maxlength: 60 }), user = h('input', { value: u ? u.username : '', autocapitalize: 'none', maxlength: 20 });
   var jalur = h('select', {}, Object.keys(NAMA_JALUR).map(function (k) { return h('option', { value: k, selected: u && u.jalur === k }, NAMA_JALUR[k]); }));
   var pin = isianPin(), durasi = h('input', { inputmode: 'numeric', value: u ? u.durasiKhusus : '' });
-  var status = h('select', { name: 'status' }, Object.keys(NAMA_STATUS).filter(function (s) { return s !== 'berbayar' || u && u.status === s; }).map(function (s) { return h('option', { value: s, selected: u && u.status === s }, NAMA_STATUS[s]); }));
+  var status = h('select', { name: 'status', onchange: gantiStatus }, Object.keys(NAMA_STATUS).filter(function (s) { return NAMA_STATUS[s] !== 'Berbayar' || u && u.status === s; }).map(function (s) { return h('option', { value: s, selected: u && u.status === s }, NAMA_STATUS[s]); }));
   function tanggalIsian(ms) { return new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Asia/Jakarta' }); }
   var sampai = h('input', { type: 'date', name: 'sampai', value: u && u.berlakuSampai ? tanggalIsian(u.berlakuSampai) : '' });
+  var tambah = h('input', { name: 'tambah', inputmode: 'numeric', maxlength: 3 }), kotakKuota = h('div', {}, isian('Tambah simulasi', tambah, 'Tiap simulasi membawa 3 latihan. ' + (berkuota(u) ? 'Sisa sekarang: ' + teksKuota(u) + '. Kosongkan bila tidak menambah; pakai tanda minus untuk mengurangi.' : 'Isi 1 untuk satuan, atau 5 untuk paket.')));
+  function kuotaTampil() { kotakKuota.hidden = status.value !== 'kuota'; }
+  /* Kuota tidak mengenal batas hari, jadi tanggal akhir dikosongkan saat statusnya baru dipilih. */
+  function gantiStatus() {
+    kuotaTampil();
+    tambah.value = kotakKuota.hidden ? '' : 1;
+    if (!kotakKuota.hidden) sampai.value = '';
+  }
+  kuotaTampil();
   /* Dihitung dari hari ini, atau dari tanggal akhir yang belum lewat supaya sisa harinya tidak hilang. */
   function tambahHari(n) {
     return h('button', { kelas: 'tbl kecil', type: 'button', onclick: function () {
@@ -1194,14 +1211,14 @@ function formPeserta(u) {
   dialog(u ? 'Ubah peserta' : 'Tambah peserta', h('form', { kelas: 'tumpuk', onsubmit: function (e) {
     e.preventDefault();
     galat.hidden = true;
-    var data = { id: u && u.id, nama: nama.value, username: user.value, jalur: jalur.value, durasiKhusus: durasi.value, status: status.value, berlakuSampai: sampai.value, pin: pin.value, aktif: aktif.checked };
+    var data = { id: u && u.id, nama: nama.value, username: user.value, jalur: jalur.value, durasiKhusus: durasi.value, status: status.value, berlakuSampai: sampai.value, tambahKuota: tambah.value, pin: pin.value, aktif: aktif.checked };
     proses(simpan, 'Menyimpan...', panggil('apiAdminSimpanPeserta', { data: data })).then(function (r) {
       tutup();
       if (r.pin) tampilPin(r, nama.value.trim()).then(layarPeserta); else { beritahu('Perubahan disimpan.'); layarPeserta(); }
     }).catch(function (x) { if (x.kode === 'SESI_HABIS') tutup(); if (!tanganiSesi(x)) { galat.textContent = x.message; galat.hidden = false; } });
   } }, galat, isian('Nama', nama), isian('Username', user, 'Huruf, angka, titik, atau garis bawah.'), u ? null : isian('PIN (4 angka)', pin, 'Tentukan sendiri, atau kosongkan untuk PIN acak. Hindari 1234, 0000, dan tahun.'), isian('Jalur formasi', jalur, 'Menentukan syarat ambang batas.'), isian('Durasi khusus (menit)', durasi, 'Kosongkan untuk durasi biasa.'),
-    u && u.peran === 'admin' ? null : [isian('Status', status, 'Sahabat (30 hari): 1 simulasi dan 1 latihan per hari. Pejuang (7 hari) dan Pengabdi (30 hari): 1 simulasi dan 3 latihan per hari. VIP (keluarga dan teman dekat): bebas.'),
-      isian('Akses sampai', sampai, 'Kosongkan untuk akses tanpa batas waktu.'), h('div', { kelas: 'baris', gaya: 'gap:8px' }, tambahHari(7), tambahHari(30))],
+    u && u.peran === 'admin' ? null : [isian('Status', status, 'Tester (30 hari): 1 simulasi dan 1 latihan per hari. Kuota: sesuai jumlah simulasi yang dibeli, tanpa batas hari. VIP (keluarga dan teman dekat): bebas.'),
+      kotakKuota, isian('Akses sampai', sampai, 'Kosongkan untuk akses tanpa batas waktu.'), h('div', { kelas: 'baris', gaya: 'gap:8px' }, tambahHari(30))],
     u ? h('label', { kelas: 'baris' }, aktif, 'Akun aktif') : null,
     h('div', { kelas: 'aksi' }, h('button', { kelas: 'tbl', type: 'button', onclick: function () { tutup(null); } }, 'Batal'), simpan)), null, { siap: function (t) { tutup = t; } });
 }
