@@ -98,14 +98,15 @@ main > :last-child:not(.ajakan) { padding-bottom: 72px; }
 .pandu table { width: 100%; border-collapse: collapse; }
 .pandu th, .pandu td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--garis); text-align: left; vertical-align: top; } .pandu th { color: var(--tinta); }
 
-.sempit { padding-top: 40px; } .sempit > * { max-width: 44rem; }
+.sempit { padding-top: 40px; } .sempit p, .sempit ol { max-width: 68ch; }
 fieldset { margin: 0 0 40px; padding: 0; border: 0; min-width: 0; }
 legend, .rincian h2 { padding: 0; margin-bottom: 8px; color: var(--tinta); font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
 .aplikasi { list-style: none; margin: 20px 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: 12px; }
 .aplikasi li { display: flex; flex-direction: column; border: 1px solid var(--garis); border-radius: 12px; background: var(--kartu); }
 .aplikasi li:has(:checked) { border-color: var(--utama); box-shadow: inset 0 0 0 1px var(--utama); }
 .aplikasi label { flex: 1; display: flex; align-items: flex-start; gap: 14px; padding: 16px 16px 8px; cursor: pointer; }
-.cara { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); } .cara label { padding-bottom: 16px; }
+.cara label { padding-bottom: 16px; } .cara strong { display: block; margin: 2px 0 6px; color: var(--utama); font-size: 1.375rem; font-weight: 800; }
+@media (min-width: 48rem) { .aplikasi { grid-template-columns: 1fr 1fr; } [name=banyak] { max-width: 16rem; } .cara { grid-template-columns: repeat(3, 1fr); } .cara li:last-child { grid-column: 1 / -1; } .kolom { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; } }
 .aplikasi label:has(:disabled) { cursor: not-allowed; } .aplikasi label:has(:disabled) img { opacity: .5; }
 .aplikasi input { order: 1; flex: none; width: 24px; height: 24px; margin: 0 0 0 auto; accent-color: var(--utama); }
 .aplikasi img { border-radius: 12px; } .aplikasi b { display: block; color: var(--tinta); font-size: 1.125rem; }

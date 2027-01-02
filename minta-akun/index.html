@@ -34,10 +34,10 @@
     <fieldset>
       <legend>Pilih cara mendapat akun</legend>
       <ul class="aplikasi cara">
-        <li><label><input type="radio" name="cara" value="1" checked><span><b>Satuan</b>Rp10.000. 1 Simulasi Lengkap dan 3 latihan.</span></label></li>
-        <li><label><input type="radio" name="cara" value="5"><span><b>Paket 5x</b>Rp45.000, hemat Rp5.000. 5 Simulasi Lengkap dan 15 latihan.</span></label></li>
-        <li><label><input type="radio" name="cara" value="10"><span><b>Paket 10x</b>Rp80.000, hemat Rp20.000. 10 Simulasi Lengkap dan 30 latihan.</span></label></li>
-        <li><label><input type="radio" name="cara" value="uji"><span><b>Tester</b>Gratis untuk 30 hari. 1 Simulasi Lengkap dan 1 latihan per hari. Syaratnya, uji dua aplikasi Android dari Presly Studio.</span></label></li>
+        <li><label><input type="radio" name="cara" value="1" checked><span><b>Satuan</b><strong>Rp10.000</strong>1 Simulasi Lengkap<br>3 latihan</span></label></li>
+        <li><label><input type="radio" name="cara" value="5"><span><b>Paket 5x</b><strong>Rp45.000</strong>5 Simulasi Lengkap<br>15 latihan<br>Hemat Rp5.000</span></label></li>
+        <li><label><input type="radio" name="cara" value="10"><span><b>Paket 10x</b><strong>Rp80.000</strong>10 Simulasi Lengkap<br>30 latihan<br>Hemat Rp20.000</span></label></li>
+        <li><label><input type="radio" name="cara" value="uji"><span><b>Tester</b><strong>Gratis 30 hari</strong>1 Simulasi Lengkap dan 1 latihan per hari. Syaratnya, uji dua aplikasi Android dari Presly Studio.</span></label></li>
       </ul>
       <div data-cara="bayar">
         <label class="isian">Jumlah simulasi<input name="banyak" type="number" inputmode="numeric" min="1" max="50" step="1" value="1" required></label>
@@ -71,10 +71,12 @@
     </fieldset>
     <fieldset>
       <legend>Isi data akun</legend>
+      <div class="kolom">
       <label class="isian">Nama lengkap<input name="nama" autocomplete="name" maxlength="60" required></label>
       <label class="isian">Username yang diinginkan<input name="username" autocapitalize="none" autocomplete="off" spellcheck="false" pattern="[A-Za-z0-9._]{3,20}" required aria-describedby="b-user"><small id="b-user">3 sampai 20 karakter: huruf, angka, titik, atau garis bawah.</small></label>
       <label class="isian">Jalur formasi<select name="jalur"><option>Umum</option><option>Cumlaude</option><option>Diaspora</option><option>Disabilitas</option><option>Papua</option></select></label>
       <label class="isian" data-cara="uji" hidden>Gmail di Play Store HP kamu<input name="gmail" type="email" autocomplete="email" required aria-describedby="b-gmail"><small id="b-gmail">Dipakai untuk mendaftarkan kamu sebagai penguji di Google Play.</small></label>
+      </div>
     </fieldset>
     <div class="rincian" data-cara="uji" hidden>
       <h2>Setelah pesan terkirim</h2>
