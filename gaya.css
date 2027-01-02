@@ -55,7 +55,7 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 .banding { width: 100%; max-width: 60rem; margin-top: 28px; border-collapse: collapse; table-layout: fixed; }
 .banding th, .banding td { padding: 14px 10px 14px 0; border-bottom: 1px solid var(--garis); text-align: left; vertical-align: top; overflow-wrap: break-word; }
 .banding th { color: var(--tinta); } .banding thead th { font-size: 1.25rem; } .banding .harga td { color: var(--tinta); font-size: 1.5rem; font-weight: 800; } .banding .untung td:last-child { color: var(--tinta); font-weight: 700; }
-@media (max-width: 40rem) { .banding { font-size: .8125rem; line-height: 1.45; table-layout: auto; } .banding th, .banding td { padding-right: 8px; } .banding thead th { font-size: .9375rem; } .banding .harga td { font-size: .875rem; white-space: nowrap; } }
+@media (max-width: 40rem) { .banding { font-size: .8125rem; line-height: 1.45; table-layout: auto; } .banding th, .banding td { padding-right: 6px; } .banding thead th { font-size: .9375rem; } .banding .harga td { font-size: .875rem; white-space: nowrap; } }
 .catatan { margin-top: 32px; max-width: 68ch; }
 
 .ajakan { margin-top: 80px; padding: 56px max(20px, calc((100% - 76rem) / 2 + 20px)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; background: var(--gelap); color: #d5e1ee; }
@@ -123,3 +123,6 @@ legend, .rincian h2 { padding: 0; margin-bottom: 8px; color: var(--tinta); font-
   .pandu > nav a { padding: 10px 0; font-size: 1.0625rem; }
   .pandu section { scroll-margin-top: 0; }
 }
+.tester { margin: 48px 0 8px; }
+.banding th:last-child, .banding td:last-child { padding-right: 0; }
+#tagihan { margin: 14px 0 20px; color: var(--tinta); font-weight: 700; } #tawaran { margin: 0 0 20px; border: 2px solid var(--utama); font: inherit; font-weight: 700; cursor: pointer; }

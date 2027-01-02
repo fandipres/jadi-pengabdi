@@ -28,19 +28,25 @@
 <main>
   <div class="judul"><div>
     <h1>Minta akun</h1>
-    <p>Gratis kalau kamu ikut menguji aplikasi kami, atau beli kuota simulasi mulai Rp10.000.</p>
+    <p>Beli kuota simulasi mulai Rp10.000, atau gratis kalau kamu ikut menguji aplikasi kami.</p>
   </div></div>
   <form id="minta" class="isi sempit" novalidate>
     <fieldset>
       <legend>Pilih cara mendapat akun</legend>
       <ul class="aplikasi cara">
-        <li><label><input type="radio" name="cara" value="uji" checked><span><b>Tester</b>Gratis untuk 30 hari. 1 Simulasi Lengkap dan 1 latihan per hari. Syaratnya, uji dua aplikasi Android dari Presly Studio.</span></label></li>
-        <li><label><input type="radio" name="cara" value="1"><span><b>1 simulasi</b>Rp10.000. 1 Simulasi Lengkap dan 3 latihan, dipakai kapan saja.</span></label></li>
-        <li><label><input type="radio" name="cara" value="5"><span><b>Paket 5 simulasi</b>Rp45.000, hemat Rp5.000. 5 Simulasi Lengkap dan 15 latihan, dipakai kapan saja.</span></label></li>
+        <li><label><input type="radio" name="cara" value="1" checked><span><b>Satuan</b>Rp10.000. 1 Simulasi Lengkap dan 3 latihan.</span></label></li>
+        <li><label><input type="radio" name="cara" value="5"><span><b>Paket 5x</b>Rp45.000, hemat Rp5.000. 5 Simulasi Lengkap dan 15 latihan.</span></label></li>
+        <li><label><input type="radio" name="cara" value="10"><span><b>Paket 10x</b>Rp80.000, hemat Rp20.000. 10 Simulasi Lengkap dan 30 latihan.</span></label></li>
+        <li><label><input type="radio" name="cara" value="uji"><span><b>Tester</b>Gratis untuk 30 hari. 1 Simulasi Lengkap dan 1 latihan per hari. Syaratnya, uji dua aplikasi Android dari Presly Studio.</span></label></li>
       </ul>
-      <p>Simulasi Lengkap berisi 110 soal, dan satu latihan berisi 10 soal dari satu materi. Kuota yang dibeli tidak punya batas hari. Satu kuota terpakai saat simulasi dimulai.</p>
+      <div data-cara="bayar">
+        <label class="isian">Jumlah simulasi<input name="banyak" type="number" inputmode="numeric" min="1" max="50" step="1" value="1" required></label>
+        <p id="tagihan" role="status"></p>
+        <button id="tawaran" class="tombol" type="button" hidden></button>
+      </div>
+      <p>Simulasi Lengkap berisi 110 soal, dan satu latihan berisi 10 soal dari satu materi. Kuota yang dibeli tidak punya batas hari. Satu kuota terpakai saat simulasi dimulai. Setelah kuota habis, kamu tetap bisa masuk untuk melihat hasil dan pembahasan.</p>
     </fieldset>
-    <fieldset data-cara="uji">
+    <fieldset data-cara="uji" hidden>
       <legend>Pilih 2 aplikasi</legend>
       <p>Buka situsnya dulu kalau ingin tahu isinya, lalu centang dua yang paling cocok untukmu.</p>
       <ul class="aplikasi">
@@ -68,9 +74,9 @@
       <label class="isian">Nama lengkap<input name="nama" autocomplete="name" maxlength="60" required></label>
       <label class="isian">Username yang diinginkan<input name="username" autocapitalize="none" autocomplete="off" spellcheck="false" pattern="[A-Za-z0-9._]{3,20}" required aria-describedby="b-user"><small id="b-user">3 sampai 20 karakter: huruf, angka, titik, atau garis bawah.</small></label>
       <label class="isian">Jalur formasi<select name="jalur"><option>Umum</option><option>Cumlaude</option><option>Diaspora</option><option>Disabilitas</option><option>Papua</option></select></label>
-      <label class="isian" data-cara="uji">Gmail di Play Store HP kamu<input name="gmail" type="email" autocomplete="email" required aria-describedby="b-gmail"><small id="b-gmail">Dipakai untuk mendaftarkan kamu sebagai penguji di Google Play.</small></label>
+      <label class="isian" data-cara="uji" hidden>Gmail di Play Store HP kamu<input name="gmail" type="email" autocomplete="email" required aria-describedby="b-gmail"><small id="b-gmail">Dipakai untuk mendaftarkan kamu sebagai penguji di Google Play.</small></label>
     </fieldset>
-    <div class="rincian" data-cara="uji">
+    <div class="rincian" data-cara="uji" hidden>
       <h2>Setelah pesan terkirim</h2>
       <ol>
         <li>Admin membalas dengan akun simulasi dan tautan uji kedua aplikasi.</li>
@@ -78,7 +84,7 @@
         <li>Biarkan terpasang dan pakai selama 14 hari. Kalau ada yang rusak atau membingungkan, kabari lewat WhatsApp.</li>
       </ol>
     </div>
-    <div class="rincian" data-cara="bayar" hidden>
+    <div class="rincian" data-cara="bayar">
       <h2>Setelah pesan terkirim</h2>
       <ol>
         <li>Admin membalas dengan cara pembayaran. Jangan membayar sebelum ada balasan.</li>
@@ -99,28 +105,47 @@
 <script>
 const form = document.getElementById("minta"), kotak = [...form.aplikasi], galat = document.getElementById("galat");
 const pilihan = () => kotak.filter(k => k.checked).map(k => k.value);
-const HARGA = { 1: "Rp10.000", 5: "Rp45.000" }, bayar = () => form.cara.value in HARGA;
+const PAKET = [[10, 80000, "Paket 10x"], [5, 45000, "Paket 5x"], [1, 10000, "Satuan"]], bayar = () => form.cara.value !== "uji";
+const rupiah = n => "Rp" + n.toLocaleString("id-ID"), tagihan = document.getElementById("tagihan"), tawaran = document.getElementById("tawaran");
+/* Jumlah berapa pun selalu dihitung dengan paket terbesar dulu, jadi 5 satuan otomatis menjadi Paket 5x. */
+function hitungHarga(n) {
+  let total = 0; const isi = [];
+  for (const [banyak, harga, nama] of PAKET) { const k = Math.floor(n / banyak); n %= banyak; total += k * harga; if (k) isi.push(k > 1 ? k + " " + nama : nama); }
+  return { total, isi: isi.join(" + ") };
+}
 function hitung() {
   document.querySelectorAll("[data-cara]").forEach(x => { x.hidden = (x.dataset.cara === "bayar") !== bayar(); });
+  const beli = form.banyak.valueAsNumber, sah = form.banyak.checkValidity();
+  if (bayar() && sah) form.cara.value = PAKET.find(p => beli >= p[0])[0];
+  const h = sah && hitungHarga(beli), selisih = sah && beli < 50 ? hitungHarga(beli + 1).total - h.total : 10000;
+  tagihan.textContent = sah ? "Total " + rupiah(h.total) + " untuk " + beli + " simulasi dan " + beli * 3 + " latihan (" + h.isi + ")." : "Isi jumlah 1 sampai 50.";
+  /* Satu simulasi lagi melengkapi paket: tambahannya lebih murah daripada satuan, atau malah menurunkan total. */
+  tawaran.hidden = selisih >= 10000;
+  tawaran.textContent = "Jadikan " + (beli + 1) + " simulasi, " + (selisih < 0 ? "lebih murah " : "cukup tambah ") + rupiah(Math.abs(selisih));
   const n = pilihan().length;
   kotak.forEach(k => { k.disabled = n === 2 && !k.checked; });
   document.getElementById("jumlah").textContent = n + " dari 2 dipilih" + (n === 2 ? ". Lepas satu kalau ingin mengganti." : "");
 }
-form.addEventListener("change", hitung);
+form.addEventListener("change", e => { if (e.target.name === "cara" && bayar()) form.banyak.value = form.cara.value; hitung(); });
+form.banyak.addEventListener("input", hitung);
+tawaran.addEventListener("click", () => { form.banyak.value = form.banyak.valueAsNumber + 1; hitung(); form.banyak.focus(); });
+if (location.hash === "#tester") form.cara.value = "uji";
 /* Peramban bisa mengembalikan centang lama saat halaman dibuka lagi. */
 addEventListener("pageshow", hitung);
 form.addEventListener("submit", e => {
   e.preventDefault();
   const pesan = [
     [kotak.find(k => !k.checked), !bayar() && pilihan().length !== 2, "Pilih 2 aplikasi dulu."],
+    [form.banyak, bayar() && !form.banyak.checkValidity(), "Isi jumlah simulasi 1 sampai 50."],
     [form.nama, !form.nama.value.trim(), "Isi nama lengkap."],
     [form.username, !form.username.checkValidity(), "Username harus 3 sampai 20 karakter: huruf, angka, titik, atau garis bawah."],
     [form.gmail, !bayar() && !form.gmail.checkValidity(), "Isi alamat Gmail yang dipakai di Play Store."]
   ].find(x => x[1]);
   galat.hidden = !pesan;
   if (pesan) { galat.textContent = pesan[2]; pesan[0].focus(); return; }
+  const harga = hitungHarga(form.banyak.valueAsNumber);
   location.href = "https://wa.me/6285275551454?text=" + encodeURIComponent([
-    "Halo Admin Jadi Pengabdi, saya ingin meminta akun untuk simulasi SKD CPNS " + (bayar() ? "dengan membayar " + HARGA[form.cara.value] + " untuk " + form.cara.value + " simulasi." : "dan bersedia menjadi penguji 2 aplikasi Presly Studio."), "",
+    "Halo Admin Jadi Pengabdi, saya ingin meminta akun untuk simulasi SKD CPNS " + (bayar() ? "dengan membayar " + rupiah(harga.total) + " untuk " + form.banyak.value + " simulasi (" + harga.isi + ")." : "dan bersedia menjadi penguji 2 aplikasi Presly Studio."), "",
     "Nama lengkap: " + form.nama.value.trim(),
     "Username yang diinginkan: " + form.username.value.toLowerCase(),
     "Jalur formasi: " + form.jalur.value,
